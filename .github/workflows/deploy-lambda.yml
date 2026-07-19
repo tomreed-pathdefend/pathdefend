@@ -38,7 +38,7 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           IMAGE_TAG: pathdefend-scan-worker-${{ github.sha }}
         run: |
-          docker build -t $ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG ./lambda/scan_worker
+          docker build -f ./lambda/scan_worker/Dockerfile -t $ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG ./lambda/scan_worker
           docker push $ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG
           echo "image=$ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG" >> $GITHUB_OUTPUT
 

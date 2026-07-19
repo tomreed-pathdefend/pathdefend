@@ -45,6 +45,7 @@ jobs:
             --build-arg NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }} \
             --build-arg NEXT_PUBLIC_COGNITO_USER_POOL_ID=${{ secrets.NEXT_PUBLIC_COGNITO_USER_POOL_ID }} \
             --build-arg NEXT_PUBLIC_COGNITO_CLIENT_ID=${{ secrets.NEXT_PUBLIC_COGNITO_CLIENT_ID }} \
+            -f ./frontend/Dockerfile \
             -t $ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG \
             ./frontend
           docker push $ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG
