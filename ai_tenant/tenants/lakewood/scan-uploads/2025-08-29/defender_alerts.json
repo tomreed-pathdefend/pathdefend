@@ -1,0 +1,57 @@
+[
+  {
+    "alertId": "perm-T1190-dev-srv-001",
+    "title": "Exploit Public-Facing Application Attempt",
+    "severity": "High",
+    "machineId": "dev-srv-001",
+    "mitreTechniques": [
+      "T1190"
+    ],
+    "category": "Exploitation",
+    "device_ip": "10.3.0.10"
+  },
+  {
+    "alertId": "org-T1021.001-dev-0059-2025-08-29",
+    "title": "RDP Connection from Unusual Source",
+    "severity": "Medium",
+    "machineId": "dev-0059",
+    "mitreTechniques": [
+      "T1021.001"
+    ],
+    "category": "LateralMovement",
+    "device_ip": "10.1.1.60"
+  },
+  {
+    "alertId": "org-T1003.001-dev-0444-2025-08-29",
+    "title": "Credential Dumping Detected",
+    "severity": "High",
+    "machineId": "dev-0444",
+    "mitreTechniques": [
+      "T1003.001"
+    ],
+    "category": "CredentialAccess",
+    "device_ip": "10.1.2.191"
+  },
+  {
+    "alertId": "org-T1566.001-dev-0218-2025-08-29",
+    "title": "Malicious Attachment Opened",
+    "severity": "High",
+    "machineId": "dev-0218",
+    "mitreTechniques": [
+      "T1566.001"
+    ],
+    "category": "InitialAccess",
+    "device_ip": "10.1.1.219"
+  },
+  {
+    "alertId": "org-T1078-dev-0390-2025-08-29",
+    "title": "Suspicious Account Usage",
+    "severity": "High",
+    "machineId": "dev-0390",
+    "mitreTechniques": [
+      "T1078"
+    ],
+    "category": "CredentialAccess",
+    "device_ip": "10.1.2.137"
+  }
+]

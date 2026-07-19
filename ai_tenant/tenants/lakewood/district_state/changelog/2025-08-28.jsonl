@@ -1,0 +1,3 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-28", "device_id": "dev-1164", "device_name": "WIN-STAFF-1164", "fqdn": "win-staff-1164.lusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-28", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "sis-server.lusd.local", "name": "PAN-OS Command Injection"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-28", "cve": "CVE-2023-44487", "asset_fqdn": "fileserver01.lusd.local"}

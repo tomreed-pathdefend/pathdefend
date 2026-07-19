@@ -1,0 +1,7 @@
+Receive Time,Serial #,Type,Source address,Destination address,Application,Threat/Content Name,Category,Severity,Direction,Action,Rule,Threat ID,Attacker,Victim,Flags
+2024-01-10 09:05:00,0123456789,THREAT,198.51.100.1,10.0.1.5,web-browsing,Apache Log4j RCE Attempt (CVE-2021-44228),exploit,critical,client-to-server,reset-both,block-threats,92001,198.51.100.1,10.0.1.5,0x0
+2024-01-10 09:05:01,0123456789,THREAT,198.51.100.2,10.0.1.6,ssl,Brute Force Login Attempt,brute-force,high,client-to-server,reset-client,block-threats,40001,198.51.100.2,10.0.1.6,0x0
+2024-01-10 09:05:02,0123456789,THREAT,10.0.1.7,8.8.8.8,dns,C2 DNS Beacon,command-and-control,high,client-to-server,sinkhole,block-threats,13001,10.0.1.7,,0x0
+2024-01-10 09:05:03,0123456789,THREAT,198.51.100.3,10.0.2.10,web-browsing,Network Port Scan Detected,scan,medium,client-to-server,allow,detect-threats,30001,198.51.100.3,10.0.2.10,0x0
+2024-01-10 09:05:04,0123456789,THREAT,10.0.1.8,203.0.113.5,ftp,Data Exfiltration FTP,exfiltration,high,client-to-server,alert,detect-threats,50001,,10.0.1.8,0x0
+2024-01-10 09:05:05,0123456789,THREAT,198.51.100.4,10.0.1.9,web-browsing,Suspicious Activity T1190,vulnerability,medium,client-to-server,allow,detect-threats,22001,198.51.100.4,10.0.1.9,0x0

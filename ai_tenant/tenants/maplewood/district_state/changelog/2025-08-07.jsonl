@@ -1,0 +1,4 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-07", "cve": "CVE-2023-44487", "cvss": 7.5, "asset_fqdn": "dc02.maplewood.edu", "name": "HTTP/2 Rapid Reset Attack"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-07", "cve": "CVE-2024-1709", "asset_fqdn": "dc02.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-07", "cve": "CVE-2023-44487", "cvss": 7.5, "asset_fqdn": "dc02.maplewood.edu", "name": "HTTP/2 Rapid Reset Attack"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-07", "cve": "CVE-2024-38021", "asset_fqdn": "dc02.maplewood.edu"}

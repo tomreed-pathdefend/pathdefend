@@ -1,0 +1,11 @@
+policyid,name,srcaddr,dstaddr,service,action,status
+1,Allow-SSH,10.1.0.0/24,10.2.0.0/24,SSH,accept,enable
+2,Allow-RDP,10.1.0.10,10.2.0.5,RDP,accept,enable
+3,Allow-HTTPS,10.1.0.0/24,10.2.0.0/24,HTTPS,accept,enable
+4,Allow-MSSQL,10.1.0.0/24,10.2.0.20,MSSQL,accept,enable
+5,Allow-SMB,10.1.0.0/24,10.2.0.30,SMB,accept,enable
+6,Allow-LDAP,10.1.0.0/24,10.2.0.1,LDAP,accept,enable
+7,Deny-Any,any,any,ALL,deny,enable
+8,Disabled-Rule,10.3.0.0/24,10.4.0.0/24,SSH,accept,disable
+9,Allow-HTTP,10.1.0.0/24,10.2.0.0/24,HTTP,accept,enable
+10,Allow-Kerberos,10.1.0.0/24,10.2.0.1,Kerberos,accept,enable

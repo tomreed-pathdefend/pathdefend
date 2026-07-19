@@ -1,0 +1,4 @@
+ID,Hostname,OS,OS Version,Group,Health,Last Active
+sop-001,WIN-LAPTOP-01,Windows 10,10.0.19044,Finance,good,2024-01-10 09:00:00
+sop-002,WIN-SERVER-01,Windows Server 2019,10.0.17763,Servers,bad,2024-01-10 08:00:00
+sop-003,MAC-HR-01,macOS,13.5,HR,fair,2024-01-09 17:30:00

@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-09-03", "cve": "CVE-2024-1709", "cvss": 10.0, "asset_fqdn": "sis-server.lusd.local", "name": "ConnectWise ScreenConnect Auth Bypass"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-09-03", "sam": "dgreen", "src_country": "BR", "result": "failed"}

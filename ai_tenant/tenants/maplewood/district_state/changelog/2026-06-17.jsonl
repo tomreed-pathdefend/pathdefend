@@ -1,0 +1,3 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-06-17", "device_id": "dev-0974", "device_name": "WIN-STAFF-974", "fqdn": "win-staff-974.maplewood.edu"}
+{"type": "CVE_PATCHED", "sim_date": "2026-06-17", "cve": "CVE-2024-21334", "asset_fqdn": "dc02.maplewood.edu"}
+{"type": "USER_DISABLED", "sim_date": "2026-06-17", "sam": "sbrown", "display": "Stephen Brown", "reason": "offboarding"}

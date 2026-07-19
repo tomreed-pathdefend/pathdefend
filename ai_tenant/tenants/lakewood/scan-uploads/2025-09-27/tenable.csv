@@ -1,0 +1,11 @@
+Plugin ID,CVE,CVSS v3.0 Base Score,CVSS v2.0 Base Score,Risk,Host,Port,Name,Plugin Output,IPAddress
+184720,CVE-2023-46604,9.8,,Critical,sis-server.lusd.local,61616,Apache ActiveMQ Remote Code Execution,,10.3.0.10
+151327,CVE-2021-34527,8.8,,High,dc01.lusd.local,445,Windows Print Spooler Remote Code Execution (PrintNightmare),,10.4.0.10
+172741,CVE-2023-23397,9.8,,Critical,WIN-STAFF-042,445,Microsoft Outlook NTLM Hash Disclosure,,
+193229,CVE-2024-26169,7.8,,High,dc02.lusd.local,0,Windows Error Reporting Elevation of Privilege,,10.4.0.11
+202714,CVE-2024-38021,8.8,,High,sis-server.lusd.local,443,Microsoft Outlook RCE,,10.3.0.10
+202714,CVE-2024-38021,8.8,,High,dc01.lusd.local,443,Microsoft Outlook RCE,,10.4.0.10
+197456,CVE-2024-30080,9.8,,Critical,dc02.lusd.local,1801,Windows MSMQ Remote Code Execution,,10.4.0.11
+190563,CVE-2024-21412,8.1,,High,db01.lusd.local,0,Windows SmartScreen Bypass,,10.4.0.30
+193229,CVE-2024-26169,7.8,,High,dc01.lusd.local,0,Windows Error Reporting Elevation of Privilege,,10.4.0.10
+193600,CVE-2024-3400,10.0,,Critical,mail.lusd.local,443,PAN-OS Command Injection,,10.4.0.50

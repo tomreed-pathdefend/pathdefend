@@ -1,0 +1,16 @@
+Device ID,Serial Number,Status,Last Sync,Chrome OS Version,Annotated User,Annotated Asset ID,Org Unit Path,Annotated Location,Model,MAC Address
+ASSET-001,5CD1234ABC,Active,2026-06-01 08:00:00,120.0.6099.234,student01@district.edu,CB-001,/Students/Grade5,Room 101,HP Chromebook 11,AA:BB:CC:11:22:01
+ASSET-002,5CD1234ABD,Active,2026-06-01 08:00:01,120.0.6099.234,student02@district.edu,CB-002,/Students/Grade5,Room 101,HP Chromebook 11,AA:BB:CC:11:22:02
+ASSET-003,5CD1234ABE,Active,2026-06-01 08:00:02,120.0.6099.234,student03@district.edu,CB-003,/Students/Grade6,Room 102,HP Chromebook 11,AA:BB:CC:11:22:03
+ASSET-004,5CD1234ABF,Active,2026-06-01 08:00:03,120.0.6099.234,student04@district.edu,CB-004,/Students/Grade6,Room 102,HP Chromebook 11,AA:BB:CC:11:22:04
+ASSET-005,5CD1234AC0,Active,2026-06-01 08:00:04,120.0.6099.234,student05@district.edu,CB-005,/Students/Grade7,Room 201,Lenovo Chromebook,AA:BB:CC:11:22:05
+ASSET-006,5CD1234AC1,Active,2026-06-01 08:00:05,120.0.6099.234,student06@district.edu,CB-006,/Students/Grade7,Room 201,Lenovo Chromebook,AA:BB:CC:11:22:06
+ASSET-007,5CD1234AC2,Active,2026-06-01 08:00:06,120.0.6099.234,teacher01@district.edu,CB-007,/Staff/Teachers,Staff Room,HP Chromebook 14,AA:BB:CC:11:22:07
+ASSET-008,5CD1234AC3,Active,2026-06-01 08:00:07,120.0.6099.234,teacher02@district.edu,CB-008,/Staff/Teachers,Staff Room,HP Chromebook 14,AA:BB:CC:11:22:08
+ASSET-009,5CD1234AC4,Active,2026-06-01 08:00:08,118.0.5993.88,student07@district.edu,CB-009,/Students/Grade8,Room 301,Acer Chromebook,AA:BB:CC:11:22:09
+ASSET-010,5CD1234AC5,Active,2026-05-01 08:00:00,116.0.5845.190,student08@district.edu,CB-010,/Students/Grade8,Room 301,Acer Chromebook,AA:BB:CC:11:22:10
+ASSET-011,5CD1234AC6,Disabled,2026-01-15 08:00:00,112.0.5615.50,,CB-011,/Unassigned,,HP Chromebook 11,AA:BB:CC:11:22:11
+ASSET-012,5CD1234AC7,Deprovisioned,2025-09-01 08:00:00,110.0.5481.100,,CB-012,/Retired,,HP Chromebook 11,AA:BB:CC:11:22:12
+ASSET-013,5CD1234AC8,Active,2026-06-01 08:00:09,120.0.6099.234,student09@district.edu,CB-013,/Students/Grade9,Room 401,Dell Chromebook,AA:BB:CC:11:22:13
+ASSET-014,5CD1234AC9,Pre_provisioned,2026-06-01 08:00:10,,,,/Unassigned,,HP Chromebook 11,AA:BB:CC:11:22:14
+ASSET-001,5CD1234ABC,Active,2026-06-01 08:00:00,120.0.6099.234,student01@district.edu,CB-001,/Students/Grade5,Room 101,HP Chromebook 11,AA:BB:CC:11:22:01

@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-08-22", "device_id": "dev-1168", "device_name": "WIN-STAFF-1168", "fqdn": "win-staff-1168.lusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-08-22", "cve": "CVE-2023-44487", "cvss": 7.5, "asset_fqdn": "dc01.lusd.local", "name": "HTTP/2 Rapid Reset Attack"}

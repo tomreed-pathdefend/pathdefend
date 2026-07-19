@@ -1,0 +1,5 @@
+device_id,hostname,platform_name,os_version,external_ip,machine_domain,tags,groups,status
+cs-001,WIN-LAPTOP,Windows,Windows 10 21H2,,CORP.LOCAL,Finance|VIP,,normal
+cs-002,LIN-SERVER,Linux,CentOS 7,203.0.113.10,,web|prod,servers,normal
+cs-003,WIN-QUARANTINE,Windows,Windows 11,,CORP.LOCAL,,,contained
+cs-004,MAC-DEVBOX,Mac,macOS 13.4,,,engineering,,normal

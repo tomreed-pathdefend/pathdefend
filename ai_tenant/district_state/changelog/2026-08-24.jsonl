@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-08-24", "device_id": "dev-1169", "device_name": "WIN-STAFF-1169", "fqdn": "win-staff-1169.lusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-08-24", "cve": "CVE-2024-21412", "cvss": 8.1, "asset_fqdn": "sis-server.lusd.local", "name": "Windows SmartScreen Bypass"}

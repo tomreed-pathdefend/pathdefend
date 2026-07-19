@@ -1,0 +1,5 @@
+Login,First Name,Last Name,Email,Status,User type,MFA enrolled
+alice@corp.com,Alice,Smith,alice@corp.com,ACTIVE,Employee,true
+bob@corp.com,Bob,Jones,bob@corp.com,ACTIVE,Employee,false
+charlie@corp.com,Charlie,Brown,charlie@corp.com,SUSPENDED,Employee,true
+dana@corp.com,Dana,White,dana@corp.com,DEPROVISIONED,Contractor,false

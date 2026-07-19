@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-11-09", "cve": "CVE-2024-30080", "cvss": 9.8, "asset_fqdn": "sis-server.rcn.local", "name": "Windows MSMQ Remote Code Execution"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-11-09", "cve": "CVE-2024-30080", "cvss": 9.8, "asset_fqdn": "sis-server.rcn.local", "name": "Windows MSMQ Remote Code Execution"}

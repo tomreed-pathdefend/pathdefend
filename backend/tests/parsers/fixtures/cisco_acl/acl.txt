@@ -1,0 +1,11 @@
+Extended IP access list OUTSIDE_IN
+  10 permit tcp 10.1.0.0 0.0.0.255 10.2.0.0 0.0.0.255 eq 22
+  20 permit tcp 10.1.0.0 0.0.0.255 10.2.0.0 0.0.0.255 eq 3389
+  30 permit tcp 10.1.0.0 0.0.0.255 host 10.2.0.20 eq 1433
+  40 permit tcp 10.1.0.0 0.0.0.255 10.2.0.0 0.0.0.255 eq 445
+  50 permit tcp 10.1.0.0 0.0.0.255 host 10.2.0.1 eq 389
+  60 permit tcp 10.1.0.0 0.0.0.255 host 10.2.0.1 eq 88
+  70 permit tcp 10.1.0.0 0.0.0.255 10.2.0.0 0.0.0.255 eq 443
+  80 permit tcp 10.1.0.0 0.0.0.255 10.2.0.0 0.0.0.255 eq 80
+  90 deny ip any any
+  10 permit tcp 10.1.0.0 0.0.0.255 10.2.0.0 0.0.0.255 eq 22

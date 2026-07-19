@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-02-06", "device_id": "dev-0753", "device_name": "WIN-STAFF-753", "fqdn": "win-staff-753.rcn.local"}
+{"type": "USER_DISABLED", "sim_date": "2026-02-06", "sam": "bclark", "display": "Betty Clark", "reason": "offboarding"}

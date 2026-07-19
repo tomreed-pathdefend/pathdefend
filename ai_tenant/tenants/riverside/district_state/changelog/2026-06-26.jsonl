@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-06-26", "cve": "CVE-2024-21412", "cvss": 8.1, "asset_fqdn": "fileserver01.rcn.local", "name": "Windows SmartScreen Bypass"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-06-26", "sam": "kthomas", "src_country": "IR", "result": "failed"}

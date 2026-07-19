@@ -1,0 +1,4 @@
+detection_id,device_id,hostname,tactic,technique,technique_id,severity,local_ip
+perm-T1190-dev-srv-001,dev-srv-001,ADMIN-PORTAL,Exploitation,Exploit Public-Facing Application,T1190,Critical,10.23.0.10
+org-T1059.001-dev-0102-2025-10-05,dev-0102,WIN-STAFF-102,Execution,Command and Scripting: PowerShell,T1059.001,High,10.21.1.103
+org-T1078-dev-0360-2025-10-05,dev-0360,WIN-STAFF-360,CredentialAccess,Valid Accounts,T1078,High,10.21.2.107

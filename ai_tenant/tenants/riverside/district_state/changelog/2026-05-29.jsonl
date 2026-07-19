@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-05-29", "device_id": "dev-0769", "device_name": "WIN-STAFF-769", "fqdn": "win-staff-769.rcn.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-05-29", "cve": "CVE-2024-1709", "cvss": 10.0, "asset_fqdn": "fileserver01.rcn.local", "name": "ConnectWise ScreenConnect Auth Bypass"}

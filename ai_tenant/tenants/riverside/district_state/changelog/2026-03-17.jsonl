@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-03-17", "cve": "CVE-2024-26169", "cvss": 7.8, "asset_fqdn": "sis-server.rcn.local", "name": "Windows Error Reporting Elevation of Privilege"}
+{"type": "CVE_PATCHED", "sim_date": "2026-03-17", "cve": "CVE-2024-26169", "asset_fqdn": "sis-server.rcn.local"}

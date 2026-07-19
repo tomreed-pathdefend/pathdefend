@@ -1,0 +1,1 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-02-16", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "dc01.maplewood.edu", "name": "Windows OLE Remote Code Execution"}

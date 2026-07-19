@@ -1,0 +1,57 @@
+[
+  {
+    "alertId": "perm-T1190-dev-srv-001",
+    "title": "Exploit Public-Facing Application Attempt",
+    "severity": "High",
+    "machineId": "dev-srv-001",
+    "mitreTechniques": [
+      "T1190"
+    ],
+    "category": "Exploitation",
+    "device_ip": "10.3.0.10"
+  },
+  {
+    "alertId": "org-T1486-dev-0362-2025-09-22",
+    "title": "Data Encrypted for Impact",
+    "severity": "High",
+    "machineId": "dev-0362",
+    "mitreTechniques": [
+      "T1486"
+    ],
+    "category": "Impact",
+    "device_ip": "10.1.2.109"
+  },
+  {
+    "alertId": "org-T1083-dev-0471-2025-09-22",
+    "title": "File and Directory Discovery",
+    "severity": "Medium",
+    "machineId": "dev-0471",
+    "mitreTechniques": [
+      "T1083"
+    ],
+    "category": "Discovery",
+    "device_ip": "10.1.2.218"
+  },
+  {
+    "alertId": "org-T1003.001-dev-0046-2025-09-22",
+    "title": "Credential Dumping Detected",
+    "severity": "High",
+    "machineId": "dev-0046",
+    "mitreTechniques": [
+      "T1003.001"
+    ],
+    "category": "CredentialAccess",
+    "device_ip": "10.1.1.47"
+  },
+  {
+    "alertId": "org-T1021.001-dev-0064-2025-09-22",
+    "title": "RDP Connection from Unusual Source",
+    "severity": "Medium",
+    "machineId": "dev-0064",
+    "mitreTechniques": [
+      "T1021.001"
+    ],
+    "category": "LateralMovement",
+    "device_ip": "10.1.1.65"
+  }
+]

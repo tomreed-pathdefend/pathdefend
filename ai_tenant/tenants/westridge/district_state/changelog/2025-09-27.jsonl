@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-09-27", "device_id": "dev-1386", "device_name": "WIN-STAFF-1386", "fqdn": "win-staff-1386.wusd.local"}
+{"type": "CVE_PATCHED", "sim_date": "2025-09-27", "cve": "CVE-2024-30080", "asset_fqdn": "wusd-dc02.wusd.local"}

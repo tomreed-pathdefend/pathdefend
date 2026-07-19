@@ -1,0 +1,1401 @@
+Device ID,Serial Number,Status,Last Sync,Chrome OS Version,Annotated User,Org Unit Path,Annotated Location,Model
+chrome-0001,5CD0000001,ACTIVE,2025-10-14 12:00:00,108.0.5360.129,student0001@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0002,5CD0000002,ACTIVE,2025-10-13 09:00:00,108.0.5361.130,student0002@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0003,5CD0000003,ACTIVE,2025-10-16 00:00:00,108.0.5362.131,student0003@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0004,5CD0000004,ACTIVE,2025-10-14 16:00:00,108.0.5363.132,student0004@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0005,5CD0000005,ACTIVE,2025-10-15 11:00:00,108.0.5364.133,student0005@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0006,5CD0000006,ACTIVE,2025-10-14 13:00:00,108.0.5365.134,student0006@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0007,5CD0000007,ACTIVE,2025-10-13 16:00:00,108.0.5366.135,student0007@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0008,5CD0000008,ACTIVE,2025-10-14 07:00:00,108.0.5367.136,student0008@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0009,5CD0000009,ACTIVE,2025-10-13 14:00:00,108.0.5368.137,student0009@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0010,5CD0000010,ACTIVE,2025-10-14 06:00:00,108.0.5369.138,student0010@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0011,5CD0000011,ACTIVE,2025-10-13 01:00:00,108.0.5370.139,student0011@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0012,5CD0000012,ACTIVE,2025-10-14 12:00:00,108.0.5371.140,student0012@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0013,5CD0000013,ACTIVE,2025-10-15 20:00:00,108.0.5372.141,student0013@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0014,5CD0000014,ACTIVE,2025-10-16 10:00:00,108.0.5373.142,student0014@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0015,5CD0000015,ACTIVE,2025-10-16 21:00:00,108.0.5374.143,student0015@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0016,5CD0000016,ACTIVE,2025-10-13 04:00:00,108.0.5375.144,student0016@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0017,5CD0000017,ACTIVE,2025-10-16 13:00:00,108.0.5376.145,student0017@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0018,5CD0000018,ACTIVE,2025-10-13 02:00:00,108.0.5377.146,student0018@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0019,5CD0000019,ACTIVE,2025-10-14 05:00:00,108.0.5378.147,student0019@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0020,5CD0000020,ACTIVE,2025-10-15 02:00:00,108.0.5379.148,student0020@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0021,5CD0000021,ACTIVE,2025-10-16 15:00:00,108.0.5380.149,student0021@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0022,5CD0000022,ACTIVE,2025-10-13 06:00:00,108.0.5381.150,student0022@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0023,5CD0000023,ACTIVE,2025-10-14 14:00:00,108.0.5382.151,student0023@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0024,5CD0000024,ACTIVE,2025-10-16 15:00:00,108.0.5383.152,student0024@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0025,5CD0000025,ACTIVE,2025-10-16 05:00:00,108.0.5384.153,student0025@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0026,5CD0000026,ACTIVE,2025-10-14 19:00:00,108.0.5385.154,student0026@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0027,5CD0000027,ACTIVE,2025-10-15 18:00:00,108.0.5386.155,student0027@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0028,5CD0000028,ACTIVE,2025-10-13 21:00:00,108.0.5387.156,student0028@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0029,5CD0000029,ACTIVE,2025-10-14 17:00:00,108.0.5388.157,student0029@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0030,5CD0000030,ACTIVE,2025-10-16 11:00:00,108.0.5389.158,student0030@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0031,5CD0000031,ACTIVE,2025-10-15 11:00:00,108.0.5390.159,student0031@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0032,5CD0000032,ACTIVE,2025-10-14 03:00:00,108.0.5391.160,student0032@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0033,5CD0000033,ACTIVE,2025-10-15 06:00:00,108.0.5392.161,student0033@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0034,5CD0000034,ACTIVE,2025-10-17 00:00:00,108.0.5393.162,student0034@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0035,5CD0000035,ACTIVE,2025-10-14 11:00:00,108.0.5394.163,student0035@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0036,5CD0000036,ACTIVE,2025-10-15 09:00:00,108.0.5395.164,student0036@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0037,5CD0000037,ACTIVE,2025-10-13 06:00:00,108.0.5396.165,student0037@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0038,5CD0000038,ACTIVE,2025-10-15 06:00:00,108.0.5397.166,student0038@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0039,5CD0000039,ACTIVE,2025-10-15 17:00:00,108.0.5398.167,student0039@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0040,5CD0000040,ACTIVE,2025-10-16 18:00:00,108.0.5399.168,student0040@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0041,5CD0000041,ACTIVE,2025-10-15 19:00:00,108.0.5400.169,student0041@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0042,5CD0000042,ACTIVE,2025-10-13 18:00:00,108.0.5401.170,student0042@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0043,5CD0000043,ACTIVE,2025-10-14 22:00:00,108.0.5402.171,student0043@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0044,5CD0000044,ACTIVE,2025-10-16 14:00:00,108.0.5403.172,student0044@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0045,5CD0000045,ACTIVE,2025-10-13 21:00:00,108.0.5404.173,student0045@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0046,5CD0000046,ACTIVE,2025-10-16 10:00:00,108.0.5405.174,student0046@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0047,5CD0000047,ACTIVE,2025-10-15 04:00:00,108.0.5406.175,student0047@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0048,5CD0000048,ACTIVE,2025-10-13 14:00:00,108.0.5407.176,student0048@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0049,5CD0000049,ACTIVE,2025-10-15 17:00:00,108.0.5408.177,student0049@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0050,5CD0000050,ACTIVE,2025-10-16 05:00:00,108.0.5409.128,student0050@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0051,5CD0000051,ACTIVE,2025-10-15 09:00:00,108.0.5410.129,student0051@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0052,5CD0000052,ACTIVE,2025-10-15 00:00:00,108.0.5411.130,student0052@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0053,5CD0000053,ACTIVE,2025-10-15 04:00:00,108.0.5412.131,student0053@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0054,5CD0000054,ACTIVE,2025-10-15 00:00:00,108.0.5413.132,student0054@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0055,5CD0000055,ACTIVE,2025-10-13 04:00:00,108.0.5414.133,student0055@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0056,5CD0000056,ACTIVE,2025-10-15 22:00:00,108.0.5415.134,student0056@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0057,5CD0000057,ACTIVE,2025-10-16 12:00:00,108.0.5416.135,student0057@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0058,5CD0000058,ACTIVE,2025-10-15 06:00:00,108.0.5417.136,student0058@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0059,5CD0000059,ACTIVE,2025-10-13 16:00:00,108.0.5418.137,student0059@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0060,5CD0000060,ACTIVE,2025-10-14 15:00:00,108.0.5419.138,student0060@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0061,5CD0000061,ACTIVE,2025-10-15 08:00:00,108.0.5420.139,student0061@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0062,5CD0000062,ACTIVE,2025-10-15 19:00:00,108.0.5421.140,student0062@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0063,5CD0000063,ACTIVE,2025-10-14 05:00:00,108.0.5422.141,student0063@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0064,5CD0000064,ACTIVE,2025-10-14 21:00:00,108.0.5423.142,student0064@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0065,5CD0000065,ACTIVE,2025-10-16 18:00:00,108.0.5424.143,student0065@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0066,5CD0000066,ACTIVE,2025-10-15 19:00:00,108.0.5425.144,student0066@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0067,5CD0000067,ACTIVE,2025-10-13 14:00:00,108.0.5426.145,student0067@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0068,5CD0000068,ACTIVE,2025-10-15 12:00:00,108.0.5427.146,student0068@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0069,5CD0000069,ACTIVE,2025-10-15 23:00:00,108.0.5428.147,student0069@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0070,5CD0000070,ACTIVE,2025-10-16 18:00:00,108.0.5429.148,student0070@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0071,5CD0000071,ACTIVE,2025-10-13 18:00:00,108.0.5430.149,student0071@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0072,5CD0000072,ACTIVE,2025-10-16 09:00:00,108.0.5431.150,student0072@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0073,5CD0000073,ACTIVE,2025-10-13 16:00:00,108.0.5432.151,student0073@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0074,5CD0000074,ACTIVE,2025-10-16 21:00:00,108.0.5433.152,student0074@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0075,5CD0000075,ACTIVE,2025-10-14 23:00:00,108.0.5434.153,student0075@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0076,5CD0000076,ACTIVE,2025-10-14 08:00:00,108.0.5435.154,student0076@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0077,5CD0000077,ACTIVE,2025-10-16 11:00:00,108.0.5436.155,student0077@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0078,5CD0000078,ACTIVE,2025-10-13 06:00:00,108.0.5437.156,student0078@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0079,5CD0000079,ACTIVE,2025-10-16 12:00:00,108.0.5438.157,student0079@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0080,5CD0000080,ACTIVE,2025-10-15 16:00:00,108.0.5439.158,student0080@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0081,5CD0000081,ACTIVE,2025-10-13 13:00:00,108.0.5440.159,student0081@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0082,5CD0000082,ACTIVE,2025-10-14 05:00:00,108.0.5441.160,student0082@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0083,5CD0000083,ACTIVE,2025-10-14 13:00:00,108.0.5442.161,student0083@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0084,5CD0000084,ACTIVE,2025-10-13 19:00:00,108.0.5443.162,student0084@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0085,5CD0000085,ACTIVE,2025-10-15 18:00:00,108.0.5444.163,student0085@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0086,5CD0000086,ACTIVE,2025-10-13 11:00:00,108.0.5445.164,student0086@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0087,5CD0000087,ACTIVE,2025-10-15 17:00:00,108.0.5446.165,student0087@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0088,5CD0000088,ACTIVE,2025-10-13 21:00:00,108.0.5447.166,student0088@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0089,5CD0000089,ACTIVE,2025-10-15 08:00:00,108.0.5448.167,student0089@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0090,5CD0000090,ACTIVE,2025-10-16 18:00:00,108.0.5449.168,student0090@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0091,5CD0000091,ACTIVE,2025-10-16 12:00:00,108.0.5450.169,student0091@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0092,5CD0000092,ACTIVE,2025-10-16 09:00:00,108.0.5451.170,student0092@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0093,5CD0000093,ACTIVE,2025-10-14 11:00:00,108.0.5452.171,student0093@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0094,5CD0000094,ACTIVE,2025-10-14 21:00:00,108.0.5453.172,student0094@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0095,5CD0000095,ACTIVE,2025-09-08 18:00:00,108.0.5454.173,student0095@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0096,5CD0000096,ACTIVE,2025-10-13 01:00:00,108.0.5455.174,student0096@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0097,5CD0000097,ACTIVE,2025-10-16 05:00:00,108.0.5456.175,student0097@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0098,5CD0000098,ACTIVE,2025-10-14 13:00:00,108.0.5457.176,student0098@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0099,5CD0000099,ACTIVE,2025-10-14 12:00:00,108.0.5458.177,student0099@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0100,5CD0000100,ACTIVE,2025-10-14 15:00:00,108.0.5359.128,student0100@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0101,5CD0000101,ACTIVE,2025-10-14 10:00:00,108.0.5360.129,student0101@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0102,5CD0000102,ACTIVE,2025-10-13 11:00:00,108.0.5361.130,student0102@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0103,5CD0000103,ACTIVE,2025-10-15 13:00:00,108.0.5362.131,student0103@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0104,5CD0000104,ACTIVE,2025-10-15 01:00:00,108.0.5363.132,student0104@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0105,5CD0000105,ACTIVE,2025-10-13 20:00:00,108.0.5364.133,student0105@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0106,5CD0000106,ACTIVE,2025-10-16 20:00:00,108.0.5365.134,student0106@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0107,5CD0000107,ACTIVE,2025-10-16 22:00:00,108.0.5366.135,student0107@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0108,5CD0000108,ACTIVE,2025-10-14 01:00:00,108.0.5367.136,student0108@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0109,5CD0000109,ACTIVE,2025-10-15 19:00:00,108.0.5368.137,student0109@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0110,5CD0000110,ACTIVE,2025-10-16 03:00:00,108.0.5369.138,student0110@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0111,5CD0000111,ACTIVE,2025-10-13 03:00:00,108.0.5370.139,student0111@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0112,5CD0000112,ACTIVE,2025-10-15 13:00:00,108.0.5371.140,student0112@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0113,5CD0000113,ACTIVE,2025-10-14 23:00:00,108.0.5372.141,student0113@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0114,5CD0000114,ACTIVE,2025-10-16 10:00:00,108.0.5373.142,student0114@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0115,5CD0000115,ACTIVE,2025-10-14 21:00:00,108.0.5374.143,student0115@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0116,5CD0000116,ACTIVE,2025-10-15 17:00:00,108.0.5375.144,student0116@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0117,5CD0000117,ACTIVE,2025-10-16 07:00:00,108.0.5376.145,student0117@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0118,5CD0000118,ACTIVE,2025-10-16 15:00:00,108.0.5377.146,student0118@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0119,5CD0000119,ACTIVE,2025-09-09 22:00:00,108.0.5378.147,student0119@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0120,5CD0000120,ACTIVE,2025-10-13 06:00:00,108.0.5379.148,student0120@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0121,5CD0000121,ACTIVE,2025-10-13 19:00:00,108.0.5380.149,student0121@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0122,5CD0000122,ACTIVE,2025-10-15 02:00:00,108.0.5381.150,student0122@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0123,5CD0000123,ACTIVE,2025-10-13 15:00:00,108.0.5382.151,student0123@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0124,5CD0000124,ACTIVE,2025-10-15 01:00:00,108.0.5383.152,student0124@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0125,5CD0000125,ACTIVE,2025-10-16 00:00:00,108.0.5384.153,student0125@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0126,5CD0000126,ACTIVE,2025-10-14 13:00:00,108.0.5385.154,student0126@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0127,5CD0000127,ACTIVE,2025-10-14 23:00:00,108.0.5386.155,student0127@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0128,5CD0000128,ACTIVE,2025-10-16 06:00:00,108.0.5387.156,student0128@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0129,5CD0000129,ACTIVE,2025-10-14 14:00:00,108.0.5388.157,student0129@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0130,5CD0000130,ACTIVE,2025-10-16 06:00:00,108.0.5389.158,student0130@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0131,5CD0000131,ACTIVE,2025-10-15 20:00:00,108.0.5390.159,student0131@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0132,5CD0000132,ACTIVE,2025-10-15 17:00:00,108.0.5391.160,student0132@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0133,5CD0000133,ACTIVE,2025-10-14 04:00:00,108.0.5392.161,student0133@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0134,5CD0000134,ACTIVE,2025-10-13 02:00:00,108.0.5393.162,student0134@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0135,5CD0000135,ACTIVE,2025-10-16 19:00:00,108.0.5394.163,student0135@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0136,5CD0000136,ACTIVE,2025-10-16 03:00:00,108.0.5395.164,student0136@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0137,5CD0000137,ACTIVE,2025-10-13 10:00:00,108.0.5396.165,student0137@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0138,5CD0000138,ACTIVE,2025-10-14 11:00:00,108.0.5397.166,student0138@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0139,5CD0000139,ACTIVE,2025-10-14 07:00:00,108.0.5398.167,student0139@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0140,5CD0000140,ACTIVE,2025-10-14 16:00:00,108.0.5399.168,student0140@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0141,5CD0000141,ACTIVE,2025-10-16 14:00:00,108.0.5400.169,student0141@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0142,5CD0000142,ACTIVE,2025-10-16 16:00:00,108.0.5401.170,student0142@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0143,5CD0000143,ACTIVE,2025-10-15 04:00:00,108.0.5402.171,student0143@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0144,5CD0000144,ACTIVE,2025-10-14 09:00:00,108.0.5403.172,student0144@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0145,5CD0000145,ACTIVE,2025-10-13 19:00:00,108.0.5404.173,student0145@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0146,5CD0000146,ACTIVE,2025-10-16 22:00:00,108.0.5405.174,student0146@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0147,5CD0000147,ACTIVE,2025-10-15 15:00:00,108.0.5406.175,student0147@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0148,5CD0000148,ACTIVE,2025-10-13 04:00:00,108.0.5407.176,student0148@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0149,5CD0000149,ACTIVE,2025-10-14 07:00:00,108.0.5408.177,student0149@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0150,5CD0000150,ACTIVE,2025-10-13 19:00:00,108.0.5409.128,student0150@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0151,5CD0000151,ACTIVE,2025-10-14 05:00:00,108.0.5410.129,student0151@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0152,5CD0000152,ACTIVE,2025-10-14 14:00:00,108.0.5411.130,student0152@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0153,5CD0000153,ACTIVE,2025-10-14 06:00:00,108.0.5412.131,student0153@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0154,5CD0000154,ACTIVE,2025-10-13 22:00:00,108.0.5413.132,student0154@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0155,5CD0000155,ACTIVE,2025-10-14 03:00:00,108.0.5414.133,student0155@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0156,5CD0000156,ACTIVE,2025-10-14 14:00:00,108.0.5415.134,student0156@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0157,5CD0000157,ACTIVE,2025-10-14 21:00:00,108.0.5416.135,student0157@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0158,5CD0000158,ACTIVE,2025-10-16 21:00:00,108.0.5417.136,student0158@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0159,5CD0000159,ACTIVE,2025-10-14 13:00:00,108.0.5418.137,student0159@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0160,5CD0000160,ACTIVE,2025-10-15 05:00:00,108.0.5419.138,student0160@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0161,5CD0000161,ACTIVE,2025-10-14 17:00:00,108.0.5420.139,student0161@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0162,5CD0000162,ACTIVE,2025-10-14 12:00:00,108.0.5421.140,student0162@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0163,5CD0000163,ACTIVE,2025-10-13 06:00:00,108.0.5422.141,student0163@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0164,5CD0000164,ACTIVE,2025-10-15 00:00:00,108.0.5423.142,student0164@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0165,5CD0000165,ACTIVE,2025-10-15 17:00:00,108.0.5424.143,student0165@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0166,5CD0000166,ACTIVE,2025-10-15 22:00:00,108.0.5425.144,student0166@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0167,5CD0000167,ACTIVE,2025-10-15 11:00:00,108.0.5426.145,student0167@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0168,5CD0000168,ACTIVE,2025-10-15 21:00:00,108.0.5427.146,student0168@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0169,5CD0000169,ACTIVE,2025-10-13 13:00:00,108.0.5428.147,student0169@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0170,5CD0000170,ACTIVE,2025-10-11 15:00:00,108.0.5429.148,student0170@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0171,5CD0000171,ACTIVE,2025-10-15 08:00:00,108.0.5430.149,student0171@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0172,5CD0000172,ACTIVE,2025-10-13 05:00:00,108.0.5431.150,student0172@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0173,5CD0000173,ACTIVE,2025-10-14 10:00:00,108.0.5432.151,student0173@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0174,5CD0000174,ACTIVE,2025-10-15 17:00:00,108.0.5433.152,student0174@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0175,5CD0000175,ACTIVE,2025-10-14 17:00:00,108.0.5434.153,student0175@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0176,5CD0000176,ACTIVE,2025-10-15 02:00:00,108.0.5435.154,student0176@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0177,5CD0000177,ACTIVE,2025-10-16 19:00:00,108.0.5436.155,student0177@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0178,5CD0000178,DISABLED,2025-10-07 01:00:00,108.0.5437.156,student0178@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0179,5CD0000179,ACTIVE,2025-10-15 04:00:00,108.0.5438.157,student0179@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0180,5CD0000180,ACTIVE,2025-09-17 19:00:00,108.0.5439.158,student0180@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0181,5CD0000181,ACTIVE,2025-10-13 01:00:00,108.0.5440.159,student0181@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0182,5CD0000182,ACTIVE,2025-10-15 19:00:00,108.0.5441.160,student0182@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0183,5CD0000183,ACTIVE,2025-10-16 01:00:00,108.0.5442.161,student0183@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0184,5CD0000184,ACTIVE,2025-10-14 04:00:00,108.0.5443.162,student0184@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0185,5CD0000185,ACTIVE,2025-10-16 14:00:00,108.0.5444.163,student0185@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0186,5CD0000186,ACTIVE,2025-10-14 06:00:00,108.0.5445.164,student0186@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0187,5CD0000187,ACTIVE,2025-10-15 11:00:00,108.0.5446.165,student0187@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0188,5CD0000188,ACTIVE,2025-10-16 12:00:00,108.0.5447.166,student0188@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0189,5CD0000189,ACTIVE,2025-10-14 22:00:00,108.0.5448.167,student0189@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0190,5CD0000190,ACTIVE,2025-10-13 05:00:00,108.0.5449.168,student0190@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0191,5CD0000191,ACTIVE,2025-10-15 15:00:00,108.0.5450.169,student0191@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0192,5CD0000192,ACTIVE,2025-10-15 22:00:00,108.0.5451.170,student0192@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0193,5CD0000193,ACTIVE,2025-10-16 08:00:00,108.0.5452.171,student0193@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0194,5CD0000194,ACTIVE,2025-10-13 23:00:00,108.0.5453.172,student0194@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0195,5CD0000195,ACTIVE,2025-10-13 10:00:00,108.0.5454.173,student0195@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0196,5CD0000196,ACTIVE,2025-10-14 19:00:00,108.0.5455.174,student0196@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0197,5CD0000197,ACTIVE,2025-10-13 18:00:00,108.0.5456.175,student0197@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0198,5CD0000198,ACTIVE,2025-10-16 12:00:00,108.0.5457.176,student0198@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0199,5CD0000199,ACTIVE,2025-10-14 16:00:00,108.0.5458.177,student0199@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0200,5CD0000200,ACTIVE,2025-10-15 15:00:00,108.0.5359.128,student0200@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0201,5CD0000201,ACTIVE,2025-10-16 02:00:00,108.0.5360.129,student0201@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0202,5CD0000202,ACTIVE,2025-10-13 11:00:00,108.0.5361.130,student0202@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0203,5CD0000203,ACTIVE,2025-10-13 19:00:00,108.0.5362.131,student0203@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0204,5CD0000204,ACTIVE,2025-10-13 06:00:00,108.0.5363.132,student0204@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0205,5CD0000205,ACTIVE,2025-10-15 17:00:00,108.0.5364.133,student0205@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0206,5CD0000206,ACTIVE,2025-10-14 22:00:00,108.0.5365.134,student0206@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0207,5CD0000207,ACTIVE,2025-10-13 20:00:00,108.0.5366.135,student0207@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0208,5CD0000208,ACTIVE,2025-10-16 21:00:00,108.0.5367.136,student0208@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0209,5CD0000209,ACTIVE,2025-10-16 19:00:00,108.0.5368.137,student0209@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0210,5CD0000210,ACTIVE,2025-10-16 12:00:00,108.0.5369.138,student0210@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0211,5CD0000211,ACTIVE,2025-10-15 00:00:00,108.0.5370.139,student0211@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0212,5CD0000212,DISABLED,2025-10-03 07:00:00,108.0.5371.140,student0212@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0213,5CD0000213,ACTIVE,2025-10-15 00:00:00,108.0.5372.141,student0213@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0214,5CD0000214,ACTIVE,2025-10-15 05:00:00,108.0.5373.142,student0214@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0215,5CD0000215,ACTIVE,2025-10-15 14:00:00,108.0.5374.143,student0215@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0216,5CD0000216,ACTIVE,2025-10-16 09:00:00,108.0.5375.144,student0216@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0217,5CD0000217,ACTIVE,2025-10-14 10:00:00,108.0.5376.145,student0217@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0218,5CD0000218,ACTIVE,2025-10-13 20:00:00,108.0.5377.146,student0218@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0219,5CD0000219,ACTIVE,2025-10-13 10:00:00,108.0.5378.147,student0219@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0220,5CD0000220,ACTIVE,2025-09-23 06:00:00,108.0.5379.148,student0220@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0221,5CD0000221,ACTIVE,2025-10-16 12:00:00,108.0.5380.149,student0221@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0222,5CD0000222,ACTIVE,2025-10-14 00:00:00,108.0.5381.150,student0222@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0223,5CD0000223,ACTIVE,2025-10-16 15:00:00,108.0.5382.151,student0223@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0224,5CD0000224,ACTIVE,2025-10-16 14:00:00,108.0.5383.152,student0224@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0225,5CD0000225,ACTIVE,2025-10-15 22:00:00,108.0.5384.153,student0225@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0226,5CD0000226,ACTIVE,2025-10-14 11:00:00,108.0.5385.154,student0226@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0227,5CD0000227,ACTIVE,2025-10-13 23:00:00,108.0.5386.155,student0227@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0228,5CD0000228,ACTIVE,2025-10-14 03:00:00,108.0.5387.156,student0228@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0229,5CD0000229,ACTIVE,2025-10-14 00:00:00,108.0.5388.157,student0229@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0230,5CD0000230,ACTIVE,2025-10-14 07:00:00,108.0.5389.158,student0230@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0231,5CD0000231,ACTIVE,2025-10-14 07:00:00,108.0.5390.159,student0231@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0232,5CD0000232,ACTIVE,2025-10-13 02:00:00,108.0.5391.160,student0232@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0233,5CD0000233,ACTIVE,2025-10-13 02:00:00,108.0.5392.161,student0233@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0234,5CD0000234,ACTIVE,2025-10-16 18:00:00,108.0.5393.162,student0234@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0235,5CD0000235,ACTIVE,2025-10-13 20:00:00,108.0.5394.163,student0235@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0236,5CD0000236,ACTIVE,2025-10-16 08:00:00,108.0.5395.164,student0236@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0237,5CD0000237,ACTIVE,2025-10-14 07:00:00,108.0.5396.165,student0237@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0238,5CD0000238,ACTIVE,2025-10-13 22:00:00,108.0.5397.166,student0238@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0239,5CD0000239,ACTIVE,2025-10-16 21:00:00,108.0.5398.167,student0239@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0240,5CD0000240,ACTIVE,2025-10-13 23:00:00,108.0.5399.168,student0240@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0241,5CD0000241,ACTIVE,2025-10-17 00:00:00,108.0.5400.169,student0241@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0242,5CD0000242,ACTIVE,2025-10-13 08:00:00,108.0.5401.170,student0242@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0243,5CD0000243,ACTIVE,2025-10-13 17:00:00,108.0.5402.171,student0243@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0244,5CD0000244,ACTIVE,2025-10-13 22:00:00,108.0.5403.172,student0244@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0245,5CD0000245,ACTIVE,2025-10-16 04:00:00,108.0.5404.173,student0245@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0246,5CD0000246,ACTIVE,2025-10-15 01:00:00,108.0.5405.174,student0246@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0247,5CD0000247,ACTIVE,2025-10-14 09:00:00,108.0.5406.175,student0247@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0248,5CD0000248,ACTIVE,2025-10-14 17:00:00,108.0.5407.176,student0248@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0249,5CD0000249,ACTIVE,2025-10-16 16:00:00,108.0.5408.177,student0249@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0250,5CD0000250,ACTIVE,2025-10-16 03:00:00,108.0.5409.128,student0250@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0251,5CD0000251,ACTIVE,2025-10-13 13:00:00,108.0.5410.129,student0251@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0252,5CD0000252,ACTIVE,2025-10-14 21:00:00,108.0.5411.130,student0252@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0253,5CD0000253,ACTIVE,2025-10-16 14:00:00,108.0.5412.131,student0253@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0254,5CD0000254,ACTIVE,2025-09-05 17:00:00,108.0.5413.132,student0254@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0255,5CD0000255,ACTIVE,2025-10-14 21:00:00,108.0.5414.133,student0255@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0256,5CD0000256,ACTIVE,2025-10-13 14:00:00,108.0.5415.134,student0256@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0257,5CD0000257,ACTIVE,2025-10-16 10:00:00,108.0.5416.135,student0257@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0258,5CD0000258,ACTIVE,2025-10-15 02:00:00,108.0.5417.136,student0258@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0259,5CD0000259,ACTIVE,2025-10-13 05:00:00,108.0.5418.137,student0259@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0260,5CD0000260,ACTIVE,2025-10-16 13:00:00,108.0.5419.138,student0260@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0261,5CD0000261,ACTIVE,2025-10-13 04:00:00,108.0.5420.139,student0261@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0262,5CD0000262,ACTIVE,2025-10-14 01:00:00,108.0.5421.140,student0262@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0263,5CD0000263,ACTIVE,2025-10-13 15:00:00,108.0.5422.141,student0263@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0264,5CD0000264,ACTIVE,2025-10-14 23:00:00,108.0.5423.142,student0264@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0265,5CD0000265,ACTIVE,2025-10-15 05:00:00,108.0.5424.143,student0265@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0266,5CD0000266,ACTIVE,2025-10-13 16:00:00,108.0.5425.144,student0266@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0267,5CD0000267,DISABLED,2025-10-16 11:00:00,108.0.5426.145,student0267@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0268,5CD0000268,ACTIVE,2025-10-14 17:00:00,108.0.5427.146,student0268@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0269,5CD0000269,ACTIVE,2025-10-15 12:00:00,108.0.5428.147,student0269@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0270,5CD0000270,ACTIVE,2025-10-13 22:00:00,108.0.5429.148,student0270@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0271,5CD0000271,ACTIVE,2025-10-16 10:00:00,108.0.5430.149,student0271@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0272,5CD0000272,ACTIVE,2025-10-16 01:00:00,108.0.5431.150,student0272@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0273,5CD0000273,ACTIVE,2025-10-13 20:00:00,108.0.5432.151,student0273@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0274,5CD0000274,ACTIVE,2025-10-02 00:00:00,108.0.5433.152,student0274@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0275,5CD0000275,ACTIVE,2025-10-16 09:00:00,108.0.5434.153,student0275@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0276,5CD0000276,ACTIVE,2025-10-15 10:00:00,108.0.5435.154,student0276@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0277,5CD0000277,ACTIVE,2025-10-16 09:00:00,108.0.5436.155,student0277@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0278,5CD0000278,ACTIVE,2025-10-15 12:00:00,108.0.5437.156,student0278@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0279,5CD0000279,ACTIVE,2025-10-14 03:00:00,108.0.5438.157,student0279@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0280,5CD0000280,ACTIVE,2025-10-14 10:00:00,108.0.5439.158,student0280@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0281,5CD0000281,ACTIVE,2025-10-13 07:00:00,108.0.5440.159,student0281@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0282,5CD0000282,ACTIVE,2025-10-14 20:00:00,108.0.5441.160,student0282@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0283,5CD0000283,ACTIVE,2025-10-13 01:00:00,108.0.5442.161,student0283@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0284,5CD0000284,ACTIVE,2025-10-15 03:00:00,108.0.5443.162,student0284@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0285,5CD0000285,ACTIVE,2025-10-14 09:00:00,108.0.5444.163,student0285@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0286,5CD0000286,ACTIVE,2025-10-16 23:00:00,108.0.5445.164,student0286@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0287,5CD0000287,ACTIVE,2025-10-14 13:00:00,108.0.5446.165,student0287@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0288,5CD0000288,ACTIVE,2025-10-13 14:00:00,108.0.5447.166,student0288@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0289,5CD0000289,ACTIVE,2025-10-13 02:00:00,108.0.5448.167,student0289@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0290,5CD0000290,ACTIVE,2025-10-16 21:00:00,108.0.5449.168,student0290@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0291,5CD0000291,ACTIVE,2025-10-13 20:00:00,108.0.5450.169,student0291@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0292,5CD0000292,ACTIVE,2025-10-13 19:00:00,108.0.5451.170,student0292@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0293,5CD0000293,ACTIVE,2025-10-13 06:00:00,108.0.5452.171,student0293@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0294,5CD0000294,ACTIVE,2025-10-16 09:00:00,108.0.5453.172,student0294@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0295,5CD0000295,ACTIVE,2025-10-13 08:00:00,108.0.5454.173,student0295@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0296,5CD0000296,ACTIVE,2025-10-15 04:00:00,108.0.5455.174,student0296@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0297,5CD0000297,ACTIVE,2025-10-16 15:00:00,108.0.5456.175,student0297@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0298,5CD0000298,ACTIVE,2025-10-13 13:00:00,108.0.5457.176,student0298@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0299,5CD0000299,ACTIVE,2025-10-13 19:00:00,108.0.5458.177,student0299@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0300,5CD0000300,DISABLED,2025-10-02 09:00:00,108.0.5359.128,student0300@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0301,5CD0000301,ACTIVE,2025-10-14 20:00:00,108.0.5360.129,student0301@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0302,5CD0000302,ACTIVE,2025-10-15 01:00:00,108.0.5361.130,student0302@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0303,5CD0000303,ACTIVE,2025-10-14 17:00:00,108.0.5362.131,student0303@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0304,5CD0000304,ACTIVE,2025-10-15 11:00:00,108.0.5363.132,student0304@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0305,5CD0000305,ACTIVE,2025-10-14 14:00:00,108.0.5364.133,student0305@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0306,5CD0000306,ACTIVE,2025-10-16 08:00:00,108.0.5365.134,student0306@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0307,5CD0000307,ACTIVE,2025-10-16 01:00:00,108.0.5366.135,student0307@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0308,5CD0000308,ACTIVE,2025-10-14 16:00:00,108.0.5367.136,student0308@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0309,5CD0000309,ACTIVE,2025-10-16 12:00:00,108.0.5368.137,student0309@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0310,5CD0000310,ACTIVE,2025-10-14 19:00:00,108.0.5369.138,student0310@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0311,5CD0000311,ACTIVE,2025-10-13 18:00:00,108.0.5370.139,student0311@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0312,5CD0000312,ACTIVE,2025-10-16 04:00:00,108.0.5371.140,student0312@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0313,5CD0000313,ACTIVE,2025-10-14 13:00:00,108.0.5372.141,student0313@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0314,5CD0000314,ACTIVE,2025-10-14 15:00:00,108.0.5373.142,student0314@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0315,5CD0000315,ACTIVE,2025-10-15 15:00:00,108.0.5374.143,student0315@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0316,5CD0000316,ACTIVE,2025-10-15 07:00:00,108.0.5375.144,student0316@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0317,5CD0000317,ACTIVE,2025-10-14 23:00:00,108.0.5376.145,student0317@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0318,5CD0000318,ACTIVE,2025-10-14 22:00:00,108.0.5377.146,student0318@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0319,5CD0000319,ACTIVE,2025-10-13 12:00:00,108.0.5378.147,student0319@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0320,5CD0000320,ACTIVE,2025-10-14 09:00:00,108.0.5379.148,student0320@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0321,5CD0000321,ACTIVE,2025-10-14 03:00:00,108.0.5380.149,student0321@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0322,5CD0000322,ACTIVE,2025-10-13 10:00:00,108.0.5381.150,student0322@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0323,5CD0000323,ACTIVE,2025-10-15 22:00:00,108.0.5382.151,student0323@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0324,5CD0000324,ACTIVE,2025-10-16 04:00:00,108.0.5383.152,student0324@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0325,5CD0000325,ACTIVE,2025-10-15 00:00:00,108.0.5384.153,student0325@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0326,5CD0000326,ACTIVE,2025-10-14 05:00:00,108.0.5385.154,student0326@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0327,5CD0000327,ACTIVE,2025-10-15 18:00:00,108.0.5386.155,student0327@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0328,5CD0000328,ACTIVE,2025-10-15 17:00:00,108.0.5387.156,student0328@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0329,5CD0000329,ACTIVE,2025-10-16 07:00:00,108.0.5388.157,student0329@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0330,5CD0000330,ACTIVE,2025-10-16 11:00:00,108.0.5389.158,student0330@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0331,5CD0000331,ACTIVE,2025-10-16 06:00:00,108.0.5390.159,student0331@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0332,5CD0000332,ACTIVE,2025-10-15 14:00:00,108.0.5391.160,student0332@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0333,5CD0000333,ACTIVE,2025-10-15 08:00:00,108.0.5392.161,student0333@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0334,5CD0000334,ACTIVE,2025-10-15 09:00:00,108.0.5393.162,student0334@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0335,5CD0000335,ACTIVE,2025-10-13 05:00:00,108.0.5394.163,student0335@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0336,5CD0000336,ACTIVE,2025-10-16 13:00:00,108.0.5395.164,student0336@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0337,5CD0000337,ACTIVE,2025-10-15 02:00:00,108.0.5396.165,student0337@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0338,5CD0000338,ACTIVE,2025-10-13 08:00:00,108.0.5397.166,student0338@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0339,5CD0000339,DISABLED,2025-10-10 17:00:00,108.0.5398.167,student0339@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0340,5CD0000340,ACTIVE,2025-10-15 21:00:00,108.0.5399.168,student0340@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0341,5CD0000341,ACTIVE,2025-10-13 13:00:00,108.0.5400.169,student0341@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0342,5CD0000342,DISABLED,2025-10-14 21:00:00,108.0.5401.170,student0342@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0343,5CD0000343,ACTIVE,2025-10-13 04:00:00,108.0.5402.171,student0343@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0344,5CD0000344,ACTIVE,2025-10-13 06:00:00,108.0.5403.172,student0344@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0345,5CD0000345,ACTIVE,2025-10-17 00:00:00,108.0.5404.173,student0345@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0346,5CD0000346,ACTIVE,2025-10-13 11:00:00,108.0.5405.174,student0346@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0347,5CD0000347,ACTIVE,2025-10-15 15:00:00,108.0.5406.175,student0347@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0348,5CD0000348,ACTIVE,2025-09-17 04:00:00,108.0.5407.176,student0348@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0349,5CD0000349,ACTIVE,2025-10-14 17:00:00,108.0.5408.177,student0349@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0350,5CD0000350,ACTIVE,2025-10-15 01:00:00,108.0.5409.128,student0350@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0351,5CD0000351,ACTIVE,2025-10-14 14:00:00,108.0.5410.129,student0351@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0352,5CD0000352,ACTIVE,2025-10-15 22:00:00,108.0.5411.130,student0352@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0353,5CD0000353,ACTIVE,2025-10-16 07:00:00,108.0.5412.131,student0353@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0354,5CD0000354,ACTIVE,2025-10-13 14:00:00,108.0.5413.132,student0354@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0355,5CD0000355,ACTIVE,2025-10-16 08:00:00,108.0.5414.133,student0355@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0356,5CD0000356,ACTIVE,2025-10-16 01:00:00,108.0.5415.134,student0356@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0357,5CD0000357,ACTIVE,2025-10-13 19:00:00,108.0.5416.135,student0357@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0358,5CD0000358,ACTIVE,2025-10-13 07:00:00,108.0.5417.136,student0358@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0359,5CD0000359,ACTIVE,2025-10-15 08:00:00,108.0.5418.137,student0359@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0360,5CD0000360,ACTIVE,2025-10-15 03:00:00,108.0.5419.138,student0360@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0361,5CD0000361,ACTIVE,2025-10-13 09:00:00,108.0.5420.139,student0361@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0362,5CD0000362,ACTIVE,2025-10-13 04:00:00,108.0.5421.140,student0362@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0363,5CD0000363,ACTIVE,2025-10-15 16:00:00,108.0.5422.141,student0363@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0364,5CD0000364,ACTIVE,2025-10-16 10:00:00,108.0.5423.142,student0364@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0365,5CD0000365,ACTIVE,2025-10-16 23:00:00,108.0.5424.143,student0365@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0366,5CD0000366,ACTIVE,2025-10-16 15:00:00,108.0.5425.144,student0366@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0367,5CD0000367,ACTIVE,2025-10-13 10:00:00,108.0.5426.145,student0367@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0368,5CD0000368,ACTIVE,2025-10-14 13:00:00,108.0.5427.146,student0368@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0369,5CD0000369,ACTIVE,2025-10-13 13:00:00,108.0.5428.147,student0369@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0370,5CD0000370,ACTIVE,2025-10-15 07:00:00,108.0.5429.148,student0370@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0371,5CD0000371,ACTIVE,2025-10-14 03:00:00,108.0.5430.149,student0371@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0372,5CD0000372,ACTIVE,2025-10-15 12:00:00,108.0.5431.150,student0372@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0373,5CD0000373,ACTIVE,2025-10-14 17:00:00,108.0.5432.151,student0373@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0374,5CD0000374,ACTIVE,2025-10-15 20:00:00,108.0.5433.152,student0374@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0375,5CD0000375,ACTIVE,2025-10-14 06:00:00,108.0.5434.153,student0375@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0376,5CD0000376,ACTIVE,2025-10-15 21:00:00,108.0.5435.154,student0376@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0377,5CD0000377,ACTIVE,2025-10-07 22:00:00,108.0.5436.155,student0377@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0378,5CD0000378,ACTIVE,2025-10-14 01:00:00,108.0.5437.156,student0378@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0379,5CD0000379,ACTIVE,2025-10-16 18:00:00,108.0.5438.157,student0379@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0380,5CD0000380,ACTIVE,2025-10-13 05:00:00,108.0.5439.158,student0380@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0381,5CD0000381,ACTIVE,2025-10-13 07:00:00,108.0.5440.159,student0381@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0382,5CD0000382,ACTIVE,2025-10-16 12:00:00,108.0.5441.160,student0382@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0383,5CD0000383,ACTIVE,2025-10-15 18:00:00,108.0.5442.161,student0383@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0384,5CD0000384,ACTIVE,2025-10-16 17:00:00,108.0.5443.162,student0384@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0385,5CD0000385,ACTIVE,2025-10-15 14:00:00,108.0.5444.163,student0385@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0386,5CD0000386,ACTIVE,2025-10-15 18:00:00,108.0.5445.164,student0386@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0387,5CD0000387,ACTIVE,2025-10-15 04:00:00,108.0.5446.165,student0387@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0388,5CD0000388,ACTIVE,2025-10-13 13:00:00,108.0.5447.166,student0388@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0389,5CD0000389,ACTIVE,2025-10-16 03:00:00,108.0.5448.167,student0389@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0390,5CD0000390,ACTIVE,2025-10-16 11:00:00,108.0.5449.168,student0390@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0391,5CD0000391,ACTIVE,2025-10-16 09:00:00,108.0.5450.169,student0391@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0392,5CD0000392,ACTIVE,2025-10-16 22:00:00,108.0.5451.170,student0392@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0393,5CD0000393,ACTIVE,2025-10-14 01:00:00,108.0.5452.171,student0393@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0394,5CD0000394,ACTIVE,2025-10-16 06:00:00,108.0.5453.172,student0394@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0395,5CD0000395,ACTIVE,2025-10-16 09:00:00,108.0.5454.173,student0395@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0396,5CD0000396,ACTIVE,2025-10-16 08:00:00,108.0.5455.174,student0396@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0397,5CD0000397,ACTIVE,2025-10-13 14:00:00,108.0.5456.175,student0397@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0398,5CD0000398,ACTIVE,2025-10-16 10:00:00,108.0.5457.176,student0398@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0399,5CD0000399,ACTIVE,2025-10-16 15:00:00,108.0.5458.177,student0399@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0400,5CD0000400,ACTIVE,2025-10-15 09:00:00,108.0.5359.128,student0400@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0401,5CD0000401,ACTIVE,2025-10-13 12:00:00,108.0.5360.129,student0401@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0402,5CD0000402,ACTIVE,2025-10-16 20:00:00,108.0.5361.130,student0402@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0403,5CD0000403,ACTIVE,2025-10-15 14:00:00,108.0.5362.131,student0403@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0404,5CD0000404,ACTIVE,2025-10-15 08:00:00,108.0.5363.132,student0404@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0405,5CD0000405,ACTIVE,2025-10-15 14:00:00,108.0.5364.133,student0405@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0406,5CD0000406,ACTIVE,2025-10-15 01:00:00,108.0.5365.134,student0406@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0407,5CD0000407,ACTIVE,2025-10-16 06:00:00,108.0.5366.135,student0407@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0408,5CD0000408,ACTIVE,2025-10-15 23:00:00,108.0.5367.136,student0408@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0409,5CD0000409,ACTIVE,2025-10-13 09:00:00,108.0.5368.137,student0409@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0410,5CD0000410,ACTIVE,2025-10-13 20:00:00,108.0.5369.138,student0410@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0411,5CD0000411,ACTIVE,2025-10-13 06:00:00,108.0.5370.139,student0411@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0412,5CD0000412,ACTIVE,2025-10-14 11:00:00,108.0.5371.140,student0412@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0413,5CD0000413,ACTIVE,2025-10-14 04:00:00,108.0.5372.141,student0413@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0414,5CD0000414,ACTIVE,2025-10-14 08:00:00,108.0.5373.142,student0414@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0415,5CD0000415,ACTIVE,2025-10-16 21:00:00,108.0.5374.143,student0415@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0416,5CD0000416,ACTIVE,2025-10-15 19:00:00,108.0.5375.144,student0416@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0417,5CD0000417,ACTIVE,2025-10-15 14:00:00,108.0.5376.145,student0417@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0418,5CD0000418,ACTIVE,2025-10-14 07:00:00,108.0.5377.146,student0418@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0419,5CD0000419,ACTIVE,2025-10-14 05:00:00,108.0.5378.147,student0419@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0420,5CD0000420,ACTIVE,2025-10-14 17:00:00,108.0.5379.148,student0420@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0421,5CD0000421,ACTIVE,2025-10-16 09:00:00,108.0.5380.149,student0421@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0422,5CD0000422,ACTIVE,2025-10-15 07:00:00,108.0.5381.150,student0422@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0423,5CD0000423,ACTIVE,2025-10-13 07:00:00,108.0.5382.151,student0423@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0424,5CD0000424,ACTIVE,2025-10-14 04:00:00,108.0.5383.152,student0424@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0425,5CD0000425,ACTIVE,2025-10-15 13:00:00,108.0.5384.153,student0425@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0426,5CD0000426,ACTIVE,2025-10-15 08:00:00,108.0.5385.154,student0426@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0427,5CD0000427,ACTIVE,2025-10-13 09:00:00,108.0.5386.155,student0427@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0428,5CD0000428,ACTIVE,2025-10-15 09:00:00,108.0.5387.156,student0428@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0429,5CD0000429,ACTIVE,2025-10-13 04:00:00,108.0.5388.157,student0429@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0430,5CD0000430,ACTIVE,2025-10-16 13:00:00,108.0.5389.158,student0430@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0431,5CD0000431,ACTIVE,2025-10-14 10:00:00,108.0.5390.159,student0431@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0432,5CD0000432,ACTIVE,2025-10-16 20:00:00,108.0.5391.160,student0432@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0433,5CD0000433,ACTIVE,2025-10-16 06:00:00,108.0.5392.161,student0433@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0434,5CD0000434,ACTIVE,2025-10-15 23:00:00,108.0.5393.162,student0434@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0435,5CD0000435,ACTIVE,2025-10-14 08:00:00,108.0.5394.163,student0435@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0436,5CD0000436,ACTIVE,2025-10-14 07:00:00,108.0.5395.164,student0436@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0437,5CD0000437,ACTIVE,2025-10-15 00:00:00,108.0.5396.165,student0437@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0438,5CD0000438,ACTIVE,2025-10-13 11:00:00,108.0.5397.166,student0438@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0439,5CD0000439,ACTIVE,2025-10-16 08:00:00,108.0.5398.167,student0439@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0440,5CD0000440,ACTIVE,2025-10-14 16:00:00,108.0.5399.168,student0440@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0441,5CD0000441,ACTIVE,2025-10-16 02:00:00,108.0.5400.169,student0441@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0442,5CD0000442,ACTIVE,2025-10-14 23:00:00,108.0.5401.170,student0442@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0443,5CD0000443,ACTIVE,2025-10-15 22:00:00,108.0.5402.171,student0443@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0444,5CD0000444,ACTIVE,2025-10-13 09:00:00,108.0.5403.172,student0444@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0445,5CD0000445,ACTIVE,2025-10-13 07:00:00,108.0.5404.173,student0445@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0446,5CD0000446,ACTIVE,2025-10-16 08:00:00,108.0.5405.174,student0446@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0447,5CD0000447,ACTIVE,2025-10-14 15:00:00,108.0.5406.175,student0447@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0448,5CD0000448,ACTIVE,2025-10-16 20:00:00,108.0.5407.176,student0448@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0449,5CD0000449,ACTIVE,2025-10-13 04:00:00,108.0.5408.177,student0449@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0450,5CD0000450,ACTIVE,2025-10-16 06:00:00,108.0.5409.128,student0450@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0451,5CD0000451,ACTIVE,2025-10-15 07:00:00,108.0.5410.129,student0451@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0452,5CD0000452,ACTIVE,2025-10-15 05:00:00,108.0.5411.130,student0452@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0453,5CD0000453,ACTIVE,2025-10-16 07:00:00,108.0.5412.131,student0453@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0454,5CD0000454,ACTIVE,2025-10-16 12:00:00,108.0.5413.132,student0454@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0455,5CD0000455,ACTIVE,2025-10-14 18:00:00,108.0.5414.133,student0455@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0456,5CD0000456,ACTIVE,2025-10-15 22:00:00,108.0.5415.134,student0456@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0457,5CD0000457,ACTIVE,2025-10-13 01:00:00,108.0.5416.135,student0457@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0458,5CD0000458,ACTIVE,2025-10-16 00:00:00,108.0.5417.136,student0458@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0459,5CD0000459,ACTIVE,2025-10-16 03:00:00,108.0.5418.137,student0459@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0460,5CD0000460,ACTIVE,2025-10-16 15:00:00,108.0.5419.138,student0460@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0461,5CD0000461,ACTIVE,2025-10-13 12:00:00,108.0.5420.139,student0461@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0462,5CD0000462,ACTIVE,2025-10-14 23:00:00,108.0.5421.140,student0462@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0463,5CD0000463,ACTIVE,2025-10-16 05:00:00,108.0.5422.141,student0463@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0464,5CD0000464,ACTIVE,2025-10-14 15:00:00,108.0.5423.142,student0464@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0465,5CD0000465,ACTIVE,2025-10-14 03:00:00,108.0.5424.143,student0465@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0466,5CD0000466,ACTIVE,2025-10-14 06:00:00,108.0.5425.144,student0466@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0467,5CD0000467,ACTIVE,2025-10-13 04:00:00,108.0.5426.145,student0467@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0468,5CD0000468,ACTIVE,2025-10-13 06:00:00,108.0.5427.146,student0468@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0469,5CD0000469,ACTIVE,2025-10-13 16:00:00,108.0.5428.147,student0469@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0470,5CD0000470,ACTIVE,2025-10-15 03:00:00,108.0.5429.148,student0470@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0471,5CD0000471,ACTIVE,2025-10-16 19:00:00,108.0.5430.149,student0471@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0472,5CD0000472,ACTIVE,2025-10-14 09:00:00,108.0.5431.150,student0472@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0473,5CD0000473,ACTIVE,2025-10-14 10:00:00,108.0.5432.151,student0473@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0474,5CD0000474,ACTIVE,2025-10-15 09:00:00,108.0.5433.152,student0474@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0475,5CD0000475,ACTIVE,2025-10-16 08:00:00,108.0.5434.153,student0475@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0476,5CD0000476,ACTIVE,2025-10-14 16:00:00,108.0.5435.154,student0476@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0477,5CD0000477,ACTIVE,2025-10-15 03:00:00,108.0.5436.155,student0477@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0478,5CD0000478,ACTIVE,2025-10-15 19:00:00,108.0.5437.156,student0478@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0479,5CD0000479,ACTIVE,2025-10-13 14:00:00,108.0.5438.157,student0479@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0480,5CD0000480,ACTIVE,2025-10-15 14:00:00,108.0.5439.158,student0480@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0481,5CD0000481,ACTIVE,2025-10-14 09:00:00,108.0.5440.159,student0481@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0482,5CD0000482,ACTIVE,2025-10-15 04:00:00,108.0.5441.160,student0482@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0483,5CD0000483,ACTIVE,2025-10-14 13:00:00,108.0.5442.161,student0483@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0484,5CD0000484,ACTIVE,2025-10-14 21:00:00,108.0.5443.162,student0484@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0485,5CD0000485,ACTIVE,2025-10-13 23:00:00,108.0.5444.163,student0485@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0486,5CD0000486,ACTIVE,2025-10-13 06:00:00,108.0.5445.164,student0486@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0487,5CD0000487,ACTIVE,2025-10-15 23:00:00,108.0.5446.165,student0487@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0488,5CD0000488,ACTIVE,2025-10-15 16:00:00,108.0.5447.166,student0488@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0489,5CD0000489,ACTIVE,2025-10-16 03:00:00,108.0.5448.167,student0489@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0490,5CD0000490,ACTIVE,2025-10-14 15:00:00,108.0.5449.168,student0490@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0491,5CD0000491,ACTIVE,2025-10-16 09:00:00,108.0.5450.169,student0491@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0492,5CD0000492,ACTIVE,2025-10-02 16:00:00,108.0.5451.170,student0492@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0493,5CD0000493,ACTIVE,2025-10-16 18:00:00,108.0.5452.171,student0493@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0494,5CD0000494,ACTIVE,2025-10-15 22:00:00,108.0.5453.172,student0494@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0495,5CD0000495,ACTIVE,2025-10-16 03:00:00,108.0.5454.173,student0495@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0496,5CD0000496,ACTIVE,2025-10-14 23:00:00,108.0.5455.174,student0496@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0497,5CD0000497,ACTIVE,2025-10-16 02:00:00,108.0.5456.175,student0497@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0498,5CD0000498,ACTIVE,2025-10-16 18:00:00,108.0.5457.176,student0498@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0499,5CD0000499,ACTIVE,2025-10-13 16:00:00,108.0.5458.177,student0499@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0500,5CD0000500,ACTIVE,2025-10-15 06:00:00,108.0.5359.128,student0500@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0501,5CD0000501,ACTIVE,2025-10-15 14:00:00,108.0.5360.129,student0501@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0502,5CD0000502,ACTIVE,2025-10-13 12:00:00,108.0.5361.130,student0502@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0503,5CD0000503,ACTIVE,2025-10-13 11:00:00,108.0.5362.131,student0503@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0504,5CD0000504,ACTIVE,2025-10-14 19:00:00,108.0.5363.132,student0504@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0505,5CD0000505,ACTIVE,2025-10-16 12:00:00,108.0.5364.133,student0505@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0506,5CD0000506,ACTIVE,2025-10-15 14:00:00,108.0.5365.134,student0506@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0507,5CD0000507,ACTIVE,2025-10-16 16:00:00,108.0.5366.135,student0507@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0508,5CD0000508,ACTIVE,2025-10-13 11:00:00,108.0.5367.136,student0508@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0509,5CD0000509,ACTIVE,2025-10-14 15:00:00,108.0.5368.137,student0509@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0510,5CD0000510,ACTIVE,2025-10-14 22:00:00,108.0.5369.138,student0510@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0511,5CD0000511,ACTIVE,2025-10-13 14:00:00,108.0.5370.139,student0511@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0512,5CD0000512,ACTIVE,2025-10-13 02:00:00,108.0.5371.140,student0512@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0513,5CD0000513,ACTIVE,2025-10-15 07:00:00,108.0.5372.141,student0513@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0514,5CD0000514,ACTIVE,2025-10-15 14:00:00,108.0.5373.142,student0514@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0515,5CD0000515,ACTIVE,2025-10-16 00:00:00,108.0.5374.143,student0515@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0516,5CD0000516,ACTIVE,2025-10-15 10:00:00,108.0.5375.144,student0516@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0517,5CD0000517,ACTIVE,2025-10-14 09:00:00,108.0.5376.145,student0517@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0518,5CD0000518,ACTIVE,2025-10-16 03:00:00,108.0.5377.146,student0518@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0519,5CD0000519,ACTIVE,2025-10-14 00:00:00,108.0.5378.147,student0519@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0520,5CD0000520,ACTIVE,2025-10-11 15:00:00,108.0.5379.148,student0520@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0521,5CD0000521,ACTIVE,2025-10-13 01:00:00,108.0.5380.149,student0521@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0522,5CD0000522,ACTIVE,2025-10-14 01:00:00,108.0.5381.150,student0522@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0523,5CD0000523,ACTIVE,2025-10-13 15:00:00,108.0.5382.151,student0523@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0524,5CD0000524,ACTIVE,2025-10-15 13:00:00,108.0.5383.152,student0524@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0525,5CD0000525,ACTIVE,2025-10-14 18:00:00,108.0.5384.153,student0525@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0526,5CD0000526,ACTIVE,2025-10-16 21:00:00,108.0.5385.154,student0526@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0527,5CD0000527,ACTIVE,2025-10-13 15:00:00,108.0.5386.155,student0527@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0528,5CD0000528,ACTIVE,2025-10-15 21:00:00,108.0.5387.156,student0528@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0529,5CD0000529,ACTIVE,2025-10-13 04:00:00,108.0.5388.157,student0529@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0530,5CD0000530,ACTIVE,2025-10-15 00:00:00,108.0.5389.158,student0530@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0531,5CD0000531,ACTIVE,2025-10-13 21:00:00,108.0.5390.159,student0531@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0532,5CD0000532,ACTIVE,2025-10-15 13:00:00,108.0.5391.160,student0532@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0533,5CD0000533,ACTIVE,2025-10-16 18:00:00,108.0.5392.161,student0533@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0534,5CD0000534,ACTIVE,2025-10-14 09:00:00,108.0.5393.162,student0534@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0535,5CD0000535,ACTIVE,2025-10-14 10:00:00,108.0.5394.163,student0535@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0536,5CD0000536,ACTIVE,2025-10-15 18:00:00,108.0.5395.164,student0536@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0537,5CD0000537,ACTIVE,2025-09-06 13:00:00,108.0.5396.165,student0537@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0538,5CD0000538,ACTIVE,2025-10-16 10:00:00,108.0.5397.166,student0538@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0539,5CD0000539,ACTIVE,2025-10-16 12:00:00,108.0.5398.167,student0539@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0540,5CD0000540,ACTIVE,2025-10-16 13:00:00,108.0.5399.168,student0540@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0541,5CD0000541,ACTIVE,2025-10-16 21:00:00,108.0.5400.169,student0541@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0542,5CD0000542,ACTIVE,2025-10-13 10:00:00,108.0.5401.170,student0542@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0543,5CD0000543,ACTIVE,2025-10-16 19:00:00,108.0.5402.171,student0543@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0544,5CD0000544,ACTIVE,2025-10-14 21:00:00,108.0.5403.172,student0544@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0545,5CD0000545,ACTIVE,2025-10-15 09:00:00,108.0.5404.173,student0545@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0546,5CD0000546,ACTIVE,2025-10-14 18:00:00,108.0.5405.174,student0546@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0547,5CD0000547,ACTIVE,2025-10-14 00:00:00,108.0.5406.175,student0547@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0548,5CD0000548,ACTIVE,2025-10-16 01:00:00,108.0.5407.176,student0548@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0549,5CD0000549,ACTIVE,2025-10-16 20:00:00,108.0.5408.177,student0549@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0550,5CD0000550,ACTIVE,2025-10-14 16:00:00,108.0.5409.128,student0550@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0551,5CD0000551,ACTIVE,2025-10-13 22:00:00,108.0.5410.129,student0551@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0552,5CD0000552,ACTIVE,2025-10-14 21:00:00,108.0.5411.130,student0552@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0553,5CD0000553,ACTIVE,2025-10-14 14:00:00,108.0.5412.131,student0553@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0554,5CD0000554,ACTIVE,2025-10-14 11:00:00,108.0.5413.132,student0554@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0555,5CD0000555,ACTIVE,2025-10-16 04:00:00,108.0.5414.133,student0555@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0556,5CD0000556,ACTIVE,2025-10-17 00:00:00,108.0.5415.134,student0556@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0557,5CD0000557,ACTIVE,2025-10-15 02:00:00,108.0.5416.135,student0557@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0558,5CD0000558,ACTIVE,2025-10-14 07:00:00,108.0.5417.136,student0558@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0559,5CD0000559,ACTIVE,2025-10-16 01:00:00,108.0.5418.137,student0559@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0560,5CD0000560,ACTIVE,2025-10-14 05:00:00,108.0.5419.138,student0560@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0561,5CD0000561,ACTIVE,2025-10-14 11:00:00,108.0.5420.139,student0561@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0562,5CD0000562,ACTIVE,2025-10-13 04:00:00,108.0.5421.140,student0562@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0563,5CD0000563,ACTIVE,2025-10-14 08:00:00,108.0.5422.141,student0563@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0564,5CD0000564,ACTIVE,2025-10-13 09:00:00,108.0.5423.142,student0564@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0565,5CD0000565,ACTIVE,2025-10-14 13:00:00,108.0.5424.143,student0565@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0566,5CD0000566,ACTIVE,2025-10-14 10:00:00,108.0.5425.144,student0566@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0567,5CD0000567,ACTIVE,2025-10-14 00:00:00,108.0.5426.145,student0567@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0568,5CD0000568,ACTIVE,2025-10-13 10:00:00,108.0.5427.146,student0568@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0569,5CD0000569,ACTIVE,2025-10-13 13:00:00,108.0.5428.147,student0569@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0570,5CD0000570,ACTIVE,2025-10-13 05:00:00,108.0.5429.148,student0570@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0571,5CD0000571,ACTIVE,2025-10-16 03:00:00,108.0.5430.149,student0571@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0572,5CD0000572,ACTIVE,2025-10-14 17:00:00,108.0.5431.150,student0572@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0573,5CD0000573,ACTIVE,2025-10-16 00:00:00,108.0.5432.151,student0573@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0574,5CD0000574,ACTIVE,2025-10-15 20:00:00,108.0.5433.152,student0574@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0575,5CD0000575,ACTIVE,2025-10-16 16:00:00,108.0.5434.153,student0575@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0576,5CD0000576,ACTIVE,2025-10-14 17:00:00,108.0.5435.154,student0576@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0577,5CD0000577,ACTIVE,2025-10-13 19:00:00,108.0.5436.155,student0577@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0578,5CD0000578,ACTIVE,2025-10-16 14:00:00,108.0.5437.156,student0578@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0579,5CD0000579,ACTIVE,2025-10-16 02:00:00,108.0.5438.157,student0579@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0580,5CD0000580,ACTIVE,2025-10-16 16:00:00,108.0.5439.158,student0580@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0581,5CD0000581,ACTIVE,2025-10-16 22:00:00,108.0.5440.159,student0581@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0582,5CD0000582,ACTIVE,2025-10-15 17:00:00,108.0.5441.160,student0582@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0583,5CD0000583,ACTIVE,2025-10-13 13:00:00,108.0.5442.161,student0583@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0584,5CD0000584,ACTIVE,2025-10-13 07:00:00,108.0.5443.162,student0584@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0585,5CD0000585,ACTIVE,2025-10-16 16:00:00,108.0.5444.163,student0585@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0586,5CD0000586,ACTIVE,2025-10-15 23:00:00,108.0.5445.164,student0586@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0587,5CD0000587,ACTIVE,2025-10-14 10:00:00,108.0.5446.165,student0587@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0588,5CD0000588,ACTIVE,2025-10-14 04:00:00,108.0.5447.166,student0588@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0589,5CD0000589,ACTIVE,2025-10-14 06:00:00,108.0.5448.167,student0589@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0590,5CD0000590,ACTIVE,2025-10-13 03:00:00,108.0.5449.168,student0590@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0591,5CD0000591,DISABLED,2025-10-09 01:00:00,108.0.5450.169,student0591@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0592,5CD0000592,ACTIVE,2025-10-13 14:00:00,108.0.5451.170,student0592@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0593,5CD0000593,ACTIVE,2025-10-13 21:00:00,108.0.5452.171,student0593@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0594,5CD0000594,ACTIVE,2025-10-16 09:00:00,108.0.5453.172,student0594@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0595,5CD0000595,ACTIVE,2025-10-13 21:00:00,108.0.5454.173,student0595@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0596,5CD0000596,ACTIVE,2025-10-16 23:00:00,108.0.5455.174,student0596@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0597,5CD0000597,ACTIVE,2025-10-14 13:00:00,108.0.5456.175,student0597@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0598,5CD0000598,ACTIVE,2025-10-15 04:00:00,108.0.5457.176,student0598@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0599,5CD0000599,ACTIVE,2025-10-15 06:00:00,108.0.5458.177,student0599@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0600,5CD0000600,ACTIVE,2025-10-15 07:00:00,108.0.5359.128,student0600@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0601,5CD0000601,ACTIVE,2025-10-15 13:00:00,108.0.5360.129,student0601@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0602,5CD0000602,ACTIVE,2025-10-14 05:00:00,108.0.5361.130,student0602@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0603,5CD0000603,ACTIVE,2025-10-15 09:00:00,108.0.5362.131,student0603@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0604,5CD0000604,ACTIVE,2025-10-14 05:00:00,108.0.5363.132,student0604@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0605,5CD0000605,ACTIVE,2025-10-15 08:00:00,108.0.5364.133,student0605@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0606,5CD0000606,ACTIVE,2025-10-13 15:00:00,108.0.5365.134,student0606@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0607,5CD0000607,ACTIVE,2025-10-15 00:00:00,108.0.5366.135,student0607@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0608,5CD0000608,ACTIVE,2025-10-16 04:00:00,108.0.5367.136,student0608@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0609,5CD0000609,ACTIVE,2025-10-14 03:00:00,108.0.5368.137,student0609@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0610,5CD0000610,ACTIVE,2025-10-15 13:00:00,108.0.5369.138,student0610@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0611,5CD0000611,ACTIVE,2025-10-14 15:00:00,108.0.5370.139,student0611@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0612,5CD0000612,ACTIVE,2025-10-15 07:00:00,108.0.5371.140,student0612@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0613,5CD0000613,ACTIVE,2025-10-13 18:00:00,108.0.5372.141,student0613@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0614,5CD0000614,ACTIVE,2025-10-15 09:00:00,108.0.5373.142,student0614@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0615,5CD0000615,ACTIVE,2025-10-16 22:00:00,108.0.5374.143,student0615@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0616,5CD0000616,ACTIVE,2025-10-15 23:00:00,108.0.5375.144,student0616@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0617,5CD0000617,ACTIVE,2025-10-16 22:00:00,108.0.5376.145,student0617@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0618,5CD0000618,ACTIVE,2025-10-15 01:00:00,108.0.5377.146,student0618@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0619,5CD0000619,ACTIVE,2025-10-13 23:00:00,108.0.5378.147,student0619@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0620,5CD0000620,ACTIVE,2025-10-13 01:00:00,108.0.5379.148,student0620@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0621,5CD0000621,ACTIVE,2025-10-14 17:00:00,108.0.5380.149,student0621@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0622,5CD0000622,ACTIVE,2025-10-17 00:00:00,108.0.5381.150,student0622@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0623,5CD0000623,ACTIVE,2025-10-13 01:00:00,108.0.5382.151,student0623@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0624,5CD0000624,ACTIVE,2025-10-16 20:00:00,108.0.5383.152,student0624@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0625,5CD0000625,ACTIVE,2025-10-15 11:00:00,108.0.5384.153,student0625@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0626,5CD0000626,ACTIVE,2025-10-13 04:00:00,108.0.5385.154,student0626@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0627,5CD0000627,ACTIVE,2025-10-15 23:00:00,108.0.5386.155,student0627@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0628,5CD0000628,ACTIVE,2025-10-15 12:00:00,108.0.5387.156,student0628@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0629,5CD0000629,ACTIVE,2025-10-16 08:00:00,108.0.5388.157,student0629@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0630,5CD0000630,ACTIVE,2025-10-15 22:00:00,108.0.5389.158,student0630@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0631,5CD0000631,ACTIVE,2025-10-16 06:00:00,108.0.5390.159,student0631@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0632,5CD0000632,ACTIVE,2025-10-14 04:00:00,108.0.5391.160,student0632@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0633,5CD0000633,ACTIVE,2025-10-14 20:00:00,108.0.5392.161,student0633@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0634,5CD0000634,ACTIVE,2025-10-14 17:00:00,108.0.5393.162,student0634@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0635,5CD0000635,ACTIVE,2025-10-16 21:00:00,108.0.5394.163,student0635@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0636,5CD0000636,ACTIVE,2025-10-15 01:00:00,108.0.5395.164,student0636@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0637,5CD0000637,ACTIVE,2025-09-11 23:00:00,108.0.5396.165,student0637@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0638,5CD0000638,ACTIVE,2025-10-16 13:00:00,108.0.5397.166,student0638@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0639,5CD0000639,ACTIVE,2025-10-15 13:00:00,108.0.5398.167,student0639@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0640,5CD0000640,ACTIVE,2025-10-16 08:00:00,108.0.5399.168,student0640@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0641,5CD0000641,ACTIVE,2025-09-07 12:00:00,108.0.5400.169,student0641@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0642,5CD0000642,ACTIVE,2025-10-14 19:00:00,108.0.5401.170,student0642@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0643,5CD0000643,ACTIVE,2025-10-15 09:00:00,108.0.5402.171,student0643@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0644,5CD0000644,ACTIVE,2025-10-15 23:00:00,108.0.5403.172,student0644@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0645,5CD0000645,ACTIVE,2025-10-13 15:00:00,108.0.5404.173,student0645@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0646,5CD0000646,ACTIVE,2025-10-14 19:00:00,108.0.5405.174,student0646@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0647,5CD0000647,ACTIVE,2025-10-16 07:00:00,108.0.5406.175,student0647@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0648,5CD0000648,ACTIVE,2025-10-14 10:00:00,108.0.5407.176,student0648@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0649,5CD0000649,ACTIVE,2025-10-14 04:00:00,108.0.5408.177,student0649@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0650,5CD0000650,ACTIVE,2025-10-13 05:00:00,108.0.5409.128,student0650@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0651,5CD0000651,ACTIVE,2025-10-14 15:00:00,108.0.5410.129,student0651@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0652,5CD0000652,ACTIVE,2025-10-13 05:00:00,108.0.5411.130,student0652@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0653,5CD0000653,ACTIVE,2025-10-13 23:00:00,108.0.5412.131,student0653@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0654,5CD0000654,ACTIVE,2025-10-14 19:00:00,108.0.5413.132,student0654@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0655,5CD0000655,ACTIVE,2025-10-16 08:00:00,108.0.5414.133,student0655@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0656,5CD0000656,ACTIVE,2025-10-16 12:00:00,108.0.5415.134,student0656@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0657,5CD0000657,ACTIVE,2025-10-15 05:00:00,108.0.5416.135,student0657@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0658,5CD0000658,ACTIVE,2025-10-15 17:00:00,108.0.5417.136,student0658@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0659,5CD0000659,ACTIVE,2025-10-16 20:00:00,108.0.5418.137,student0659@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0660,5CD0000660,ACTIVE,2025-10-14 03:00:00,108.0.5419.138,student0660@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0661,5CD0000661,ACTIVE,2025-10-14 20:00:00,108.0.5420.139,student0661@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0662,5CD0000662,ACTIVE,2025-10-15 21:00:00,108.0.5421.140,student0662@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0663,5CD0000663,ACTIVE,2025-10-15 01:00:00,108.0.5422.141,student0663@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0664,5CD0000664,ACTIVE,2025-10-16 11:00:00,108.0.5423.142,student0664@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0665,5CD0000665,ACTIVE,2025-10-13 07:00:00,108.0.5424.143,student0665@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0666,5CD0000666,ACTIVE,2025-10-14 20:00:00,108.0.5425.144,student0666@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0667,5CD0000667,ACTIVE,2025-10-14 20:00:00,108.0.5426.145,student0667@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0668,5CD0000668,ACTIVE,2025-10-15 14:00:00,108.0.5427.146,student0668@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0669,5CD0000669,ACTIVE,2025-10-16 10:00:00,108.0.5428.147,student0669@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0670,5CD0000670,ACTIVE,2025-10-13 15:00:00,108.0.5429.148,student0670@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0671,5CD0000671,ACTIVE,2025-10-13 02:00:00,108.0.5430.149,student0671@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0672,5CD0000672,ACTIVE,2025-10-15 01:00:00,108.0.5431.150,student0672@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0673,5CD0000673,ACTIVE,2025-10-15 10:00:00,108.0.5432.151,student0673@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0674,5CD0000674,ACTIVE,2025-10-16 16:00:00,108.0.5433.152,student0674@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0675,5CD0000675,ACTIVE,2025-10-15 19:00:00,108.0.5434.153,student0675@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0676,5CD0000676,ACTIVE,2025-10-15 13:00:00,108.0.5435.154,student0676@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0677,5CD0000677,ACTIVE,2025-09-06 23:00:00,108.0.5436.155,student0677@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0678,5CD0000678,ACTIVE,2025-10-13 17:00:00,108.0.5437.156,student0678@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0679,5CD0000679,ACTIVE,2025-10-16 21:00:00,108.0.5438.157,student0679@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0680,5CD0000680,ACTIVE,2025-10-13 02:00:00,108.0.5439.158,student0680@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0681,5CD0000681,ACTIVE,2025-10-15 05:00:00,108.0.5440.159,student0681@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0682,5CD0000682,ACTIVE,2025-10-14 13:00:00,108.0.5441.160,student0682@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0683,5CD0000683,ACTIVE,2025-10-14 05:00:00,108.0.5442.161,student0683@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0684,5CD0000684,ACTIVE,2025-10-14 13:00:00,108.0.5443.162,student0684@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0685,5CD0000685,ACTIVE,2025-10-13 11:00:00,108.0.5444.163,student0685@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0686,5CD0000686,ACTIVE,2025-10-15 03:00:00,108.0.5445.164,student0686@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0687,5CD0000687,ACTIVE,2025-10-16 02:00:00,108.0.5446.165,student0687@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0688,5CD0000688,ACTIVE,2025-10-15 14:00:00,108.0.5447.166,student0688@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0689,5CD0000689,ACTIVE,2025-10-13 02:00:00,108.0.5448.167,student0689@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0690,5CD0000690,ACTIVE,2025-10-13 04:00:00,108.0.5449.168,student0690@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0691,5CD0000691,ACTIVE,2025-10-16 08:00:00,108.0.5450.169,student0691@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0692,5CD0000692,ACTIVE,2025-10-16 03:00:00,108.0.5451.170,student0692@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0693,5CD0000693,ACTIVE,2025-10-13 20:00:00,108.0.5452.171,student0693@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0694,5CD0000694,ACTIVE,2025-10-15 10:00:00,108.0.5453.172,student0694@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0695,5CD0000695,ACTIVE,2025-10-13 05:00:00,108.0.5454.173,student0695@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0696,5CD0000696,ACTIVE,2025-10-16 03:00:00,108.0.5455.174,student0696@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0697,5CD0000697,ACTIVE,2025-10-13 03:00:00,108.0.5456.175,student0697@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0698,5CD0000698,ACTIVE,2025-10-15 09:00:00,108.0.5457.176,student0698@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0699,5CD0000699,ACTIVE,2025-10-16 02:00:00,108.0.5458.177,student0699@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0700,5CD0000700,ACTIVE,2025-10-13 12:00:00,108.0.5359.128,student0700@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0701,5CD0000701,ACTIVE,2025-09-08 05:00:00,108.0.5360.129,student0701@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0702,5CD0000702,ACTIVE,2025-10-16 18:00:00,108.0.5361.130,student0702@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0703,5CD0000703,ACTIVE,2025-10-15 15:00:00,108.0.5362.131,student0703@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0704,5CD0000704,ACTIVE,2025-10-16 23:00:00,108.0.5363.132,student0704@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0705,5CD0000705,ACTIVE,2025-10-13 05:00:00,108.0.5364.133,student0705@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0706,5CD0000706,ACTIVE,2025-10-16 00:00:00,108.0.5365.134,student0706@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0707,5CD0000707,ACTIVE,2025-10-16 17:00:00,108.0.5366.135,student0707@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0708,5CD0000708,ACTIVE,2025-10-13 02:00:00,108.0.5367.136,student0708@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0709,5CD0000709,ACTIVE,2025-10-15 12:00:00,108.0.5368.137,student0709@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0710,5CD0000710,ACTIVE,2025-10-15 04:00:00,108.0.5369.138,student0710@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0711,5CD0000711,ACTIVE,2025-10-15 12:00:00,108.0.5370.139,student0711@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0712,5CD0000712,ACTIVE,2025-10-16 11:00:00,108.0.5371.140,student0712@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0713,5CD0000713,ACTIVE,2025-10-14 19:00:00,108.0.5372.141,student0713@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0714,5CD0000714,ACTIVE,2025-10-13 02:00:00,108.0.5373.142,student0714@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0715,5CD0000715,ACTIVE,2025-10-15 10:00:00,108.0.5374.143,student0715@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0716,5CD0000716,ACTIVE,2025-10-13 06:00:00,108.0.5375.144,student0716@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0717,5CD0000717,ACTIVE,2025-10-14 15:00:00,108.0.5376.145,student0717@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0718,5CD0000718,ACTIVE,2025-10-16 15:00:00,108.0.5377.146,student0718@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0719,5CD0000719,ACTIVE,2025-10-16 08:00:00,108.0.5378.147,student0719@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0720,5CD0000720,ACTIVE,2025-10-15 13:00:00,108.0.5379.148,student0720@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0721,5CD0000721,ACTIVE,2025-10-13 07:00:00,108.0.5380.149,student0721@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0722,5CD0000722,ACTIVE,2025-10-14 22:00:00,108.0.5381.150,student0722@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0723,5CD0000723,ACTIVE,2025-10-16 08:00:00,108.0.5382.151,student0723@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0724,5CD0000724,ACTIVE,2025-10-16 01:00:00,108.0.5383.152,student0724@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0725,5CD0000725,ACTIVE,2025-10-14 09:00:00,108.0.5384.153,student0725@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0726,5CD0000726,ACTIVE,2025-10-13 21:00:00,108.0.5385.154,student0726@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0727,5CD0000727,ACTIVE,2025-10-16 21:00:00,108.0.5386.155,student0727@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0728,5CD0000728,ACTIVE,2025-10-16 18:00:00,108.0.5387.156,student0728@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0729,5CD0000729,ACTIVE,2025-10-15 13:00:00,108.0.5388.157,student0729@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0730,5CD0000730,ACTIVE,2025-10-14 07:00:00,108.0.5389.158,student0730@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0731,5CD0000731,ACTIVE,2025-10-13 07:00:00,108.0.5390.159,student0731@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0732,5CD0000732,ACTIVE,2025-10-14 21:00:00,108.0.5391.160,student0732@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0733,5CD0000733,ACTIVE,2025-10-14 08:00:00,108.0.5392.161,student0733@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0734,5CD0000734,ACTIVE,2025-10-15 13:00:00,108.0.5393.162,student0734@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0735,5CD0000735,ACTIVE,2025-10-14 06:00:00,108.0.5394.163,student0735@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0736,5CD0000736,ACTIVE,2025-10-14 19:00:00,108.0.5395.164,student0736@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0737,5CD0000737,ACTIVE,2025-10-15 13:00:00,108.0.5396.165,student0737@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0738,5CD0000738,ACTIVE,2025-10-15 02:00:00,108.0.5397.166,student0738@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0739,5CD0000739,ACTIVE,2025-10-13 18:00:00,108.0.5398.167,student0739@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0740,5CD0000740,ACTIVE,2025-10-15 13:00:00,108.0.5399.168,student0740@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0741,5CD0000741,ACTIVE,2025-10-15 07:00:00,108.0.5400.169,student0741@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0742,5CD0000742,ACTIVE,2025-10-13 12:00:00,108.0.5401.170,student0742@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0743,5CD0000743,ACTIVE,2025-10-13 03:00:00,108.0.5402.171,student0743@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0744,5CD0000744,ACTIVE,2025-10-14 12:00:00,108.0.5403.172,student0744@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0745,5CD0000745,ACTIVE,2025-10-14 20:00:00,108.0.5404.173,student0745@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0746,5CD0000746,ACTIVE,2025-10-15 14:00:00,108.0.5405.174,student0746@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0747,5CD0000747,ACTIVE,2025-10-15 23:00:00,108.0.5406.175,student0747@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0748,5CD0000748,ACTIVE,2025-10-13 13:00:00,108.0.5407.176,student0748@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0749,5CD0000749,ACTIVE,2025-10-13 23:00:00,108.0.5408.177,student0749@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0750,5CD0000750,ACTIVE,2025-10-15 00:00:00,108.0.5409.128,student0750@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0751,5CD0000751,ACTIVE,2025-10-16 19:00:00,108.0.5410.129,student0751@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0752,5CD0000752,ACTIVE,2025-10-14 15:00:00,108.0.5411.130,student0752@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0753,5CD0000753,ACTIVE,2025-10-14 12:00:00,108.0.5412.131,student0753@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0754,5CD0000754,ACTIVE,2025-10-14 12:00:00,108.0.5413.132,student0754@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0755,5CD0000755,ACTIVE,2025-10-14 04:00:00,108.0.5414.133,student0755@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0756,5CD0000756,ACTIVE,2025-10-15 06:00:00,108.0.5415.134,student0756@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0757,5CD0000757,ACTIVE,2025-10-16 23:00:00,108.0.5416.135,student0757@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0758,5CD0000758,ACTIVE,2025-10-14 16:00:00,108.0.5417.136,student0758@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0759,5CD0000759,ACTIVE,2025-10-14 06:00:00,108.0.5418.137,student0759@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0760,5CD0000760,ACTIVE,2025-10-13 10:00:00,108.0.5419.138,student0760@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0761,5CD0000761,ACTIVE,2025-10-13 19:00:00,108.0.5420.139,student0761@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0762,5CD0000762,ACTIVE,2025-10-14 19:00:00,108.0.5421.140,student0762@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0763,5CD0000763,ACTIVE,2025-10-15 21:00:00,108.0.5422.141,student0763@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0764,5CD0000764,ACTIVE,2025-10-15 01:00:00,108.0.5423.142,student0764@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0765,5CD0000765,DISABLED,2025-10-06 16:00:00,108.0.5424.143,student0765@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0766,5CD0000766,ACTIVE,2025-10-13 23:00:00,108.0.5425.144,student0766@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0767,5CD0000767,ACTIVE,2025-10-13 20:00:00,108.0.5426.145,student0767@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0768,5CD0000768,ACTIVE,2025-10-16 19:00:00,108.0.5427.146,student0768@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0769,5CD0000769,ACTIVE,2025-10-13 02:00:00,108.0.5428.147,student0769@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0770,5CD0000770,ACTIVE,2025-10-13 09:00:00,108.0.5429.148,student0770@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0771,5CD0000771,ACTIVE,2025-10-13 08:00:00,108.0.5430.149,student0771@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0772,5CD0000772,ACTIVE,2025-10-15 18:00:00,108.0.5431.150,student0772@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0773,5CD0000773,ACTIVE,2025-10-14 04:00:00,108.0.5432.151,student0773@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0774,5CD0000774,ACTIVE,2025-10-14 05:00:00,108.0.5433.152,student0774@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0775,5CD0000775,ACTIVE,2025-10-13 15:00:00,108.0.5434.153,student0775@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0776,5CD0000776,ACTIVE,2025-10-14 15:00:00,108.0.5435.154,student0776@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0777,5CD0000777,ACTIVE,2025-10-13 09:00:00,108.0.5436.155,student0777@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0778,5CD0000778,ACTIVE,2025-10-17 00:00:00,108.0.5437.156,student0778@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0779,5CD0000779,ACTIVE,2025-10-15 00:00:00,108.0.5438.157,student0779@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0780,5CD0000780,ACTIVE,2025-10-16 16:00:00,108.0.5439.158,student0780@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0781,5CD0000781,ACTIVE,2025-10-13 18:00:00,108.0.5440.159,student0781@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0782,5CD0000782,ACTIVE,2025-10-16 09:00:00,108.0.5441.160,student0782@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0783,5CD0000783,ACTIVE,2025-10-15 04:00:00,108.0.5442.161,student0783@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0784,5CD0000784,ACTIVE,2025-10-15 02:00:00,108.0.5443.162,student0784@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0785,5CD0000785,ACTIVE,2025-10-16 02:00:00,108.0.5444.163,student0785@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0786,5CD0000786,ACTIVE,2025-10-16 19:00:00,108.0.5445.164,student0786@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0787,5CD0000787,ACTIVE,2025-10-13 03:00:00,108.0.5446.165,student0787@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0788,5CD0000788,ACTIVE,2025-10-14 15:00:00,108.0.5447.166,student0788@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0789,5CD0000789,ACTIVE,2025-10-16 20:00:00,108.0.5448.167,student0789@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0790,5CD0000790,ACTIVE,2025-09-05 13:00:00,108.0.5449.168,student0790@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0791,5CD0000791,ACTIVE,2025-10-15 02:00:00,108.0.5450.169,student0791@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0792,5CD0000792,ACTIVE,2025-10-15 19:00:00,108.0.5451.170,student0792@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0793,5CD0000793,ACTIVE,2025-10-16 14:00:00,108.0.5452.171,student0793@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0794,5CD0000794,ACTIVE,2025-10-16 15:00:00,108.0.5453.172,student0794@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0795,5CD0000795,ACTIVE,2025-10-16 03:00:00,108.0.5454.173,student0795@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0796,5CD0000796,ACTIVE,2025-10-13 07:00:00,108.0.5455.174,student0796@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0797,5CD0000797,ACTIVE,2025-10-15 07:00:00,108.0.5456.175,student0797@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0798,5CD0000798,ACTIVE,2025-09-03 02:00:00,108.0.5457.176,student0798@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0799,5CD0000799,ACTIVE,2025-10-16 00:00:00,108.0.5458.177,student0799@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0800,5CD0000800,ACTIVE,2025-10-15 03:00:00,108.0.5359.128,student0800@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0801,5CD0000801,ACTIVE,2025-10-15 01:00:00,108.0.5360.129,student0801@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0802,5CD0000802,ACTIVE,2025-10-15 07:00:00,108.0.5361.130,student0802@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0803,5CD0000803,ACTIVE,2025-10-16 05:00:00,108.0.5362.131,student0803@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0804,5CD0000804,ACTIVE,2025-10-13 18:00:00,108.0.5363.132,student0804@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0805,5CD0000805,ACTIVE,2025-10-13 12:00:00,108.0.5364.133,student0805@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0806,5CD0000806,ACTIVE,2025-10-16 17:00:00,108.0.5365.134,student0806@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0807,5CD0000807,ACTIVE,2025-10-16 18:00:00,108.0.5366.135,student0807@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0808,5CD0000808,ACTIVE,2025-10-14 00:00:00,108.0.5367.136,student0808@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0809,5CD0000809,ACTIVE,2025-10-16 06:00:00,108.0.5368.137,student0809@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0810,5CD0000810,ACTIVE,2025-10-15 02:00:00,108.0.5369.138,student0810@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0811,5CD0000811,ACTIVE,2025-10-16 10:00:00,108.0.5370.139,student0811@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0812,5CD0000812,ACTIVE,2025-10-15 09:00:00,108.0.5371.140,student0812@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0813,5CD0000813,ACTIVE,2025-10-13 19:00:00,108.0.5372.141,student0813@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0814,5CD0000814,ACTIVE,2025-10-16 16:00:00,108.0.5373.142,student0814@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0815,5CD0000815,ACTIVE,2025-10-15 21:00:00,108.0.5374.143,student0815@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0816,5CD0000816,ACTIVE,2025-10-14 06:00:00,108.0.5375.144,student0816@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0817,5CD0000817,ACTIVE,2025-10-15 18:00:00,108.0.5376.145,student0817@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0818,5CD0000818,ACTIVE,2025-10-15 02:00:00,108.0.5377.146,student0818@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0819,5CD0000819,ACTIVE,2025-10-15 05:00:00,108.0.5378.147,student0819@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0820,5CD0000820,ACTIVE,2025-10-14 19:00:00,108.0.5379.148,student0820@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0821,5CD0000821,ACTIVE,2025-10-13 07:00:00,108.0.5380.149,student0821@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0822,5CD0000822,ACTIVE,2025-10-13 06:00:00,108.0.5381.150,student0822@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0823,5CD0000823,ACTIVE,2025-10-13 01:00:00,108.0.5382.151,student0823@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0824,5CD0000824,ACTIVE,2025-10-13 23:00:00,108.0.5383.152,student0824@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0825,5CD0000825,ACTIVE,2025-10-14 11:00:00,108.0.5384.153,student0825@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0826,5CD0000826,ACTIVE,2025-10-15 13:00:00,108.0.5385.154,student0826@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0827,5CD0000827,ACTIVE,2025-10-14 03:00:00,108.0.5386.155,student0827@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0828,5CD0000828,ACTIVE,2025-10-13 03:00:00,108.0.5387.156,student0828@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0829,5CD0000829,ACTIVE,2025-10-14 13:00:00,108.0.5388.157,student0829@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0830,5CD0000830,ACTIVE,2025-10-15 18:00:00,108.0.5389.158,student0830@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0831,5CD0000831,ACTIVE,2025-09-05 18:00:00,108.0.5390.159,student0831@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0832,5CD0000832,ACTIVE,2025-10-13 15:00:00,108.0.5391.160,student0832@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0833,5CD0000833,ACTIVE,2025-10-17 00:00:00,108.0.5392.161,student0833@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0834,5CD0000834,ACTIVE,2025-10-15 15:00:00,108.0.5393.162,student0834@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0835,5CD0000835,ACTIVE,2025-10-14 01:00:00,108.0.5394.163,student0835@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0836,5CD0000836,ACTIVE,2025-10-13 20:00:00,108.0.5395.164,student0836@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0837,5CD0000837,ACTIVE,2025-10-14 17:00:00,108.0.5396.165,student0837@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0838,5CD0000838,ACTIVE,2025-10-13 19:00:00,108.0.5397.166,student0838@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0839,5CD0000839,ACTIVE,2025-10-15 08:00:00,108.0.5398.167,student0839@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0840,5CD0000840,ACTIVE,2025-10-14 04:00:00,108.0.5399.168,student0840@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0841,5CD0000841,ACTIVE,2025-10-13 05:00:00,108.0.5400.169,student0841@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0842,5CD0000842,ACTIVE,2025-10-15 04:00:00,108.0.5401.170,student0842@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0843,5CD0000843,ACTIVE,2025-10-15 15:00:00,108.0.5402.171,student0843@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0844,5CD0000844,ACTIVE,2025-10-14 10:00:00,108.0.5403.172,student0844@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0845,5CD0000845,ACTIVE,2025-10-13 20:00:00,108.0.5404.173,student0845@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0846,5CD0000846,ACTIVE,2025-10-13 16:00:00,108.0.5405.174,student0846@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0847,5CD0000847,ACTIVE,2025-10-13 09:00:00,108.0.5406.175,student0847@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0848,5CD0000848,ACTIVE,2025-10-16 06:00:00,108.0.5407.176,student0848@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0849,5CD0000849,ACTIVE,2025-10-15 08:00:00,108.0.5408.177,student0849@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0850,5CD0000850,ACTIVE,2025-10-15 02:00:00,108.0.5409.128,student0850@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0851,5CD0000851,ACTIVE,2025-10-16 23:00:00,108.0.5410.129,student0851@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0852,5CD0000852,ACTIVE,2025-10-16 02:00:00,108.0.5411.130,student0852@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0853,5CD0000853,ACTIVE,2025-10-13 06:00:00,108.0.5412.131,student0853@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0854,5CD0000854,ACTIVE,2025-10-13 02:00:00,108.0.5413.132,student0854@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0855,5CD0000855,ACTIVE,2025-10-17 00:00:00,108.0.5414.133,student0855@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0856,5CD0000856,DISABLED,2025-10-07 12:00:00,108.0.5415.134,student0856@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0857,5CD0000857,ACTIVE,2025-10-15 10:00:00,108.0.5416.135,student0857@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0858,5CD0000858,ACTIVE,2025-10-14 15:00:00,108.0.5417.136,student0858@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0859,5CD0000859,ACTIVE,2025-10-13 12:00:00,108.0.5418.137,student0859@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0860,5CD0000860,ACTIVE,2025-10-13 01:00:00,108.0.5419.138,student0860@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0861,5CD0000861,ACTIVE,2025-10-14 16:00:00,108.0.5420.139,student0861@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0862,5CD0000862,ACTIVE,2025-09-25 20:00:00,108.0.5421.140,student0862@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0863,5CD0000863,ACTIVE,2025-10-16 06:00:00,108.0.5422.141,student0863@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0864,5CD0000864,ACTIVE,2025-10-16 10:00:00,108.0.5423.142,student0864@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0865,5CD0000865,ACTIVE,2025-10-16 23:00:00,108.0.5424.143,student0865@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0866,5CD0000866,ACTIVE,2025-10-14 06:00:00,108.0.5425.144,student0866@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0867,5CD0000867,ACTIVE,2025-10-13 08:00:00,108.0.5426.145,student0867@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-0868,5CD0000868,ACTIVE,2025-10-16 13:00:00,108.0.5427.146,student0868@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0869,5CD0000869,ACTIVE,2025-10-14 10:00:00,108.0.5428.147,student0869@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0870,5CD0000870,ACTIVE,2025-10-15 09:00:00,108.0.5429.148,student0870@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0871,5CD0000871,ACTIVE,2025-10-16 14:00:00,108.0.5430.149,student0871@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0872,5CD0000872,ACTIVE,2025-10-14 08:00:00,108.0.5431.150,student0872@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0873,5CD0000873,ACTIVE,2025-10-15 10:00:00,108.0.5432.151,student0873@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0874,5CD0000874,ACTIVE,2025-10-13 17:00:00,108.0.5433.152,student0874@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0875,5CD0000875,DISABLED,2025-10-01 12:00:00,108.0.5434.153,student0875@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0876,5CD0000876,ACTIVE,2025-10-15 20:00:00,108.0.5435.154,student0876@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0877,5CD0000877,ACTIVE,2025-10-15 07:00:00,108.0.5436.155,student0877@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0878,5CD0000878,ACTIVE,2025-10-16 03:00:00,108.0.5437.156,student0878@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0879,5CD0000879,ACTIVE,2025-10-13 01:00:00,108.0.5438.157,student0879@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0880,5CD0000880,ACTIVE,2025-10-16 06:00:00,108.0.5439.158,student0880@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0881,5CD0000881,ACTIVE,2025-10-16 16:00:00,108.0.5440.159,student0881@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0882,5CD0000882,ACTIVE,2025-10-15 07:00:00,108.0.5441.160,student0882@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0883,5CD0000883,ACTIVE,2025-10-14 11:00:00,108.0.5442.161,student0883@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0884,5CD0000884,ACTIVE,2025-10-16 19:00:00,108.0.5443.162,student0884@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0885,5CD0000885,ACTIVE,2025-10-15 21:00:00,108.0.5444.163,student0885@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0886,5CD0000886,ACTIVE,2025-10-15 17:00:00,108.0.5445.164,student0886@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0887,5CD0000887,ACTIVE,2025-10-15 15:00:00,108.0.5446.165,student0887@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0888,5CD0000888,ACTIVE,2025-10-14 21:00:00,108.0.5447.166,student0888@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0889,5CD0000889,ACTIVE,2025-10-16 04:00:00,108.0.5448.167,student0889@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0890,5CD0000890,ACTIVE,2025-10-15 18:00:00,108.0.5449.168,student0890@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0891,5CD0000891,ACTIVE,2025-10-14 00:00:00,108.0.5450.169,student0891@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0892,5CD0000892,ACTIVE,2025-10-16 15:00:00,108.0.5451.170,student0892@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0893,5CD0000893,ACTIVE,2025-10-13 07:00:00,108.0.5452.171,student0893@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0894,5CD0000894,ACTIVE,2025-10-14 12:00:00,108.0.5453.172,student0894@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0895,5CD0000895,ACTIVE,2025-10-15 11:00:00,108.0.5454.173,student0895@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0896,5CD0000896,ACTIVE,2025-10-16 22:00:00,108.0.5455.174,student0896@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0897,5CD0000897,ACTIVE,2025-10-13 22:00:00,108.0.5456.175,student0897@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0898,5CD0000898,ACTIVE,2025-10-15 16:00:00,108.0.5457.176,student0898@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0899,5CD0000899,ACTIVE,2025-10-14 20:00:00,108.0.5458.177,student0899@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0900,5CD0000900,ACTIVE,2025-10-16 03:00:00,108.0.5359.128,student0900@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0901,5CD0000901,ACTIVE,2025-10-14 17:00:00,108.0.5360.129,student0901@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0902,5CD0000902,ACTIVE,2025-10-14 03:00:00,108.0.5361.130,student0902@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0903,5CD0000903,ACTIVE,2025-10-13 05:00:00,108.0.5362.131,student0903@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0904,5CD0000904,ACTIVE,2025-10-16 08:00:00,108.0.5363.132,student0904@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-0905,5CD0000905,ACTIVE,2025-10-17 00:00:00,108.0.5364.133,student0905@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0906,5CD0000906,ACTIVE,2025-10-15 01:00:00,108.0.5365.134,student0906@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0907,5CD0000907,ACTIVE,2025-10-13 18:00:00,108.0.5366.135,student0907@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0908,5CD0000908,ACTIVE,2025-10-14 00:00:00,108.0.5367.136,student0908@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0909,5CD0000909,ACTIVE,2025-10-14 16:00:00,108.0.5368.137,student0909@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0910,5CD0000910,ACTIVE,2025-10-15 09:00:00,108.0.5369.138,student0910@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0911,5CD0000911,ACTIVE,2025-10-14 14:00:00,108.0.5370.139,student0911@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0912,5CD0000912,ACTIVE,2025-10-14 22:00:00,108.0.5371.140,student0912@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0913,5CD0000913,ACTIVE,2025-10-16 00:00:00,108.0.5372.141,student0913@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0914,5CD0000914,ACTIVE,2025-10-14 03:00:00,108.0.5373.142,student0914@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0915,5CD0000915,ACTIVE,2025-09-04 03:00:00,108.0.5374.143,student0915@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0916,5CD0000916,ACTIVE,2025-10-15 10:00:00,108.0.5375.144,student0916@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0917,5CD0000917,ACTIVE,2025-10-16 14:00:00,108.0.5376.145,student0917@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0918,5CD0000918,ACTIVE,2025-10-14 02:00:00,108.0.5377.146,student0918@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0919,5CD0000919,ACTIVE,2025-10-14 03:00:00,108.0.5378.147,student0919@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0920,5CD0000920,ACTIVE,2025-10-15 04:00:00,108.0.5379.148,student0920@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0921,5CD0000921,ACTIVE,2025-10-15 00:00:00,108.0.5380.149,student0921@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0922,5CD0000922,ACTIVE,2025-10-16 03:00:00,108.0.5381.150,student0922@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0923,5CD0000923,ACTIVE,2025-10-16 21:00:00,108.0.5382.151,student0923@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0924,5CD0000924,ACTIVE,2025-10-13 06:00:00,108.0.5383.152,student0924@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0925,5CD0000925,ACTIVE,2025-10-16 12:00:00,108.0.5384.153,student0925@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0926,5CD0000926,ACTIVE,2025-10-16 10:00:00,108.0.5385.154,student0926@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0927,5CD0000927,ACTIVE,2025-10-14 23:00:00,108.0.5386.155,student0927@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0928,5CD0000928,ACTIVE,2025-10-16 12:00:00,108.0.5387.156,student0928@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0929,5CD0000929,ACTIVE,2025-09-14 10:00:00,108.0.5388.157,student0929@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0930,5CD0000930,ACTIVE,2025-10-16 20:00:00,108.0.5389.158,student0930@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0931,5CD0000931,ACTIVE,2025-10-15 10:00:00,108.0.5390.159,student0931@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0932,5CD0000932,ACTIVE,2025-10-13 06:00:00,108.0.5391.160,student0932@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-0933,5CD0000933,ACTIVE,2025-10-13 02:00:00,108.0.5392.161,student0933@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0934,5CD0000934,ACTIVE,2025-10-14 02:00:00,108.0.5393.162,student0934@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0935,5CD0000935,ACTIVE,2025-10-16 19:00:00,108.0.5394.163,student0935@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0936,5CD0000936,ACTIVE,2025-10-16 09:00:00,108.0.5395.164,student0936@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0937,5CD0000937,ACTIVE,2025-10-16 05:00:00,108.0.5396.165,student0937@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0938,5CD0000938,ACTIVE,2025-10-09 23:00:00,108.0.5397.166,student0938@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-0939,5CD0000939,ACTIVE,2025-10-16 20:00:00,108.0.5398.167,student0939@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0940,5CD0000940,ACTIVE,2025-10-14 20:00:00,108.0.5399.168,student0940@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0941,5CD0000941,ACTIVE,2025-10-14 17:00:00,108.0.5400.169,student0941@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-0942,5CD0000942,ACTIVE,2025-10-13 21:00:00,108.0.5401.170,student0942@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0943,5CD0000943,ACTIVE,2025-10-15 00:00:00,108.0.5402.171,student0943@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0944,5CD0000944,ACTIVE,2025-10-15 04:00:00,108.0.5403.172,student0944@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0945,5CD0000945,ACTIVE,2025-10-14 05:00:00,108.0.5404.173,student0945@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-0946,5CD0000946,ACTIVE,2025-10-15 13:00:00,108.0.5405.174,student0946@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0947,5CD0000947,ACTIVE,2025-10-15 12:00:00,108.0.5406.175,student0947@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0948,5CD0000948,ACTIVE,2025-10-13 04:00:00,108.0.5407.176,student0948@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-0949,5CD0000949,ACTIVE,2025-10-16 01:00:00,108.0.5408.177,student0949@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0950,5CD0000950,ACTIVE,2025-10-16 16:00:00,108.0.5409.128,student0950@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0951,5CD0000951,ACTIVE,2025-10-15 02:00:00,108.0.5410.129,student0951@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0952,5CD0000952,ACTIVE,2025-10-15 15:00:00,108.0.5411.130,student0952@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0953,5CD0000953,ACTIVE,2025-10-15 06:00:00,108.0.5412.131,student0953@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0954,5CD0000954,ACTIVE,2025-10-16 15:00:00,108.0.5413.132,student0954@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0955,5CD0000955,ACTIVE,2025-10-15 01:00:00,108.0.5414.133,student0955@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0956,5CD0000956,ACTIVE,2025-10-16 16:00:00,108.0.5415.134,student0956@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0957,5CD0000957,ACTIVE,2025-10-13 15:00:00,108.0.5416.135,student0957@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0958,5CD0000958,ACTIVE,2025-10-14 06:00:00,108.0.5417.136,student0958@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0959,5CD0000959,ACTIVE,2025-10-13 07:00:00,108.0.5418.137,student0959@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0960,5CD0000960,ACTIVE,2025-10-16 05:00:00,108.0.5419.138,student0960@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0961,5CD0000961,ACTIVE,2025-10-15 12:00:00,108.0.5420.139,student0961@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0962,5CD0000962,ACTIVE,2025-10-15 04:00:00,108.0.5421.140,student0962@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0963,5CD0000963,ACTIVE,2025-10-15 12:00:00,108.0.5422.141,student0963@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0964,5CD0000964,ACTIVE,2025-10-16 03:00:00,108.0.5423.142,student0964@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-0965,5CD0000965,ACTIVE,2025-10-16 23:00:00,108.0.5424.143,student0965@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0966,5CD0000966,ACTIVE,2025-10-16 06:00:00,108.0.5425.144,student0966@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-0967,5CD0000967,ACTIVE,2025-10-15 16:00:00,108.0.5426.145,student0967@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-0968,5CD0000968,ACTIVE,2025-10-13 10:00:00,108.0.5427.146,student0968@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0969,5CD0000969,ACTIVE,2025-10-15 07:00:00,108.0.5428.147,student0969@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0970,5CD0000970,ACTIVE,2025-10-14 00:00:00,108.0.5429.148,student0970@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-0971,5CD0000971,ACTIVE,2025-10-13 13:00:00,108.0.5430.149,student0971@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-0972,5CD0000972,ACTIVE,2025-10-13 22:00:00,108.0.5431.150,student0972@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-0973,5CD0000973,ACTIVE,2025-10-16 17:00:00,108.0.5432.151,student0973@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-0974,5CD0000974,ACTIVE,2025-10-16 09:00:00,108.0.5433.152,student0974@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-0975,5CD0000975,ACTIVE,2025-10-14 01:00:00,108.0.5434.153,student0975@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-0976,5CD0000976,ACTIVE,2025-10-16 03:00:00,108.0.5435.154,student0976@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0977,5CD0000977,ACTIVE,2025-10-13 06:00:00,108.0.5436.155,student0977@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-0978,5CD0000978,ACTIVE,2025-10-13 14:00:00,108.0.5437.156,student0978@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-0979,5CD0000979,ACTIVE,2025-10-15 19:00:00,108.0.5438.157,student0979@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-0980,5CD0000980,ACTIVE,2025-10-15 23:00:00,108.0.5439.158,student0980@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-0981,5CD0000981,ACTIVE,2025-10-14 11:00:00,108.0.5440.159,student0981@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-0982,5CD0000982,ACTIVE,2025-10-13 22:00:00,108.0.5441.160,student0982@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-0983,5CD0000983,ACTIVE,2025-10-15 23:00:00,108.0.5442.161,student0983@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-0984,5CD0000984,ACTIVE,2025-10-13 17:00:00,108.0.5443.162,student0984@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0985,5CD0000985,ACTIVE,2025-10-14 12:00:00,108.0.5444.163,student0985@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-0986,5CD0000986,ACTIVE,2025-10-14 14:00:00,108.0.5445.164,student0986@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0987,5CD0000987,ACTIVE,2025-10-16 19:00:00,108.0.5446.165,student0987@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-0988,5CD0000988,ACTIVE,2025-10-16 20:00:00,108.0.5447.166,student0988@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-0989,5CD0000989,ACTIVE,2025-10-13 03:00:00,108.0.5448.167,student0989@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-0990,5CD0000990,ACTIVE,2025-10-15 04:00:00,108.0.5449.168,student0990@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-0991,5CD0000991,ACTIVE,2025-10-14 03:00:00,108.0.5450.169,student0991@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-0992,5CD0000992,ACTIVE,2025-10-13 11:00:00,108.0.5451.170,student0992@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-0993,5CD0000993,ACTIVE,2025-10-15 19:00:00,108.0.5452.171,student0993@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-0994,5CD0000994,ACTIVE,2025-10-15 17:00:00,108.0.5453.172,student0994@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-0995,5CD0000995,ACTIVE,2025-10-13 20:00:00,108.0.5454.173,student0995@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-0996,5CD0000996,ACTIVE,2025-10-15 16:00:00,108.0.5455.174,student0996@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-0997,5CD0000997,ACTIVE,2025-10-14 01:00:00,108.0.5456.175,student0997@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-0998,5CD0000998,ACTIVE,2025-10-13 07:00:00,108.0.5457.176,student0998@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-0999,5CD0000999,ACTIVE,2025-10-13 12:00:00,108.0.5458.177,student0999@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1000,5CD0001000,ACTIVE,2025-10-13 06:00:00,108.0.5359.128,student1000@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1001,5CD0001001,ACTIVE,2025-10-14 11:00:00,108.0.5360.129,student1001@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1002,5CD0001002,ACTIVE,2025-10-16 01:00:00,108.0.5361.130,student1002@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1003,5CD0001003,ACTIVE,2025-10-15 00:00:00,108.0.5362.131,student1003@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1004,5CD0001004,ACTIVE,2025-10-14 20:00:00,108.0.5363.132,student1004@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1005,5CD0001005,ACTIVE,2025-10-16 07:00:00,108.0.5364.133,student1005@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1006,5CD0001006,ACTIVE,2025-10-13 22:00:00,108.0.5365.134,student1006@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1007,5CD0001007,ACTIVE,2025-10-16 16:00:00,108.0.5366.135,student1007@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1008,5CD0001008,ACTIVE,2025-10-16 09:00:00,108.0.5367.136,student1008@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1009,5CD0001009,ACTIVE,2025-10-16 15:00:00,108.0.5368.137,student1009@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1010,5CD0001010,ACTIVE,2025-10-14 04:00:00,108.0.5369.138,student1010@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1011,5CD0001011,ACTIVE,2025-10-16 14:00:00,108.0.5370.139,student1011@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1012,5CD0001012,ACTIVE,2025-10-13 22:00:00,108.0.5371.140,student1012@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1013,5CD0001013,ACTIVE,2025-09-16 04:00:00,108.0.5372.141,student1013@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1014,5CD0001014,ACTIVE,2025-10-16 02:00:00,108.0.5373.142,student1014@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1015,5CD0001015,ACTIVE,2025-10-13 23:00:00,108.0.5374.143,student1015@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1016,5CD0001016,ACTIVE,2025-10-13 15:00:00,108.0.5375.144,student1016@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1017,5CD0001017,ACTIVE,2025-10-13 22:00:00,108.0.5376.145,student1017@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1018,5CD0001018,ACTIVE,2025-10-14 00:00:00,108.0.5377.146,student1018@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1019,5CD0001019,ACTIVE,2025-10-13 18:00:00,108.0.5378.147,student1019@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1020,5CD0001020,ACTIVE,2025-10-16 10:00:00,108.0.5379.148,student1020@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1021,5CD0001021,ACTIVE,2025-10-16 09:00:00,108.0.5380.149,student1021@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1022,5CD0001022,ACTIVE,2025-10-16 02:00:00,108.0.5381.150,student1022@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1023,5CD0001023,ACTIVE,2025-10-16 00:00:00,108.0.5382.151,student1023@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1024,5CD0001024,ACTIVE,2025-10-16 15:00:00,108.0.5383.152,student1024@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1025,5CD0001025,ACTIVE,2025-10-16 17:00:00,108.0.5384.153,student1025@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-1026,5CD0001026,ACTIVE,2025-10-16 18:00:00,108.0.5385.154,student1026@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1027,5CD0001027,ACTIVE,2025-10-15 10:00:00,108.0.5386.155,student1027@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1028,5CD0001028,ACTIVE,2025-10-13 06:00:00,108.0.5387.156,student1028@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1029,5CD0001029,ACTIVE,2025-10-15 20:00:00,108.0.5388.157,student1029@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1030,5CD0001030,ACTIVE,2025-10-14 07:00:00,108.0.5389.158,student1030@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1031,5CD0001031,ACTIVE,2025-10-13 01:00:00,108.0.5390.159,student1031@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1032,5CD0001032,ACTIVE,2025-10-15 05:00:00,108.0.5391.160,student1032@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1033,5CD0001033,ACTIVE,2025-10-16 08:00:00,108.0.5392.161,student1033@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1034,5CD0001034,ACTIVE,2025-10-16 11:00:00,108.0.5393.162,student1034@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1035,5CD0001035,ACTIVE,2025-10-13 02:00:00,108.0.5394.163,student1035@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1036,5CD0001036,ACTIVE,2025-10-15 08:00:00,108.0.5395.164,student1036@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1037,5CD0001037,ACTIVE,2025-10-16 05:00:00,108.0.5396.165,student1037@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1038,5CD0001038,ACTIVE,2025-10-14 15:00:00,108.0.5397.166,student1038@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1039,5CD0001039,ACTIVE,2025-10-14 12:00:00,108.0.5398.167,student1039@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1040,5CD0001040,ACTIVE,2025-10-15 05:00:00,108.0.5399.168,student1040@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1041,5CD0001041,ACTIVE,2025-10-15 13:00:00,108.0.5400.169,student1041@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1042,5CD0001042,ACTIVE,2025-10-15 10:00:00,108.0.5401.170,student1042@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-1043,5CD0001043,ACTIVE,2025-10-14 06:00:00,108.0.5402.171,student1043@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-1044,5CD0001044,ACTIVE,2025-10-14 20:00:00,108.0.5403.172,student1044@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1045,5CD0001045,ACTIVE,2025-10-14 11:00:00,108.0.5404.173,student1045@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1046,5CD0001046,ACTIVE,2025-10-16 02:00:00,108.0.5405.174,student1046@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-1047,5CD0001047,ACTIVE,2025-10-13 22:00:00,108.0.5406.175,student1047@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1048,5CD0001048,ACTIVE,2025-10-16 21:00:00,108.0.5407.176,student1048@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1049,5CD0001049,ACTIVE,2025-10-13 13:00:00,108.0.5408.177,student1049@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-1050,5CD0001050,ACTIVE,2025-10-14 02:00:00,108.0.5409.128,student1050@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1051,5CD0001051,ACTIVE,2025-10-15 00:00:00,108.0.5410.129,student1051@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1052,5CD0001052,ACTIVE,2025-10-16 04:00:00,108.0.5411.130,student1052@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1053,5CD0001053,ACTIVE,2025-10-14 16:00:00,108.0.5412.131,student1053@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1054,5CD0001054,ACTIVE,2025-10-13 21:00:00,108.0.5413.132,student1054@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1055,5CD0001055,ACTIVE,2025-10-15 23:00:00,108.0.5414.133,student1055@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-1056,5CD0001056,ACTIVE,2025-10-14 15:00:00,108.0.5415.134,student1056@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-1057,5CD0001057,ACTIVE,2025-10-13 13:00:00,108.0.5416.135,student1057@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1058,5CD0001058,ACTIVE,2025-10-16 02:00:00,108.0.5417.136,student1058@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-1059,5CD0001059,ACTIVE,2025-10-16 22:00:00,108.0.5418.137,student1059@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1060,5CD0001060,ACTIVE,2025-10-14 03:00:00,108.0.5419.138,student1060@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1061,5CD0001061,ACTIVE,2025-10-14 15:00:00,108.0.5420.139,student1061@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1062,5CD0001062,ACTIVE,2025-10-16 06:00:00,108.0.5421.140,student1062@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1063,5CD0001063,ACTIVE,2025-10-13 13:00:00,108.0.5422.141,student1063@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1064,5CD0001064,ACTIVE,2025-10-15 14:00:00,108.0.5423.142,student1064@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1065,5CD0001065,ACTIVE,2025-10-16 07:00:00,108.0.5424.143,student1065@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1066,5CD0001066,ACTIVE,2025-10-14 16:00:00,108.0.5425.144,student1066@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1067,5CD0001067,ACTIVE,2025-10-13 04:00:00,108.0.5426.145,student1067@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1068,5CD0001068,ACTIVE,2025-10-03 23:00:00,108.0.5427.146,student1068@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-1069,5CD0001069,ACTIVE,2025-10-16 11:00:00,108.0.5428.147,student1069@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1070,5CD0001070,ACTIVE,2025-10-16 17:00:00,108.0.5429.148,student1070@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1071,5CD0001071,ACTIVE,2025-10-16 03:00:00,108.0.5430.149,student1071@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1072,5CD0001072,ACTIVE,2025-10-15 02:00:00,108.0.5431.150,student1072@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1073,5CD0001073,ACTIVE,2025-10-16 18:00:00,108.0.5432.151,student1073@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-1074,5CD0001074,ACTIVE,2025-10-16 19:00:00,108.0.5433.152,student1074@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1075,5CD0001075,ACTIVE,2025-10-15 04:00:00,108.0.5434.153,student1075@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1076,5CD0001076,ACTIVE,2025-10-14 14:00:00,108.0.5435.154,student1076@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1077,5CD0001077,ACTIVE,2025-10-13 07:00:00,108.0.5436.155,student1077@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1078,5CD0001078,ACTIVE,2025-10-15 08:00:00,108.0.5437.156,student1078@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1079,5CD0001079,ACTIVE,2025-10-14 07:00:00,108.0.5438.157,student1079@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1080,5CD0001080,ACTIVE,2025-10-14 22:00:00,108.0.5439.158,student1080@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-1081,5CD0001081,ACTIVE,2025-10-14 21:00:00,108.0.5440.159,student1081@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1082,5CD0001082,ACTIVE,2025-10-15 07:00:00,108.0.5441.160,student1082@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1083,5CD0001083,ACTIVE,2025-10-16 11:00:00,108.0.5442.161,student1083@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1084,5CD0001084,ACTIVE,2025-10-13 11:00:00,108.0.5443.162,student1084@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1085,5CD0001085,ACTIVE,2025-10-16 23:00:00,108.0.5444.163,student1085@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-1086,5CD0001086,ACTIVE,2025-10-14 17:00:00,108.0.5445.164,student1086@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1087,5CD0001087,ACTIVE,2025-10-13 18:00:00,108.0.5446.165,student1087@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1088,5CD0001088,ACTIVE,2025-10-15 02:00:00,108.0.5447.166,student1088@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1089,5CD0001089,ACTIVE,2025-10-14 04:00:00,108.0.5448.167,student1089@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1090,5CD0001090,ACTIVE,2025-10-14 00:00:00,108.0.5449.168,student1090@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1091,5CD0001091,ACTIVE,2025-10-14 08:00:00,108.0.5450.169,student1091@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1092,5CD0001092,ACTIVE,2025-10-13 18:00:00,108.0.5451.170,student1092@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1093,5CD0001093,ACTIVE,2025-10-15 04:00:00,108.0.5452.171,student1093@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1094,5CD0001094,ACTIVE,2025-10-14 07:00:00,108.0.5453.172,student1094@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1095,5CD0001095,ACTIVE,2025-10-13 10:00:00,108.0.5454.173,student1095@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1096,5CD0001096,ACTIVE,2025-10-13 07:00:00,108.0.5455.174,student1096@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1097,5CD0001097,ACTIVE,2025-10-13 16:00:00,108.0.5456.175,student1097@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1098,5CD0001098,ACTIVE,2025-10-13 12:00:00,108.0.5457.176,student1098@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1099,5CD0001099,ACTIVE,2025-10-14 00:00:00,108.0.5458.177,student1099@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1100,5CD0001100,ACTIVE,2025-10-14 22:00:00,108.0.5359.128,student1100@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1101,5CD0001101,ACTIVE,2025-10-15 18:00:00,108.0.5360.129,student1101@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1102,5CD0001102,ACTIVE,2025-10-15 04:00:00,108.0.5361.130,student1102@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1103,5CD0001103,ACTIVE,2025-10-14 07:00:00,108.0.5362.131,student1103@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1104,5CD0001104,ACTIVE,2025-10-13 07:00:00,108.0.5363.132,student1104@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1105,5CD0001105,ACTIVE,2025-10-16 20:00:00,108.0.5364.133,student1105@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1106,5CD0001106,ACTIVE,2025-10-16 12:00:00,108.0.5365.134,student1106@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1107,5CD0001107,ACTIVE,2025-10-16 13:00:00,108.0.5366.135,student1107@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1108,5CD0001108,ACTIVE,2025-10-13 21:00:00,108.0.5367.136,student1108@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1109,5CD0001109,ACTIVE,2025-10-14 22:00:00,108.0.5368.137,student1109@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1110,5CD0001110,ACTIVE,2025-10-14 10:00:00,108.0.5369.138,student1110@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1111,5CD0001111,ACTIVE,2025-10-13 13:00:00,108.0.5370.139,student1111@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1112,5CD0001112,ACTIVE,2025-10-13 21:00:00,108.0.5371.140,student1112@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1113,5CD0001113,ACTIVE,2025-10-15 04:00:00,108.0.5372.141,student1113@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1114,5CD0001114,ACTIVE,2025-10-15 04:00:00,108.0.5373.142,student1114@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1115,5CD0001115,ACTIVE,2025-10-14 18:00:00,108.0.5374.143,student1115@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1116,5CD0001116,ACTIVE,2025-10-15 14:00:00,108.0.5375.144,student1116@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1117,5CD0001117,ACTIVE,2025-10-16 02:00:00,108.0.5376.145,student1117@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-1118,5CD0001118,ACTIVE,2025-10-14 10:00:00,108.0.5377.146,student1118@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1119,5CD0001119,ACTIVE,2025-10-14 01:00:00,108.0.5378.147,student1119@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1120,5CD0001120,ACTIVE,2025-10-13 05:00:00,108.0.5379.148,student1120@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1121,5CD0001121,ACTIVE,2025-10-15 11:00:00,108.0.5380.149,student1121@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1122,5CD0001122,ACTIVE,2025-10-15 04:00:00,108.0.5381.150,student1122@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1123,5CD0001123,ACTIVE,2025-10-15 10:00:00,108.0.5382.151,student1123@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1124,5CD0001124,ACTIVE,2025-10-14 17:00:00,108.0.5383.152,student1124@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1125,5CD0001125,ACTIVE,2025-10-14 02:00:00,108.0.5384.153,student1125@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1126,5CD0001126,ACTIVE,2025-10-14 16:00:00,108.0.5385.154,student1126@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1127,5CD0001127,ACTIVE,2025-10-15 00:00:00,108.0.5386.155,student1127@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1128,5CD0001128,ACTIVE,2025-10-16 21:00:00,108.0.5387.156,student1128@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1129,5CD0001129,ACTIVE,2025-10-13 05:00:00,108.0.5388.157,student1129@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1130,5CD0001130,ACTIVE,2025-10-13 22:00:00,108.0.5389.158,student1130@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1131,5CD0001131,ACTIVE,2025-10-16 03:00:00,108.0.5390.159,student1131@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1132,5CD0001132,ACTIVE,2025-10-16 10:00:00,108.0.5391.160,student1132@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1133,5CD0001133,ACTIVE,2025-10-15 00:00:00,108.0.5392.161,student1133@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1134,5CD0001134,ACTIVE,2025-10-15 07:00:00,108.0.5393.162,student1134@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1135,5CD0001135,ACTIVE,2025-10-15 19:00:00,108.0.5394.163,student1135@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1136,5CD0001136,ACTIVE,2025-09-28 08:00:00,108.0.5395.164,student1136@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1137,5CD0001137,ACTIVE,2025-10-16 18:00:00,108.0.5396.165,student1137@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1138,5CD0001138,ACTIVE,2025-10-16 22:00:00,108.0.5397.166,student1138@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1139,5CD0001139,ACTIVE,2025-10-16 10:00:00,108.0.5398.167,student1139@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1140,5CD0001140,ACTIVE,2025-10-16 00:00:00,108.0.5399.168,student1140@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1141,5CD0001141,ACTIVE,2025-10-14 22:00:00,108.0.5400.169,student1141@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1142,5CD0001142,ACTIVE,2025-10-16 05:00:00,108.0.5401.170,student1142@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1143,5CD0001143,ACTIVE,2025-10-15 06:00:00,108.0.5402.171,student1143@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1144,5CD0001144,ACTIVE,2025-10-13 18:00:00,108.0.5403.172,student1144@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1145,5CD0001145,ACTIVE,2025-10-16 21:00:00,108.0.5404.173,student1145@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1146,5CD0001146,ACTIVE,2025-10-17 00:00:00,108.0.5405.174,student1146@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1147,5CD0001147,ACTIVE,2025-10-16 10:00:00,108.0.5406.175,student1147@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1148,5CD0001148,ACTIVE,2025-10-15 01:00:00,108.0.5407.176,student1148@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1149,5CD0001149,ACTIVE,2025-10-15 15:00:00,108.0.5408.177,student1149@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1150,5CD0001150,ACTIVE,2025-10-13 15:00:00,108.0.5409.128,student1150@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1151,5CD0001151,ACTIVE,2025-10-15 07:00:00,108.0.5410.129,student1151@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1152,5CD0001152,ACTIVE,2025-10-14 12:00:00,108.0.5411.130,student1152@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1153,5CD0001153,ACTIVE,2025-10-15 02:00:00,108.0.5412.131,student1153@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-1154,5CD0001154,ACTIVE,2025-10-15 15:00:00,108.0.5413.132,student1154@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1155,5CD0001155,ACTIVE,2025-10-14 21:00:00,108.0.5414.133,student1155@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1156,5CD0001156,ACTIVE,2025-10-14 18:00:00,108.0.5415.134,student1156@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1157,5CD0001157,ACTIVE,2025-10-16 09:00:00,108.0.5416.135,student1157@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-1158,5CD0001158,ACTIVE,2025-10-15 01:00:00,108.0.5417.136,student1158@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1159,5CD0001159,ACTIVE,2025-09-24 09:00:00,108.0.5418.137,student1159@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1160,5CD0001160,ACTIVE,2025-10-15 14:00:00,108.0.5419.138,student1160@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1161,5CD0001161,ACTIVE,2025-10-13 17:00:00,108.0.5420.139,student1161@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1162,5CD0001162,ACTIVE,2025-10-16 13:00:00,108.0.5421.140,student1162@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1163,5CD0001163,ACTIVE,2025-10-13 22:00:00,108.0.5422.141,student1163@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-1164,5CD0001164,ACTIVE,2025-10-17 00:00:00,108.0.5423.142,student1164@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1165,5CD0001165,ACTIVE,2025-10-15 09:00:00,108.0.5424.143,student1165@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1166,5CD0001166,ACTIVE,2025-10-16 04:00:00,108.0.5425.144,student1166@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1167,5CD0001167,ACTIVE,2025-10-13 23:00:00,108.0.5426.145,student1167@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1168,5CD0001168,ACTIVE,2025-10-13 15:00:00,108.0.5427.146,student1168@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1169,5CD0001169,ACTIVE,2025-10-16 12:00:00,108.0.5428.147,student1169@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1170,5CD0001170,ACTIVE,2025-10-17 00:00:00,108.0.5429.148,student1170@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1171,5CD0001171,ACTIVE,2025-10-13 15:00:00,108.0.5430.149,student1171@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1172,5CD0001172,ACTIVE,2025-10-13 03:00:00,108.0.5431.150,student1172@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1173,5CD0001173,ACTIVE,2025-10-16 09:00:00,108.0.5432.151,student1173@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1174,5CD0001174,ACTIVE,2025-10-16 07:00:00,108.0.5433.152,student1174@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1175,5CD0001175,ACTIVE,2025-10-15 21:00:00,108.0.5434.153,student1175@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1176,5CD0001176,ACTIVE,2025-10-14 03:00:00,108.0.5435.154,student1176@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1177,5CD0001177,ACTIVE,2025-10-15 09:00:00,108.0.5436.155,student1177@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1178,5CD0001178,ACTIVE,2025-10-13 03:00:00,108.0.5437.156,student1178@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1179,5CD0001179,ACTIVE,2025-10-14 18:00:00,108.0.5438.157,student1179@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1180,5CD0001180,ACTIVE,2025-10-16 02:00:00,108.0.5439.158,student1180@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1181,5CD0001181,ACTIVE,2025-10-16 17:00:00,108.0.5440.159,student1181@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1182,5CD0001182,ACTIVE,2025-10-14 17:00:00,108.0.5441.160,student1182@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1183,5CD0001183,ACTIVE,2025-10-15 10:00:00,108.0.5442.161,student1183@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1184,5CD0001184,ACTIVE,2025-10-15 15:00:00,108.0.5443.162,student1184@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1185,5CD0001185,ACTIVE,2025-10-16 02:00:00,108.0.5444.163,student1185@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1186,5CD0001186,ACTIVE,2025-10-14 02:00:00,108.0.5445.164,student1186@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1187,5CD0001187,ACTIVE,2025-10-13 20:00:00,108.0.5446.165,student1187@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1188,5CD0001188,ACTIVE,2025-10-16 19:00:00,108.0.5447.166,student1188@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1189,5CD0001189,ACTIVE,2025-10-15 12:00:00,108.0.5448.167,student1189@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1190,5CD0001190,ACTIVE,2025-10-15 10:00:00,108.0.5449.168,student1190@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1191,5CD0001191,ACTIVE,2025-10-16 09:00:00,108.0.5450.169,student1191@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1192,5CD0001192,ACTIVE,2025-10-14 03:00:00,108.0.5451.170,student1192@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1193,5CD0001193,ACTIVE,2025-10-14 11:00:00,108.0.5452.171,student1193@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1194,5CD0001194,ACTIVE,2025-10-14 11:00:00,108.0.5453.172,student1194@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1195,5CD0001195,ACTIVE,2025-10-16 11:00:00,108.0.5454.173,student1195@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1196,5CD0001196,ACTIVE,2025-10-13 05:00:00,108.0.5455.174,student1196@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1197,5CD0001197,ACTIVE,2025-10-14 23:00:00,108.0.5456.175,student1197@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1198,5CD0001198,ACTIVE,2025-10-13 18:00:00,108.0.5457.176,student1198@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-1199,5CD0001199,ACTIVE,2025-10-15 21:00:00,108.0.5458.177,student1199@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1200,5CD0001200,ACTIVE,2025-10-14 21:00:00,108.0.5359.128,student1200@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1201,5CD0001201,ACTIVE,2025-10-15 02:00:00,108.0.5360.129,student1201@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1202,5CD0001202,ACTIVE,2025-10-13 19:00:00,108.0.5361.130,student1202@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1203,5CD0001203,ACTIVE,2025-10-16 15:00:00,108.0.5362.131,student1203@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1204,5CD0001204,ACTIVE,2025-10-13 15:00:00,108.0.5363.132,student1204@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1205,5CD0001205,ACTIVE,2025-10-16 15:00:00,108.0.5364.133,student1205@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1206,5CD0001206,ACTIVE,2025-10-15 19:00:00,108.0.5365.134,student1206@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1207,5CD0001207,ACTIVE,2025-10-13 22:00:00,108.0.5366.135,student1207@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1208,5CD0001208,ACTIVE,2025-10-14 17:00:00,108.0.5367.136,student1208@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1209,5CD0001209,ACTIVE,2025-10-15 09:00:00,108.0.5368.137,student1209@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1210,5CD0001210,ACTIVE,2025-10-14 22:00:00,108.0.5369.138,student1210@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-1211,5CD0001211,ACTIVE,2025-10-16 09:00:00,108.0.5370.139,student1211@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-1212,5CD0001212,ACTIVE,2025-10-15 22:00:00,108.0.5371.140,student1212@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1213,5CD0001213,ACTIVE,2025-09-12 18:00:00,108.0.5372.141,student1213@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1214,5CD0001214,ACTIVE,2025-10-13 13:00:00,108.0.5373.142,student1214@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1215,5CD0001215,ACTIVE,2025-10-14 23:00:00,108.0.5374.143,student1215@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1216,5CD0001216,ACTIVE,2025-10-14 18:00:00,108.0.5375.144,student1216@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1217,5CD0001217,ACTIVE,2025-10-13 13:00:00,108.0.5376.145,student1217@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1218,5CD0001218,ACTIVE,2025-10-13 15:00:00,108.0.5377.146,student1218@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1219,5CD0001219,ACTIVE,2025-10-15 01:00:00,108.0.5378.147,student1219@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1220,5CD0001220,ACTIVE,2025-10-14 21:00:00,108.0.5379.148,student1220@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1221,5CD0001221,ACTIVE,2025-10-14 03:00:00,108.0.5380.149,student1221@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1222,5CD0001222,ACTIVE,2025-10-15 18:00:00,108.0.5381.150,student1222@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-1223,5CD0001223,ACTIVE,2025-10-13 14:00:00,108.0.5382.151,student1223@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1224,5CD0001224,ACTIVE,2025-10-16 06:00:00,108.0.5383.152,student1224@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1225,5CD0001225,ACTIVE,2025-10-16 16:00:00,108.0.5384.153,student1225@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1226,5CD0001226,ACTIVE,2025-10-16 02:00:00,108.0.5385.154,student1226@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-1227,5CD0001227,ACTIVE,2025-10-13 15:00:00,108.0.5386.155,student1227@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1228,5CD0001228,ACTIVE,2025-10-14 13:00:00,108.0.5387.156,student1228@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1229,5CD0001229,ACTIVE,2025-10-16 11:00:00,108.0.5388.157,student1229@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1230,5CD0001230,ACTIVE,2025-10-16 17:00:00,108.0.5389.158,student1230@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1231,5CD0001231,ACTIVE,2025-10-14 15:00:00,108.0.5390.159,student1231@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1232,5CD0001232,ACTIVE,2025-10-13 01:00:00,108.0.5391.160,student1232@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1233,5CD0001233,ACTIVE,2025-10-14 04:00:00,108.0.5392.161,student1233@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1234,5CD0001234,ACTIVE,2025-10-14 19:00:00,108.0.5393.162,student1234@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1235,5CD0001235,ACTIVE,2025-10-16 19:00:00,108.0.5394.163,student1235@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-1236,5CD0001236,ACTIVE,2025-10-16 23:00:00,108.0.5395.164,student1236@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1237,5CD0001237,ACTIVE,2025-10-13 01:00:00,108.0.5396.165,student1237@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1238,5CD0001238,ACTIVE,2025-10-16 00:00:00,108.0.5397.166,student1238@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1239,5CD0001239,ACTIVE,2025-10-16 08:00:00,108.0.5398.167,student1239@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1240,5CD0001240,ACTIVE,2025-10-13 23:00:00,108.0.5399.168,student1240@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1241,5CD0001241,ACTIVE,2025-10-14 06:00:00,108.0.5400.169,student1241@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1242,5CD0001242,ACTIVE,2025-10-16 07:00:00,108.0.5401.170,student1242@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1243,5CD0001243,ACTIVE,2025-10-14 15:00:00,108.0.5402.171,student1243@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1244,5CD0001244,ACTIVE,2025-10-15 05:00:00,108.0.5403.172,student1244@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1245,5CD0001245,ACTIVE,2025-10-16 18:00:00,108.0.5404.173,student1245@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1246,5CD0001246,ACTIVE,2025-10-16 22:00:00,108.0.5405.174,student1246@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-1247,5CD0001247,ACTIVE,2025-10-14 16:00:00,108.0.5406.175,student1247@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1248,5CD0001248,ACTIVE,2025-10-15 14:00:00,108.0.5407.176,student1248@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1249,5CD0001249,ACTIVE,2025-10-13 17:00:00,108.0.5408.177,student1249@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1250,5CD0001250,ACTIVE,2025-10-13 21:00:00,108.0.5409.128,student1250@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-1251,5CD0001251,ACTIVE,2025-10-13 20:00:00,108.0.5410.129,student1251@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1252,5CD0001252,ACTIVE,2025-10-13 15:00:00,108.0.5411.130,student1252@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1253,5CD0001253,ACTIVE,2025-10-16 15:00:00,108.0.5412.131,student1253@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1254,5CD0001254,ACTIVE,2025-10-16 00:00:00,108.0.5413.132,student1254@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1255,5CD0001255,ACTIVE,2025-10-14 19:00:00,108.0.5414.133,student1255@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1256,5CD0001256,ACTIVE,2025-10-16 00:00:00,108.0.5415.134,student1256@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1257,5CD0001257,ACTIVE,2025-10-15 17:00:00,108.0.5416.135,student1257@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1258,5CD0001258,ACTIVE,2025-10-16 05:00:00,108.0.5417.136,student1258@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1259,5CD0001259,ACTIVE,2025-10-16 10:00:00,108.0.5418.137,student1259@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1260,5CD0001260,ACTIVE,2025-10-13 03:00:00,108.0.5419.138,student1260@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1261,5CD0001261,ACTIVE,2025-10-14 06:00:00,108.0.5420.139,student1261@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-1262,5CD0001262,ACTIVE,2025-10-16 06:00:00,108.0.5421.140,student1262@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1263,5CD0001263,ACTIVE,2025-10-16 09:00:00,108.0.5422.141,student1263@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1264,5CD0001264,ACTIVE,2025-10-13 03:00:00,108.0.5423.142,student1264@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1265,5CD0001265,ACTIVE,2025-10-15 14:00:00,108.0.5424.143,student1265@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1266,5CD0001266,ACTIVE,2025-10-15 20:00:00,108.0.5425.144,student1266@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1267,5CD0001267,ACTIVE,2025-10-13 10:00:00,108.0.5426.145,student1267@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1268,5CD0001268,ACTIVE,2025-10-16 06:00:00,108.0.5427.146,student1268@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1269,5CD0001269,ACTIVE,2025-10-14 07:00:00,108.0.5428.147,student1269@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1270,5CD0001270,ACTIVE,2025-10-15 08:00:00,108.0.5429.148,student1270@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1271,5CD0001271,ACTIVE,2025-10-13 21:00:00,108.0.5430.149,student1271@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1272,5CD0001272,ACTIVE,2025-10-14 02:00:00,108.0.5431.150,student1272@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-1273,5CD0001273,ACTIVE,2025-10-13 15:00:00,108.0.5432.151,student1273@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-1274,5CD0001274,ACTIVE,2025-10-16 17:00:00,108.0.5433.152,student1274@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-1275,5CD0001275,ACTIVE,2025-10-13 19:00:00,108.0.5434.153,student1275@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1276,5CD0001276,ACTIVE,2025-10-13 01:00:00,108.0.5435.154,student1276@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1277,5CD0001277,ACTIVE,2025-10-13 04:00:00,108.0.5436.155,student1277@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1278,5CD0001278,ACTIVE,2025-10-14 14:00:00,108.0.5437.156,student1278@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1279,5CD0001279,ACTIVE,2025-10-15 00:00:00,108.0.5438.157,student1279@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1280,5CD0001280,ACTIVE,2025-10-16 01:00:00,108.0.5439.158,student1280@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1281,5CD0001281,ACTIVE,2025-10-15 02:00:00,108.0.5440.159,student1281@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1282,5CD0001282,ACTIVE,2025-10-16 05:00:00,108.0.5441.160,student1282@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-1283,5CD0001283,ACTIVE,2025-10-15 22:00:00,108.0.5442.161,student1283@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1284,5CD0001284,ACTIVE,2025-10-14 02:00:00,108.0.5443.162,student1284@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1285,5CD0001285,ACTIVE,2025-10-16 10:00:00,108.0.5444.163,student1285@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1286,5CD0001286,ACTIVE,2025-10-15 01:00:00,108.0.5445.164,student1286@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-1287,5CD0001287,ACTIVE,2025-10-15 07:00:00,108.0.5446.165,student1287@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1288,5CD0001288,ACTIVE,2025-10-13 05:00:00,108.0.5447.166,student1288@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1289,5CD0001289,ACTIVE,2025-10-15 08:00:00,108.0.5448.167,student1289@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-1290,5CD0001290,ACTIVE,2025-10-14 13:00:00,108.0.5449.168,student1290@lusd.edu,/Students/Grade-7,Campus-7,Acer Chromebook 314
+chrome-1291,5CD0001291,ACTIVE,2025-10-16 01:00:00,108.0.5450.169,student1291@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1292,5CD0001292,ACTIVE,2025-10-14 23:00:00,108.0.5451.170,student1292@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1293,5CD0001293,ACTIVE,2025-10-13 19:00:00,108.0.5452.171,student1293@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1294,5CD0001294,ACTIVE,2025-10-13 18:00:00,108.0.5453.172,student1294@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-1295,5CD0001295,ACTIVE,2025-10-16 06:00:00,108.0.5454.173,student1295@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1296,5CD0001296,ACTIVE,2025-10-15 15:00:00,108.0.5455.174,student1296@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1297,5CD0001297,ACTIVE,2025-09-20 00:00:00,108.0.5456.175,student1297@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1298,5CD0001298,ACTIVE,2025-10-14 04:00:00,108.0.5457.176,student1298@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-1299,5CD0001299,ACTIVE,2025-10-15 16:00:00,108.0.5458.177,student1299@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1300,5CD0001300,ACTIVE,2025-10-14 04:00:00,108.0.5359.128,student1300@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1301,5CD0001301,ACTIVE,2025-10-13 11:00:00,108.0.5360.129,student1301@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1302,5CD0001302,ACTIVE,2025-10-13 15:00:00,108.0.5361.130,student1302@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1303,5CD0001303,ACTIVE,2025-10-15 06:00:00,108.0.5362.131,student1303@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1304,5CD0001304,ACTIVE,2025-10-14 11:00:00,108.0.5363.132,student1304@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1305,5CD0001305,ACTIVE,2025-10-16 09:00:00,108.0.5364.133,student1305@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1306,5CD0001306,ACTIVE,2025-09-24 12:00:00,108.0.5365.134,student1306@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1307,5CD0001307,ACTIVE,2025-10-15 15:00:00,108.0.5366.135,student1307@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1308,5CD0001308,ACTIVE,2025-10-13 07:00:00,108.0.5367.136,student1308@lusd.edu,/Students/Grade-1,Campus-1,Lenovo 100e Chromebook
+chrome-1309,5CD0001309,ACTIVE,2025-10-13 07:00:00,108.0.5368.137,student1309@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-1310,5CD0001310,ACTIVE,2025-10-14 02:00:00,108.0.5369.138,student1310@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1311,5CD0001311,ACTIVE,2025-10-16 08:00:00,108.0.5370.139,student1311@lusd.edu,/Students/Grade-4,Campus-4,Lenovo 100e Chromebook
+chrome-1312,5CD0001312,ACTIVE,2025-10-14 10:00:00,108.0.5371.140,student1312@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1313,5CD0001313,ACTIVE,2025-10-13 18:00:00,108.0.5372.141,student1313@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1314,5CD0001314,ACTIVE,2025-10-15 15:00:00,108.0.5373.142,student1314@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1315,5CD0001315,ACTIVE,2025-10-14 08:00:00,108.0.5374.143,student1315@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1316,5CD0001316,ACTIVE,2025-10-15 08:00:00,108.0.5375.144,student1316@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1317,5CD0001317,ACTIVE,2025-10-15 02:00:00,108.0.5376.145,student1317@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1318,5CD0001318,ACTIVE,2025-10-13 23:00:00,108.0.5377.146,student1318@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1319,5CD0001319,ACTIVE,2025-10-14 01:00:00,108.0.5378.147,student1319@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1320,5CD0001320,ACTIVE,2025-10-15 22:00:00,108.0.5379.148,student1320@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1321,5CD0001321,ACTIVE,2025-10-13 01:00:00,108.0.5380.149,student1321@lusd.edu,/Students/Grade-2,Campus-2,Acer Chromebook 314
+chrome-1322,5CD0001322,ACTIVE,2025-10-16 12:00:00,108.0.5381.150,student1322@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1323,5CD0001323,ACTIVE,2025-10-15 02:00:00,108.0.5382.151,student1323@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1324,5CD0001324,ACTIVE,2025-10-15 06:00:00,108.0.5383.152,student1324@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1325,5CD0001325,ACTIVE,2025-10-14 09:00:00,108.0.5384.153,student1325@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-1326,5CD0001326,ACTIVE,2025-10-15 23:00:00,108.0.5385.154,student1326@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1327,5CD0001327,ACTIVE,2025-10-15 11:00:00,108.0.5386.155,student1327@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1328,5CD0001328,ACTIVE,2025-10-15 08:00:00,108.0.5387.156,student1328@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1329,5CD0001329,ACTIVE,2025-10-15 18:00:00,108.0.5388.157,student1329@lusd.edu,/Students/Grade-10,Campus-10,HP Chromebook 11 G9
+chrome-1330,5CD0001330,ACTIVE,2025-10-14 02:00:00,108.0.5389.158,student1330@lusd.edu,/Students/Grade-11,Campus-11,Acer Chromebook 314
+chrome-1331,5CD0001331,ACTIVE,2025-10-15 13:00:00,108.0.5390.159,student1331@lusd.edu,/Students/Grade-12,Campus-12,Lenovo 100e Chromebook
+chrome-1332,5CD0001332,ACTIVE,2025-10-16 13:00:00,108.0.5391.160,student1332@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-1333,5CD0001333,ACTIVE,2025-10-15 22:00:00,108.0.5392.161,student1333@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-1334,5CD0001334,ACTIVE,2025-10-15 12:00:00,108.0.5393.162,student1334@lusd.edu,/Students/Grade-3,Campus-3,Acer Chromebook 314
+chrome-1335,5CD0001335,ACTIVE,2025-10-17 00:00:00,108.0.5394.163,student1335@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1336,5CD0001336,ACTIVE,2025-10-13 03:00:00,108.0.5395.164,student1336@lusd.edu,/Students/Grade-5,Campus-5,Lenovo 100e Chromebook
+chrome-1337,5CD0001337,ACTIVE,2025-10-14 16:00:00,108.0.5396.165,student1337@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1338,5CD0001338,ACTIVE,2025-10-16 12:00:00,108.0.5397.166,student1338@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1339,5CD0001339,ACTIVE,2025-09-02 18:00:00,108.0.5398.167,student1339@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1340,5CD0001340,ACTIVE,2025-10-13 08:00:00,108.0.5399.168,student1340@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1341,5CD0001341,ACTIVE,2025-10-15 20:00:00,108.0.5400.169,student1341@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1342,5CD0001342,ACTIVE,2025-10-16 08:00:00,108.0.5401.170,student1342@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1343,5CD0001343,ACTIVE,2025-10-16 22:00:00,108.0.5402.171,student1343@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1344,5CD0001344,ACTIVE,2025-10-16 01:00:00,108.0.5403.172,student1344@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-1345,5CD0001345,ACTIVE,2025-10-16 14:00:00,108.0.5404.173,student1345@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-1346,5CD0001346,ACTIVE,2025-10-13 16:00:00,108.0.5405.174,student1346@lusd.edu,/Students/Grade-3,Campus-3,HP Chromebook 11 G9
+chrome-1347,5CD0001347,ACTIVE,2025-10-15 13:00:00,108.0.5406.175,student1347@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1348,5CD0001348,ACTIVE,2025-10-15 01:00:00,108.0.5407.176,student1348@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1349,5CD0001349,ACTIVE,2025-10-15 17:00:00,108.0.5408.177,student1349@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1350,5CD0001350,ACTIVE,2025-10-16 09:00:00,108.0.5409.128,student1350@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1351,5CD0001351,ACTIVE,2025-10-13 13:00:00,108.0.5410.129,student1351@lusd.edu,/Students/Grade-8,Campus-8,Acer Chromebook 314
+chrome-1352,5CD0001352,ACTIVE,2025-10-13 23:00:00,108.0.5411.130,student1352@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1353,5CD0001353,ACTIVE,2025-10-15 15:00:00,108.0.5412.131,student1353@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1354,5CD0001354,ACTIVE,2025-10-14 21:00:00,108.0.5413.132,student1354@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1355,5CD0001355,ACTIVE,2025-10-16 11:00:00,108.0.5414.133,student1355@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1356,5CD0001356,ACTIVE,2025-10-15 06:00:00,108.0.5415.134,student1356@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-1357,5CD0001357,ACTIVE,2025-10-13 05:00:00,108.0.5416.135,student1357@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1358,5CD0001358,ACTIVE,2025-10-14 18:00:00,108.0.5417.136,student1358@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1359,5CD0001359,ACTIVE,2025-10-14 16:00:00,108.0.5418.137,student1359@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1360,5CD0001360,ACTIVE,2025-09-11 13:00:00,108.0.5419.138,student1360@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1361,5CD0001361,ACTIVE,2025-10-16 15:00:00,108.0.5420.139,student1361@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1362,5CD0001362,ACTIVE,2025-10-15 21:00:00,108.0.5421.140,student1362@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1363,5CD0001363,ACTIVE,2025-10-13 12:00:00,108.0.5422.141,student1363@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1364,5CD0001364,ACTIVE,2025-10-13 10:00:00,108.0.5423.142,student1364@lusd.edu,/Students/Grade-9,Campus-9,Acer Chromebook 314
+chrome-1365,5CD0001365,ACTIVE,2025-10-14 08:00:00,108.0.5424.143,student1365@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1366,5CD0001366,ACTIVE,2025-10-13 15:00:00,108.0.5425.144,student1366@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1367,5CD0001367,ACTIVE,2025-10-13 03:00:00,108.0.5426.145,student1367@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1368,5CD0001368,ACTIVE,2025-10-15 18:00:00,108.0.5427.146,student1368@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1369,5CD0001369,ACTIVE,2025-10-16 20:00:00,108.0.5428.147,student1369@lusd.edu,/Students/Grade-2,Campus-2,HP Chromebook 11 G9
+chrome-1370,5CD0001370,ACTIVE,2025-10-16 01:00:00,108.0.5429.148,student1370@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1371,5CD0001371,ACTIVE,2025-10-16 15:00:00,108.0.5430.149,student1371@lusd.edu,/Students/Grade-4,Campus-4,HP Chromebook 11 G9
+chrome-1372,5CD0001372,ACTIVE,2025-10-13 03:00:00,108.0.5431.150,student1372@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1373,5CD0001373,ACTIVE,2025-10-17 00:00:00,108.0.5432.151,student1373@lusd.edu,/Students/Grade-6,Campus-6,HP Chromebook 11 G9
+chrome-1374,5CD0001374,ACTIVE,2025-10-17 00:00:00,108.0.5433.152,student1374@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1375,5CD0001375,ACTIVE,2025-10-13 16:00:00,108.0.5434.153,student1375@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1376,5CD0001376,ACTIVE,2025-10-14 09:00:00,108.0.5435.154,student1376@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook
+chrome-1377,5CD0001377,ACTIVE,2025-10-16 17:00:00,108.0.5436.155,student1377@lusd.edu,/Students/Grade-10,Campus-10,Acer Chromebook 314
+chrome-1378,5CD0001378,ACTIVE,2025-10-13 10:00:00,108.0.5437.156,student1378@lusd.edu,/Students/Grade-11,Campus-11,HP Chromebook 11 G9
+chrome-1379,5CD0001379,ACTIVE,2025-10-16 17:00:00,108.0.5438.157,student1379@lusd.edu,/Students/Grade-12,Campus-12,Acer Chromebook 314
+chrome-1380,5CD0001380,ACTIVE,2025-10-15 01:00:00,108.0.5439.158,student1380@lusd.edu,/Students/Grade-1,Campus-1,Acer Chromebook 314
+chrome-1381,5CD0001381,ACTIVE,2025-10-16 21:00:00,108.0.5440.159,student1381@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1382,5CD0001382,ACTIVE,2025-10-16 10:00:00,108.0.5441.160,student1382@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1383,5CD0001383,ACTIVE,2025-10-13 13:00:00,108.0.5442.161,student1383@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1384,5CD0001384,ACTIVE,2025-10-16 11:00:00,108.0.5443.162,student1384@lusd.edu,/Students/Grade-5,Campus-5,HP Chromebook 11 G9
+chrome-1385,5CD0001385,ACTIVE,2025-10-14 09:00:00,108.0.5444.163,student1385@lusd.edu,/Students/Grade-6,Campus-6,Lenovo 100e Chromebook
+chrome-1386,5CD0001386,ACTIVE,2025-10-14 00:00:00,108.0.5445.164,student1386@lusd.edu,/Students/Grade-7,Campus-7,HP Chromebook 11 G9
+chrome-1387,5CD0001387,ACTIVE,2025-10-13 18:00:00,108.0.5446.165,student1387@lusd.edu,/Students/Grade-8,Campus-8,HP Chromebook 11 G9
+chrome-1388,5CD0001388,DISABLED,2025-09-15 06:00:00,108.0.5447.166,student1388@lusd.edu,/Students/Grade-9,Campus-9,HP Chromebook 11 G9
+chrome-1389,5CD0001389,ACTIVE,2025-10-16 08:00:00,108.0.5448.167,student1389@lusd.edu,/Students/Grade-10,Campus-10,Lenovo 100e Chromebook
+chrome-1390,5CD0001390,ACTIVE,2025-10-16 02:00:00,108.0.5449.168,student1390@lusd.edu,/Students/Grade-11,Campus-11,Lenovo 100e Chromebook
+chrome-1391,5CD0001391,ACTIVE,2025-10-14 16:00:00,108.0.5450.169,student1391@lusd.edu,/Students/Grade-12,Campus-12,HP Chromebook 11 G9
+chrome-1392,5CD0001392,ACTIVE,2025-10-16 15:00:00,108.0.5451.170,student1392@lusd.edu,/Students/Grade-1,Campus-1,HP Chromebook 11 G9
+chrome-1393,5CD0001393,ACTIVE,2025-10-15 08:00:00,108.0.5452.171,student1393@lusd.edu,/Students/Grade-2,Campus-2,Lenovo 100e Chromebook
+chrome-1394,5CD0001394,ACTIVE,2025-10-15 03:00:00,108.0.5453.172,student1394@lusd.edu,/Students/Grade-3,Campus-3,Lenovo 100e Chromebook
+chrome-1395,5CD0001395,ACTIVE,2025-10-16 03:00:00,108.0.5454.173,student1395@lusd.edu,/Students/Grade-4,Campus-4,Acer Chromebook 314
+chrome-1396,5CD0001396,ACTIVE,2025-10-13 16:00:00,108.0.5455.174,student1396@lusd.edu,/Students/Grade-5,Campus-5,Acer Chromebook 314
+chrome-1397,5CD0001397,DISABLED,2025-09-21 17:00:00,108.0.5456.175,student1397@lusd.edu,/Students/Grade-6,Campus-6,Acer Chromebook 314
+chrome-1398,5CD0001398,ACTIVE,2025-10-16 21:00:00,108.0.5457.176,student1398@lusd.edu,/Students/Grade-7,Campus-7,Lenovo 100e Chromebook
+chrome-1399,5CD0001399,ACTIVE,2025-10-14 12:00:00,108.0.5458.177,student1399@lusd.edu,/Students/Grade-8,Campus-8,Lenovo 100e Chromebook
+chrome-1400,5CD0001400,ACTIVE,2025-10-14 18:00:00,108.0.5359.128,student1400@lusd.edu,/Students/Grade-9,Campus-9,Lenovo 100e Chromebook

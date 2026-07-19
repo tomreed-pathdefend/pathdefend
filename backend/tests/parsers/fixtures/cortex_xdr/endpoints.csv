@@ -1,0 +1,6 @@
+endpoint_id,endpoint_name,endpoint_type,endpoint_status,os_type,os_sub_type,ip,public_ip,domain,isolated,group_name,content_version,last_seen
+xdr-001,WIN-LAPTOP-01,workstation,connected,agent_os_type_windows,Windows 10 21H2,10.0.1.5,,CORP.LOCAL,false,Finance,9300,2024-01-10T09:00:00
+xdr-002,LIN-WEBSERVER,server,connected,agent_os_type_linux,Ubuntu 22.04,10.0.2.10,203.0.113.5,,false,DMZ,9300,2024-01-10T08:00:00
+xdr-003,WIN-ISOLATED,workstation,connected,agent_os_type_windows,Windows 11,10.0.1.9,,CORP.LOCAL,isolated,IT,9300,2024-01-10T07:00:00
+xdr-004,MAC-DEV,laptop,connected,agent_os_type_macos,macOS 13.5,10.0.3.1,,,false,Engineering,9300,2024-01-09T17:00:00
+xdr-005,WIN-LOST,workstation,lost,agent_os_type_windows,Windows 10,10.0.1.20,,,false,Finance,9300,2024-01-01T10:00:00

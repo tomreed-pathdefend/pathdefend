@@ -1,0 +1,4 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-10-09", "device_id": "dev-0940", "device_name": "WIN-STAFF-940", "fqdn": "win-staff-940.maplewood.edu"}
+{"type": "CVE_PATCHED", "sim_date": "2025-10-09", "cve": "CVE-2024-21412", "asset_fqdn": "fileserver01.maplewood.edu"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-10-09", "device_id": "dev-0940", "device_name": "WIN-STAFF-940", "fqdn": "win-staff-940.maplewood.edu"}
+{"type": "CVE_PATCHED", "sim_date": "2025-10-09", "cve": "CVE-2024-3400", "asset_fqdn": "dc02.maplewood.edu"}

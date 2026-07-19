@@ -1,0 +1,74 @@
+{
+  "records": [
+    {
+      "time": "2022-01-01T00:00:00Z",
+      "resourceId": "/SUBSCRIPTIONS/SUB1/RESOURCEGROUPS/RG1/PROVIDERS/MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/NSG1",
+      "properties": {
+        "Version": 2,
+        "flows": [
+          {
+            "rule": "DefaultRule_AllowVnetInBound",
+            "flows": [
+              {
+                "mac": "000D3A123456",
+                "flowTuples": [
+                  "1640000000,10.0.1.10,10.0.2.20,54321,22,T,I,A,B,10,1200,8,960",
+                  "1640000060,10.0.1.11,10.0.2.21,61000,443,T,I,A,B,20,48000,15,36000",
+                  "1640000120,10.0.1.12,10.0.2.22,55000,3389,T,I,D,E,8,9600,5,6000"
+                ]
+              }
+            ]
+          },
+          {
+            "rule": "DefaultRule_AllowInternetOutBound",
+            "flows": [
+              {
+                "mac": "000D3A123457",
+                "flowTuples": [
+                  "1640000180,10.0.1.13,10.0.2.23,49152,445,T,O,A,B,5,3200,4,2560",
+                  "1640000240,10.0.1.14,10.0.2.24,58000,1433,T,O,A,B,12,57600,10,48000",
+                  "1640000300,10.0.1.11,10.0.2.21,61001,443,T,O,D,E,3,7200,2,4800"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "time": "2022-01-01T01:00:00Z",
+      "resourceId": "/SUBSCRIPTIONS/SUB1/RESOURCEGROUPS/RG1/PROVIDERS/MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/NSG2",
+      "properties": {
+        "Version": 2,
+        "flows": [
+          {
+            "rule": "UserRule_AllowSSH",
+            "flows": [
+              {
+                "mac": "000D3A123458",
+                "flowTuples": [
+                  "1640001000,10.0.1.15,10.0.2.25,62000,22,T,I,A,B,6,720,4,480",
+                  "1640001060,10.0.1.16,10.0.2.26,50000,3389,T,I,A,B,9,10800,7,8400",
+                  "1640001120,10.0.1.10,10.0.2.20,54322,22,T,I,A,B,10,1200,8,960"
+                ]
+              }
+            ]
+          },
+          {
+            "rule": "UserRule_AllowHTTPS",
+            "flows": [
+              {
+                "mac": "000D3A123459",
+                "flowTuples": [
+                  "1640001180,10.0.1.11,10.0.2.21,61002,443,T,O,A,B,25,60000,20,48000",
+                  "1640001240,10.0.1.17,10.0.2.27,53000,80,T,O,A,B,14,16800,11,13200",
+                  "1640001300,10.0.1.18,10.0.2.28,47000,88,T,I,D,E,2,240,1,120"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

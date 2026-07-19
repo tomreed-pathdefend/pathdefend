@@ -1,0 +1,6 @@
+detection_id,device_id,hostname,tactic,technique,technique_id,severity,local_ip
+perm-T1190-dev-srv-001,dev-srv-001,ADMIN-PORTAL,Exploitation,Exploit Public-Facing Application,T1190,Critical,10.23.0.10
+org-T1566.001-dev-0460-2025-10-20,dev-0460,WIN-STAFF-460,InitialAccess,Spearphishing Attachment,T1566.001,High,10.21.2.207
+org-T1003.001-dev-0764-2025-10-20,dev-0764,WIN-STAFF-764,CredentialAccess,OS Credential Dumping,T1003.001,High,10.21.4.3
+org-T1078-dev-0451-2025-10-20,dev-0451,WIN-STAFF-451,CredentialAccess,Valid Accounts,T1078,High,10.21.2.198
+org-T1021.001-dev-0720-2025-10-20,dev-0720,WIN-STAFF-720,LateralMovement,Remote Services: RDP,T1021.001,Medium,10.21.3.213

@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-04-26", "device_id": "dev-0963", "device_name": "WIN-STAFF-963", "fqdn": "win-staff-963.maplewood.edu"}
+{"type": "CVE_PATCHED", "sim_date": "2026-04-26", "cve": "CVE-2024-21334", "asset_fqdn": "fileserver01.maplewood.edu"}

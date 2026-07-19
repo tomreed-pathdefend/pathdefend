@@ -1,0 +1,696 @@
+"""
+Shared utility: run the K-12 attack path Cypher patterns against the live Neo4j graph.
+
+Used by:
+  - attack_paths.py  (GET /api/v1/attack-paths/)
+  - scans.py         (_upsert_daily_snapshot — called after each scan upload)
+
+Returns a dict:
+    {
+        "paths": [...],
+        "topology_confidence": "observed" | "partial" | "inferred",
+    }
+
+topology_confidence:
+  - "observed"  — all CAN_REACH edges come from real network telemetry (FortiGate/Meraki/Panorama)
+  - "partial"   — mix of real telemetry and subnet-inferred edges
+  - "inferred"  — no network telemetry uploaded; all edges are /24 subnet inference
+
+When topology_confidence is "inferred", attack paths carry no real network signal.
+The UI should display a prominent "topology unknown" warning.
+
+When a SQLAlchemy `db` session is passed to run_attack_paths(), the runner
+queries the `attack_patterns` table to determine which cypher_variants to
+execute and uses DB-stored names. Falls back to hardcoded defaults if db=None.
+"""
+from __future__ import annotations
+
+
+# ── K-12 catalogue (fallback — overridden by DB when db session is provided) ──
+
+_K12_NAMES = {
+    "AP-K12-001": "Staff Phishing → AD → FERPA Data Breach",
+    "AP-K12-002": "Vendor VPN → Ransomware (PowerSchool-style)",
+    "AP-K12-003": "Unpatched SIS → Direct Database Dump",
+    "AP-K12-004": "Student Device → Administrative Network Pivot",
+    "AP-K12-005": "Compromised Staff Credential → High-Value Server",
+    "AP-K12-006": "Two-Stage Compromise Chain (Pivot → Secondary Target)",
+    "AP-K12-007": "Ghost Account Active on Network",
+    "AP-K12-008": "Student VLAN → Server VLAN (Observed Traffic)",
+    "AP-K12-009": "Direct Database Port Access to SIS",
+}
+
+_K12_TECHNIQUES = {
+    "AP-K12-001": ["T1566.001", "T1204.002", "T1003.001", "T1021.001", "T1005"],
+    "AP-K12-002": ["T1133", "T1078", "T1190", "T1486"],
+    "AP-K12-003": ["T1190", "T1059.004", "T1005"],
+    "AP-K12-004": ["T1566", "T1078", "T1021", "T1083"],
+    "AP-K12-005": ["T1078", "T1558", "T1003.001", "T1550.003"],
+    "AP-K12-006": ["T1021", "T1078", "T1003.001", "T1570", "T1005"],
+    "AP-K12-007": ["T1078", "T1098", "T1531"],
+    "AP-K12-008": ["T1021.002", "T1570", "T1005"],
+    "AP-K12-009": ["T1190", "T1005", "T1213"],
+}
+
+
+# ── Node helpers ──────────────────────────────────────────────────────────────
+
+def serialize_node(node) -> dict:
+    props = dict(node)
+    return {
+        "id": props.get("id", ""),
+        "name": props.get("name", ""),
+        "type": props.get("type", "Asset"),
+        "fqdn": props.get("fqdn", ""),
+        "ip_address": props.get("ip_address", ""),
+        "internet_facing": props.get("internet_facing", False),
+        "critical": props.get("critical", False),
+        "high_value_target": props.get("high_value_target", False),
+        "severity": props.get("severity", "low"),
+        "cvss_score": props.get("cvss_score", 0.0),
+        "has_cve": props.get("has_cve", False),
+        "provider": props.get("provider", ""),
+        "metadata": props.get("metadata", {}),
+    }
+
+
+def ip_subnet(ip: str) -> str:
+    """First two octets — used for VLAN-level dedup ('10.1' from '10.1.2.3')."""
+    parts = ip.split(".")
+    return ".".join(parts[:2]) if len(parts) >= 2 else ip
+
+
+def is_ip_address(s: str) -> bool:
+    parts = s.split(".")
+    if len(parts) != 4:
+        return False
+    return all(p.isdigit() and 0 <= int(p) <= 255 for p in parts)
+
+
+def assign_k12_pattern_id(path: dict, nodes_map: dict) -> str:
+    """Classify a traversal path into a K-12 attack pattern.
+
+    Identity entry                    → AP-K12-005  (credential/identity path)
+    internet_facing + Server entry    → AP-K12-003  (SIS direct DB access)
+    critical entry (non-internet-facing pivot) → AP-K12-006 (two-stage chain)
+    internet_facing (non-Server)      → AP-K12-002
+    hostname entry                    → AP-K12-001  (staff managed device)
+    bare-IP entry                     → AP-K12-004  (student / Meraki stub)
+
+    Note: internet_facing+Server is checked BEFORE critical because all servers
+    are marked critical (scans.py: asset_type_val in _server_types → is_critical).
+    Without this ordering, internet-facing SIS servers always get AP-K12-006 instead
+    of AP-K12-003. AP-K12-006 fires when a non-internet-facing critical server (e.g.
+    DC) is used as a pivot in a two-stage chain.
+    """
+    entry_nid = path["node_ids"][0] if path["node_ids"] else ""
+    entry = nodes_map.get(entry_nid, {})
+    if entry.get("type") == "Identity":
+        return "AP-K12-005"
+    if entry.get("internet_facing") and entry.get("type") == "Server":
+        return "AP-K12-003"
+    if entry.get("critical"):
+        return "AP-K12-006"
+    if entry.get("internet_facing"):
+        return "AP-K12-002"
+    if not is_ip_address(entry.get("name", "")):
+        return "AP-K12-001"
+    return "AP-K12-004"
+
+
+# ── Path risk scoring ─────────────────────────────────────────────────────────
+
+_PORT_RISK: dict[int, float] = {
+    445: 9.0, 3389: 8.5, 389: 8.0, 636: 8.0,
+    5985: 7.5, 5986: 7.5, 1433: 7.5,
+    22: 7.0, 3306: 7.0, 5432: 7.0,
+    8443: 5.0, 8080: 5.0, 443: 4.5, 80: 4.0,
+}
+_DEFAULT_PORT_RISK = 4.0
+
+
+def _edge_score(port: int, dst_node: dict) -> float:
+    proto_risk = _PORT_RISK.get(port, _DEFAULT_PORT_RISK)
+    dst_cvss = float(dst_node.get("cvss_score") or 0.0)
+    critical_bonus = 2.0 if dst_node.get("critical") else 0.0
+    hvt_bonus = 1.0 if dst_node.get("high_value_target") else 0.0
+    return min(proto_risk * 0.35 + dst_cvss * 0.45 + critical_bonus + hvt_bonus, 10.0)
+
+
+def _path_risk_score(node_ids: list, path_edges: list, nodes_map: dict) -> float:
+    if not path_edges:
+        return 0.0
+    scores = [
+        _edge_score(
+            path_edges[i]["port"],
+            nodes_map.get(node_ids[i + 1], {}) if i + 1 < len(node_ids) else {},
+        )
+        for i in range(len(path_edges))
+    ]
+    return round(sum(scores) / len(scores), 2)
+
+
+# ── MITRE technique derivation ────────────────────────────────────────────────
+
+_PORT_TECHNIQUES: dict[int, str] = {
+    445: "T1021.002", 3389: "T1021.001", 22: "T1021.004",
+    5985: "T1021.006", 5986: "T1021.006", 88: "T1558",
+    389: "T1003.001", 636: "T1003.001",
+    1433: "T1005", 3306: "T1005", 5432: "T1005",
+}
+_PROTOCOL_TECHNIQUES: dict[str, str] = {
+    "SMB": "T1021.002", "smb": "T1021.002",
+    "RDP": "T1021.001", "rdp": "T1021.001",
+    "SSH": "T1021.004", "ssh": "T1021.004",
+    "Kerberos": "T1558",  "kerberos": "T1558",
+    "LDAP": "T1003.001",  "ldap": "T1003.001",
+    "WinRM": "T1021.006", "winrm": "T1021.006",
+}
+# W-009: node-type techniques used when edge protocol is 'inferred'
+# These are accurate because destination type is always known; fewer but real.
+_NODE_TYPE_TECHNIQUES: dict[str, str] = {
+    "DomainController": "T1003.001",
+    "Database":         "T1005",
+    "EmailServer":      "T1114",
+    "Server":           "T1005",       # generic server → data from information stores
+}
+
+
+def _derive_techniques(
+    node_ids: list, path_edges: list, nodes_map: dict,
+    pattern_id: str, cves: list | None = None,
+) -> list[str]:
+    """Derive MITRE ATT&CK techniques from the actual path traversal.
+
+    W-009: When all edges are inferred (protocol='inferred'), skip protocol/port
+    lookup — those mappings return nothing for 'inferred'. Instead derive from
+    destination node types, which are always known. This produces fewer techniques
+    but they are accurate rather than falling through to the static K-12 list.
+
+    Falls back to the static K-12 list only if nothing at all can be derived.
+    """
+    techniques: set[str] = set()
+
+    # Check if all edges are inferred (no real protocol/port data)
+    all_inferred = (
+        all(e.get("protocol") == "inferred" for e in path_edges)
+        if path_edges else True
+    )
+
+    # Initial access technique from entry node properties
+    if node_ids:
+        entry = nodes_map.get(node_ids[0], {})
+        if entry.get("internet_facing"):
+            # Server with public IP → exploitation of public-facing app
+            # Endpoint/stub → external remote services (VPN, RDP gateway)
+            techniques.add("T1190" if entry.get("type") == "Server" else "T1133")
+
+    if not all_inferred:
+        # Lateral movement from edge protocol / port (only when real data exists)
+        for edge in path_edges:
+            t = _PROTOCOL_TECHNIQUES.get(edge.get("protocol", ""))
+            if t:
+                techniques.add(t)
+            t = _PORT_TECHNIQUES.get(edge.get("port", 0))
+            if t:
+                techniques.add(t)
+
+    # Data access / collection from destination node types
+    # Always run — node type is known regardless of edge source
+    for nid in (node_ids[1:] if len(node_ids) > 1 else []):
+        node = nodes_map.get(nid, {})
+        t = _NODE_TYPE_TECHNIQUES.get(node.get("type", ""))
+        if t:
+            techniques.add(t)
+
+    # Known-exploited vulnerability in path → exploitation technique
+    if cves:
+        techniques.add("T1190")
+
+    return sorted(techniques) if techniques else _K12_TECHNIQUES.get(pattern_id, [])
+
+
+# ── Core runner ───────────────────────────────────────────────────────────────
+
+def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None) -> dict:
+    """
+    Run all K-12 Cypher patterns for a tenant against the live Neo4j graph.
+
+    Returns:
+        {
+            "paths": [
+                {
+                    "id":                  "AP-K12-004",
+                    "pattern_id":          "AP-K12-004",
+                    "slug":                "AP-K12-004",
+                    "name":                "Student Device → Administrative Network Pivot",
+                    "severity":            "critical",
+                    "entry":               "10.2.1.27",
+                    "target":              "db01.lusd.local",
+                    "techniques":          [...],
+                    "cves":                [],
+                    "risk_score":          7.5,
+                    "target_blast_radius": 3,
+                    "entry_count":         47,
+                    "composite_score":     6.2,
+                }
+            ],
+            "topology_confidence": "observed" | "partial" | "inferred",
+        }
+
+    topology_confidence:
+      "inferred"  — all edges are /24 subnet inference; no real network telemetry
+      "partial"   — mix of real telemetry and inferred edges
+      "observed"  — all edges from real network telemetry (FortiGate/Meraki/Panorama)
+
+    Deduplication: one path per (entry_type, entry_internet_facing,
+    entry_subnet, target_node_id) — highest-severity representative survives.
+
+    W-006: blast radius is computed BEFORE sort; composite_score = risk_score * 0.6
+           + normalized_blast_radius * 0.4 is used as the primary sort key.
+    W-005: entry_count added — how many endpoints in the same dedup bucket can reach target.
+    W-008: observed-edge patterns (7, 8, 9) filter out edges not seen in the last 30 days.
+    W-009: technique derivation falls back to node types for inferred edges (not static list).
+    W-004: Pattern 3 & 4 now traverse from any CVE-carrying node, not just internet-facing.
+           All path nodes are batch-enriched with their CVEs for full context.
+    W-001: topology_confidence computed from inferred vs observed edge ratio.
+    """
+    # ── Load enabled patterns from coverage + DB ──────────────────────────────
+    from app.utils.template_coverage import get_enabled_cypher_variants
+
+    _names = dict(_K12_NAMES)  # may be overridden by DB
+
+    # Coverage-driven variant filtering: only run patterns whose data requirements
+    # are satisfied by the parsers this tenant has uploaded.
+    # When coverage is None/empty, all variants run (backwards-compatible fallback).
+    enabled_variants: set[int] = get_enabled_cypher_variants(coverage or set())
+
+    if db is not None:
+        try:
+            from app.models.attack_pattern import AttackPattern
+            patterns = db.query(AttackPattern).filter(
+                AttackPattern.industry == "k12",
+                AttackPattern.enabled.is_(True),
+            ).all()
+            if patterns:
+                # Intersect: DB-enabled AND coverage-satisfied
+                db_variants = {p.cypher_variant for p in patterns}
+                db_variants.add(6)  # always include two-stage chain
+                if enabled_variants:
+                    enabled_variants &= db_variants
+                else:
+                    enabled_variants = db_variants
+                for p in patterns:
+                    _names[p.pattern_id] = p.name
+        except Exception:
+            pass  # DB unavailable — use coverage-derived variants only
+
+    nodes_map: dict[str, dict] = {}
+    raw_candidates: list[dict] = []  # all paths before dedup — sorted by severity first
+
+    sev_order = {"critical": 4, "high": 3, "medium": 2, "low": 1}
+
+    def _collect(p, cves: list[str] | None = None, forced_pid: str | None = None):
+        raw_nodes: list[tuple[str, dict]] = []
+        for node in p.nodes:
+            props = dict(node)
+            nid = props.get("id", str(node.element_id))
+            raw_nodes.append((nid, serialize_node(node)))
+        if not raw_nodes:
+            return
+
+        raw_edges: list[dict] = []
+        for rel in p.relationships:
+            raw_edges.append({
+                "port": int(rel.get("port", 0) or 0),
+                "protocol": str(rel.get("protocol", "unknown") or "unknown"),
+            })
+
+        # Populate nodes_map eagerly so severity can be computed now
+        for nid, data in raw_nodes:
+            if nid not in nodes_map:
+                nodes_map[nid] = data
+
+        first_nid = raw_nodes[0][0]
+        last_nid = raw_nodes[-1][0]
+        path_node_ids = [nid for nid, _ in raw_nodes]
+
+        # Reject paths with repeated nodes (Neo4j prevents relationship cycles
+        # but not node cycles — e.g. A→B→C→B→D is possible and invalid)
+        if len(path_node_ids) != len(set(path_node_ids)):
+            return
+
+        path_severity = max(
+            (nodes_map[nid]["severity"] for nid in path_node_ids if nid in nodes_map),
+            key=lambda s: sev_order.get(s, 0),
+            default="low",
+        )
+        # Store without dedup — dedup happens after sorting by severity
+        raw_candidates.append({
+            "node_ids": path_node_ids,
+            "path_edges": raw_edges,
+            "severity": path_severity,
+            "cves": cves or [],
+            "entry": nodes_map[first_nid]["name"] if first_nid in nodes_map else "",
+            "target": nodes_map[last_nid]["name"] if last_nid in nodes_map else "",
+            "_first_nid": first_nid,
+            "_last_nid": last_nid,
+            "_forced_pid": forced_pid,
+        })
+
+    # W-008: staleness filter for observed-edge patterns.
+    # Non-inferred edges that haven't been refreshed in 30 days are excluded.
+    # Subnet-inferred edges never have last_seen_at and always pass this filter.
+    _STALE_FILTER = "AND (r.last_seen_at IS NULL OR r.last_seen_at > datetime() - duration({days: 30}))"
+
+    # Pattern 7: Ghost account — disabled computer/endpoint with observed (non-inferred)
+    # network connections. A disabled AD node (severity='info') that still appears
+    # as a source in real traffic indicates a deprovisioned device still on the wire.
+    if 7 in enabled_variants:
+        for record in neo4j.run(
+            f"""
+            MATCH path = (ghost:Asset {{tenant_id: $tid, severity: 'info'}})
+                  -[r:CAN_REACH]->(any:Asset {{tenant_id: $tid}})
+            WHERE ghost.type IN ['Endpoint', 'Server']
+              AND ghost.ip_address IS NOT NULL AND ghost.ip_address <> ''
+              AND NOT coalesce(r.inferred, false)
+              AND ghost <> any
+              {_STALE_FILTER}
+            RETURN path LIMIT 100
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"], forced_pid="AP-K12-007")
+
+    # Pattern 8: Observed endpoint → critical server (non-inferred edge only).
+    # Distinguishes from Pattern 2 (AP-K12-004) by requiring real FortiGate/Meraki
+    # traffic evidence rather than subnet-inferred reachability. Runs before Pattern 2
+    # so it wins dedup for confirmed paths, labelling them AP-K12-008 instead of AP-K12-004.
+    if 8 in enabled_variants:
+        for record in neo4j.run(
+            f"""
+            MATCH path = (src:Asset {{tenant_id: $tid, type: 'Endpoint'}})
+                  -[r:CAN_REACH]->(dst:Asset {{tenant_id: $tid, critical: true}})
+            WHERE NOT coalesce(r.inferred, false)
+              AND NOT src.internet_facing
+              AND src <> dst
+              {_STALE_FILTER}
+            RETURN path LIMIT 200
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"], forced_pid="AP-K12-008")
+
+    # Pattern 9: Observed SQL-port connection to a critical server/database.
+    # Ports 1433 (MSSQL), 3306 (MySQL), 5432 (PostgreSQL), 1521 (Oracle).
+    # Direct database port access from a non-critical host bypasses all
+    # application-layer controls and logging (e.g. PowerSchool web tier).
+    if 9 in enabled_variants:
+        for record in neo4j.run(
+            f"""
+            MATCH path = (src:Asset {{tenant_id: $tid}})-[r:CAN_REACH]->(dst:Asset {{tenant_id: $tid}})
+            WHERE r.port IN [1433, 3306, 5432, 1521]
+              AND NOT coalesce(r.inferred, false)
+              AND dst.type IN ['Server', 'Database']
+              AND dst.critical
+              AND NOT src.critical
+              AND src <> dst
+              {_STALE_FILTER}
+            RETURN path LIMIT 100
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"], forced_pid="AP-K12-009")
+
+    # Pattern 1: internet-facing → critical
+    # LIMIT 500: tenants with many internet-facing endpoints (3% of endpoints get public IPs)
+    # generate 20+ 2-hop paths that fill LIMIT 20 before the shorter internet-facing Server
+    # paths (e.g. SIS → DB, 1 hop) are reached. Python dedup collapses to O(subnets × targets).
+    if 1 in enabled_variants:
+        for record in neo4j.run(
+            """
+            MATCH path = (entry:Asset {tenant_id: $tid, internet_facing: true})
+                  -[:CAN_REACH*1..6]->
+                  (target:Asset {tenant_id: $tid, critical: true})
+            WHERE entry <> target
+            RETURN path ORDER BY length(path) DESC LIMIT 500
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"])
+
+    # Pattern 2: endpoint → critical (flat-network staff/student pivot)
+    # LIMIT 500: the graph accumulates many staff endpoint→DC paths over time.
+    # Python dedup (seen_patterns) collapses them to O(subnets × targets) ≈ 50.
+    # A limit of 20 would fill up with staff paths and miss student stubs.
+    if 2 in enabled_variants:
+        for record in neo4j.run(
+            """
+            MATCH path = (entry:Asset {tenant_id: $tid, type: 'Endpoint'})
+                  -[:CAN_REACH*1..4]->
+                  (target:Asset {tenant_id: $tid, critical: true})
+            WHERE NOT entry.internet_facing AND NOT entry.critical AND entry <> target
+            RETURN path ORDER BY length(path) DESC LIMIT 500
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"])
+
+    # W-004: Pattern 3 — any KEV-vulnerable node → critical (not just internet-facing).
+    # Previously only internet-facing entry nodes were checked for KEV CVEs.
+    # A mid-path or internal node with a KEV CVE (e.g. unpatched SIS server not
+    # directly internet-facing) was silently labelled as a generic flat-network path.
+    if 3 in enabled_variants:
+        for record in neo4j.run(
+            """
+            MATCH (entry:Asset {tenant_id: $tid})-[:HAS_VULNERABILITY]->(v:Vulnerability {is_kev: true})
+            WHERE NOT entry.critical
+            MATCH path = (entry)-[:CAN_REACH*1..4]->(target:Asset {tenant_id: $tid, critical: true})
+            WHERE entry <> target
+            RETURN path, collect(v.cve) as cves LIMIT 500
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"], cves=list(record.get("cves", [])))
+
+    # W-004: Pattern 4 — high-CVSS (≥9.0) → critical (unchanged condition).
+    if 4 in enabled_variants:
+        for record in neo4j.run(
+            """
+            MATCH (entry:Asset {tenant_id: $tid})-[:HAS_VULNERABILITY]->(v:Vulnerability)
+            WHERE v.cvss_score >= 9.0 AND NOT entry.critical
+            MATCH path = (entry)-[:CAN_REACH*1..4]->(target:Asset {tenant_id: $tid, critical: true})
+            WHERE entry <> target
+            RETURN path, collect(v.cve) as cves LIMIT 500
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"], cves=list(record.get("cves", [])))
+
+    # Pattern 5: Identity (staff credential) → critical via HAS_ACCESS
+    # Models phished/leaked AD credential enabling Kerberos authentication to DCs.
+    # HAS_ACCESS edges are written by scans.py section 6f when Identity nodes are present.
+    if 5 in enabled_variants:
+        for record in neo4j.run(
+            """
+            MATCH path = (entry:Asset {tenant_id: $tid, type: 'Identity'})
+                  -[:HAS_ACCESS*1..3]->
+                  (target:Asset {tenant_id: $tid, critical: true})
+            WHERE NOT entry.critical
+            RETURN path LIMIT 500
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"])
+
+    # Pattern 6: Two-stage compromise chain (internet-facing → pivot → secondary critical)
+    # Models multi-hop breaches where an initial critical node is used as a launch pad
+    # to reach secondary critical nodes (e.g. DC → SIS → student DB).
+    # Only the second-stage path is collected so the pivot becomes visible as entry.
+    # pivot must NOT be internet_facing — internet_facing Servers (like the SIS server)
+    # are correctly classified as AP-K12-003 entry points, not AP-K12-006 pivots.
+    # Without NOT pivot.internet_facing, LIMIT 200 fills up with sis-server paths
+    # before any dc01→db01 paths are returned.
+    if 6 in enabled_variants:
+        for record in neo4j.run(
+            """
+            MATCH (entry:Asset {tenant_id: $tid, internet_facing: true})
+                  -[:CAN_REACH*1..4]->(pivot:Asset {tenant_id: $tid, critical: true})
+            WHERE entry <> pivot AND NOT pivot.internet_facing
+            MATCH path = (pivot)-[:CAN_REACH*1..4]->(final:Asset {tenant_id: $tid, critical: true})
+            WHERE pivot <> final
+            RETURN path LIMIT 200
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"])
+
+    # Sort by severity descending — highest-risk path in each subnet bucket survives dedup
+    raw_candidates.sort(key=lambda p: sev_order.get(p["severity"], 0), reverse=True)
+
+    # Dedup: one path per (entry_type, entry_internet_facing, entry_subnet, target_id)
+    seen_patterns: set[tuple] = set()
+    paths_out: list[dict] = []
+    for candidate in raw_candidates:
+        entry_snap = nodes_map.get(candidate["_first_nid"], {})
+        pattern_key = (
+            entry_snap.get("type", ""),
+            entry_snap.get("internet_facing", False),
+            ip_subnet(entry_snap.get("ip_address", "")),
+            candidate["_last_nid"],
+        )
+        if pattern_key in seen_patterns:
+            continue
+        seen_patterns.add(pattern_key)
+        paths_out.append({k: v for k, v in candidate.items() if k not in ("_first_nid", "_last_nid")})
+
+    # Assign K-12 pattern IDs and compute risk scores
+    result = []
+    for p in paths_out:
+        pid = p.get("_forced_pid") or assign_k12_pattern_id(p, nodes_map)
+        all_nids = p["node_ids"]
+        intermediate_nodes = [
+            nodes_map[nid]["name"]
+            for nid in all_nids[1:-1]
+            if nid in nodes_map
+        ]
+        result.append({
+            "id": pid,
+            "pattern_id": pid,
+            "slug": pid,
+            "name": _names.get(pid, _K12_NAMES.get(pid, "")),
+            "severity": p["severity"],
+            "entry": p.get("entry", ""),
+            "target": p.get("target", ""),
+            "intermediate_nodes": intermediate_nodes,
+            "techniques": _derive_techniques(p["node_ids"], p.get("path_edges", []), nodes_map, pid, p.get("cves")),
+            "cves": p.get("cves", []),
+            "risk_score": _path_risk_score(p["node_ids"], p.get("path_edges", []), nodes_map),
+            # Retained for blast radius lookup; stripped before final return
+            "_last_nid": all_nids[-1] if all_nids else "",
+            "_entry_subnet": ip_subnet(nodes_map.get(all_nids[0], {}).get("ip_address", "") if all_nids else ""),
+            "_entry_type": nodes_map.get(all_nids[0], {}).get("type", "") if all_nids else "",
+        })
+
+    # ── W-006: Phase A — Blast radius per target node (computed BEFORE sort) ──
+    # For each unique target node, compute how many other critical nodes become
+    # reachable if it is compromised. Used in the composite sort key.
+    target_nids = list({r["_last_nid"] for r in result if r.get("_last_nid")})
+    blast_radius_map: dict[str, int] = {}
+    if target_nids:
+        for row in neo4j.run(
+            """
+            UNWIND $nids AS nid
+            MATCH (pivot:Asset {tenant_id: $tid, id: nid})
+            OPTIONAL MATCH (pivot)-[:CAN_REACH*1..4]->(downstream:Asset {tenant_id: $tid, critical: true})
+            WHERE pivot <> downstream
+            RETURN nid, count(DISTINCT downstream) AS br
+            """,
+            tid=tenant_id, nids=target_nids,
+        ):
+            blast_radius_map[row["nid"]] = row["br"] or 0
+
+    # Attach blast radius to each result entry
+    max_br = max(blast_radius_map.values(), default=1) or 1
+    for r in result:
+        br = blast_radius_map.get(r["_last_nid"], 0)
+        r["target_blast_radius"] = br
+        # W-006: composite sort score — risk_score weighted 60%, blast radius 40%
+        r["composite_score"] = round(
+            r["risk_score"] * 0.6 + (br / max_br) * 0.4 * 10.0, 2
+        )
+
+    # W-006: Sort by composite_score (blast-radius-aware) instead of risk_score alone
+    result.sort(key=lambda x: x.get("composite_score", 0.0), reverse=True)
+
+    # ── W-005: Phase B — Entry count per deduplicated path ────────────────────
+    # How many endpoints can reach each target? The dedup hides this from users.
+    # One batched query groups by target_nid; result attached as entry_count.
+    if target_nids:
+        for row in neo4j.run(
+            """
+            UNWIND $nids AS nid
+            MATCH (n:Asset {tenant_id: $tid, type: 'Endpoint'})-[:CAN_REACH*1..4]->(target:Asset {tenant_id: $tid, id: nid})
+            RETURN nid, count(DISTINCT n) AS cnt
+            """,
+            tid=tenant_id, nids=target_nids,
+        ):
+            entry_count_map_val = row["cnt"] or 0
+            # Attach to all paths sharing this target
+            for r in result:
+                if r.get("_last_nid") == row["nid"]:
+                    r["entry_count"] = entry_count_map_val
+
+    # W-004: Phase C — Batch-enrich all path nodes with their CVEs ─────────────
+    # Attach per-node CVE context so the UI can show which hop is the vulnerable one.
+    # Previously only the entry node's CVEs were surfaced; mid-path CVEs were invisible.
+    all_path_nids = list({nid for r in result for nid in r.get("node_ids", [])})
+    node_cve_map: dict[str, list[str]] = {}
+    if all_path_nids:
+        for row in neo4j.run(
+            """
+            UNWIND $nids AS nid
+            MATCH (a:Asset {tenant_id: $tid, id: nid})-[:HAS_VULNERABILITY]->(v:Vulnerability)
+            WHERE v.is_kev = true OR v.cvss_score >= 9.0
+            RETURN nid, collect(v.cve) AS cves
+            """,
+            tid=tenant_id, nids=all_path_nids,
+        ):
+            node_cve_map[row["nid"]] = list(row["cves"] or [])
+
+    for r in result:
+        # Build per-node CVE map for this path; only include nodes that have high-signal CVEs
+        path_node_cves = {
+            nid: node_cve_map[nid]
+            for nid in r.get("node_ids", [])
+            if nid in node_cve_map and node_cve_map[nid]
+        }
+        if path_node_cves:
+            r["node_cves"] = path_node_cves
+        # Merge mid-path CVEs into the path-level cves list (union, deduped)
+        all_path_cves = set(r.get("cves", []))
+        for cves in path_node_cves.values():
+            all_path_cves.update(cves)
+        r["cves"] = sorted(all_path_cves)
+
+    # Strip internal tracking fields
+    for r in result:
+        r.pop("_last_nid", None)
+        r.pop("_entry_subnet", None)
+        r.pop("_entry_type", None)
+        # Ensure entry_count is set even for paths with no Endpoint entry
+        r.setdefault("entry_count", 0)
+
+    # ── W-001: Topology confidence ─────────────────────────────────────────────
+    # Check ratio of inferred vs observed CAN_REACH edges for this tenant.
+    # "inferred" → all edges from /24 subnet grouping; no real network telemetry.
+    # "partial"  → mix of telemetry and inferred edges.
+    # "observed" → all edges from real network data.
+    topology_confidence = "observed"
+    try:
+        topo_row = neo4j.run(
+            """
+            MATCH (a:Asset {tenant_id: $tid})-[r:CAN_REACH]->()
+            RETURN count(r) AS total,
+                   sum(CASE WHEN coalesce(r.inferred, false) THEN 1 ELSE 0 END) AS inferred_count
+            """,
+            tid=tenant_id,
+        ).single()
+        if topo_row:
+            total = topo_row["total"] or 0
+            inferred = topo_row["inferred_count"] or 0
+            if total == 0 or inferred == total:
+                topology_confidence = "inferred"
+            elif inferred > 0:
+                topology_confidence = "partial"
+            else:
+                topology_confidence = "observed"
+    except Exception:
+        topology_confidence = "unknown"
+
+    from app.utils.template_coverage import get_template_coverage
+    return {
+        "paths": result,
+        "topology_confidence": topology_confidence,
+        "template_coverage": get_template_coverage(coverage or set()),
+    }

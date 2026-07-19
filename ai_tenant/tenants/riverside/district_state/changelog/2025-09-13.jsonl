@@ -1,0 +1,4 @@
+{"type": "USER_DISABLED", "sim_date": "2025-09-13", "sam": "rtaylor", "display": "Richard Taylor", "reason": "offboarding"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2025-09-13", "sam": "ldavis", "src_country": "RU", "result": "failed"}
+{"type": "USER_DISABLED", "sim_date": "2025-09-13", "sam": "rtaylor", "display": "Richard Taylor", "reason": "offboarding"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2025-09-13", "sam": "ldavis", "src_country": "RU", "result": "failed"}

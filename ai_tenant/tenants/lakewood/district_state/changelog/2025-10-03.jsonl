@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-10-03", "cve": "CVE-2024-1709", "cvss": 10.0, "asset_fqdn": "dc01.lusd.local", "name": "ConnectWise ScreenConnect Auth Bypass"}
+{"type": "CVE_PATCHED", "sim_date": "2025-10-03", "cve": "CVE-2024-38021", "asset_fqdn": "dc01.lusd.local"}

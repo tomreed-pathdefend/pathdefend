@@ -1,0 +1,14 @@
+Name,Source Address,Destination Address,Application,Service,Action,Disabled
+DMZ-to-Server-SSH,10.23.0.0/24,10.24.0.0/24,ssh,application-default,allow,no
+DMZ-to-Server-SSL,10.23.0.0/24,10.24.0.0/24,ssl,tcp/443,allow,no
+DMZ-to-Server-LDAP,10.23.0.0/24,10.24.0.0/24,ldap,application-default,allow,no
+DMZ-to-Server-KERBEROS,10.23.0.0/24,10.24.0.0/24,kerberos,application-default,allow,no
+Staff-to-Server-SSH,10.21.0.0/16,10.24.0.0/24,ssh,application-default,allow,no
+Staff-to-Server-RDP,10.21.0.0/16,10.24.0.0/24,rdp,application-default,allow,no
+Staff-to-Server-LDAP,10.21.0.0/16,10.24.0.0/24,ldap,application-default,allow,no
+Staff-to-Server-KERBEROS,10.21.0.0/16,10.24.0.0/24,kerberos,application-default,allow,no
+Staff-to-Server-MSSQL,10.21.0.0/16,10.24.0.0/24,mssql,application-default,allow,no
+Staff-to-Server-SSL,10.21.0.0/16,10.24.0.0/24,ssl,tcp/443,allow,no
+Student-to-Server-SMB,10.22.0.0/16,10.24.0.0/24,smb,application-default,allow,no
+Deny-Internet-Outbound,any,any,any,any,deny,no
+Old-Dev-SSH,10.21.0.0/16,10.24.0.0/24,ssh,application-default,allow,yes

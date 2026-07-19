@@ -1,0 +1,5 @@
+Asset IP Address,Asset Hostname,Vulnerability Title,CVE IDs,CVSS Score,Severity,Exploit Count
+10.0.1.5,host-a.corp,Log4Shell RCE,"CVE-2021-44228,CVE-2021-45046",10.0,Critical,3
+10.0.1.6,host-b.corp,BlueKeep,CVE-2019-0708,9.8,Critical,2
+10.0.1.7,,Missing Patch,CVE-2022-1234,5.5,Medium,0
+10.0.1.8,host-d.corp,No CVE vuln,,3.1,Low,0

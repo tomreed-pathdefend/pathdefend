@@ -1,0 +1,5 @@
+ID,Computer Name,OS Name,OS Version,Agent Version,Site,Group,External IP,Tags,Threat Name
+s1-001,DESKTOP-01,Windows 10,10.0.19044,22.1.5,HQ,Finance,,helpdesk,
+s1-002,SERVER-PROD,Windows Server 2022,10.0.20348,22.1.5,DC,Servers,198.51.100.5,prod,
+s1-003,MACBOOK-DEV,macOS,13.5,22.1.5,Remote,Eng,,,
+s1-004,INFECTED-HOST,Windows 10,10.0.19044,22.1.5,HQ,General,,,Cobalt Strike Beacon

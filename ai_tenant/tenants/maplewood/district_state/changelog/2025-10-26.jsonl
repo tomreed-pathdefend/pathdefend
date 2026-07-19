@@ -1,0 +1,4 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-10-26", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "db01.maplewood.edu", "name": "PAN-OS Command Injection"}
+{"type": "CVE_PATCHED", "sim_date": "2025-10-26", "cve": "CVE-2024-3400", "asset_fqdn": "db01.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-10-26", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "db01.maplewood.edu", "name": "PAN-OS Command Injection"}
+{"type": "CVE_PATCHED", "sim_date": "2025-10-26", "cve": "CVE-2024-3400", "asset_fqdn": "db01.maplewood.edu"}

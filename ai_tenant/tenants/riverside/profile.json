@@ -1,0 +1,150 @@
+{
+  "tenant_id": "56847531-31b0-4aa5-9945-c7f350ae1e22",
+  "tenant_name": "Riverside Charter Network",
+  "it_admin_email": "achen@rcn.local",
+  "cto_email": "achen@rcn.local",
+  "domain": "rcn.local",
+  "student_domain": "rcn.edu",
+  "persona": "skeptic",
+  "network_zones": {
+    "staff": "10.30",
+    "student": "10.31",
+    "dmz": "10.32",
+    "server": "10.33",
+    "iot": "10.34",
+    "mgmt": "10.35"
+  },
+  "initial_counts": {
+    "windows_endpoints": 150,
+    "chromebooks": 300,
+    "staff_users": 80
+  },
+  "tool_stack": [
+    "cisco_meraki",
+    "active_directory"
+  ],
+  "expected_attack_paths": [
+    "AP-K12-001",
+    "AP-K12-004",
+    "AP-K12-005"
+  ],
+  "permanent_servers": [
+    {
+      "id": "dev-srv-001",
+      "name": "sis-server",
+      "fqdn": "sis-server.rcn.local",
+      "os": "Windows Server 2016 Standard",
+      "os_version": "10.0 (14393)",
+      "role": "SIS",
+      "public_ip": "203.0.113.30",
+      "internal_ip": "10.32.0.10",
+      "zone": "DMZ",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-002",
+      "name": "dc01",
+      "fqdn": "dc01.rcn.local",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.33.0.10",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-003",
+      "name": "fileserver01",
+      "fqdn": "fileserver01.rcn.local",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "File Server",
+      "public_ip": "",
+      "internal_ip": "10.33.0.20",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    }
+  ],
+  "permanent_vulnerabilities": [
+    {
+      "cve": "CVE-2021-34527",
+      "cvss": 8.8,
+      "risk": "High",
+      "asset_fqdn": "dc01.rcn.local",
+      "port": 445,
+      "name": "Windows Print Spooler Remote Code Execution (PrintNightmare)",
+      "plugin_id": 151327,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2023-23397",
+      "cvss": 9.8,
+      "risk": "Critical",
+      "asset_fqdn": "WIN-STAFF-012",
+      "port": 445,
+      "name": "Microsoft Outlook NTLM Hash Disclosure",
+      "plugin_id": 172741,
+      "permanent": true
+    }
+  ],
+  "permanent_users": [
+    {
+      "sam": "achen",
+      "display": "Alex Chen",
+      "email": "achen@rcn.edu",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "IT-Staff",
+        "Staff"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "vendor.ps",
+      "display": "PowerSchool Support",
+      "email": "support@powerschool.com",
+      "enabled": true,
+      "groups": [
+        "Vendors",
+        "Domain Users"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "svc.backup",
+      "display": "Backup Service Account",
+      "email": "svc.backup@rcn.local",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "Service-Accounts"
+      ],
+      "permanent": true
+    }
+  ],
+  "chat_questions": [
+    [
+      "We already have Meraki and Active Directory. Why do we need PathDefend on top of that? What exactly does it add?",
+      "Show me a concrete example of something PathDefend found that our existing tools missed.",
+      "How do I know your risk scores are accurate? What's the methodology?"
+    ],
+    [
+      "Our previous vendor overpromised. How is PathDefend different from just another dashboard?",
+      "What happens when I upload our AD export? Walk me through exactly what you do with it.",
+      "I see attack paths listed but I don't understand what 'AP-K12-001' actually means for my district."
+    ],
+    [
+      "We're a small charter network. We don't have a full-time security person. Is this tool even designed for us?",
+      "How long does it actually take to get value out of PathDefend? Be honest.",
+      "Can you show me what a real remediation looks like step by step?"
+    ]
+  ]
+}

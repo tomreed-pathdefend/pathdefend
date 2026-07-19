@@ -1,0 +1,214 @@
+{
+  "tenant_id": "e7df02f3-281e-4bcb-95d2-a6abae094a50",
+  "tenant_name": "Westridge Unified School District",
+  "it_admin_email": "klopez@wusd.local",
+  "cto_email": "dlee@wusd.local",
+  "domain": "wusd.local",
+  "student_domain": "wusd.edu",
+  "network_zones": {
+    "staff": "10.21",
+    "student": "10.22",
+    "dmz": "10.23",
+    "server": "10.24",
+    "iot": "10.25",
+    "mgmt": "10.20"
+  },
+  "initial_counts": {
+    "windows_endpoints": 800,
+    "chromebooks": 2000,
+    "staff_users": 600
+  },
+  "tool_stack": [
+    "crowdstrike",
+    "crowdstrike_detections",
+    "qualys",
+    "active_directory",
+    "okta",
+    "cisco_meraki",
+    "chrome_management",
+    "jamf",
+    "palo_alto_policy"
+  ],
+  "expected_attack_paths": [
+    "AP-K12-001",
+    "AP-K12-002",
+    "AP-K12-003",
+    "AP-K12-005",
+    "AP-K12-006",
+    "AP-K12-008"
+  ],
+  "permanent_servers": [
+    {
+      "id": "dev-srv-001",
+      "name": "admin-portal",
+      "fqdn": "admin-portal.wusd.local",
+      "os": "Windows Server 2022 Datacenter",
+      "os_version": "10.0 (20348)",
+      "role": "SIS",
+      "public_ip": "203.0.113.20",
+      "internal_ip": "10.23.0.10",
+      "zone": "DMZ",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-002",
+      "name": "wusd-dc01",
+      "fqdn": "wusd-dc01.wusd.local",
+      "os": "Windows Server 2022 Datacenter",
+      "os_version": "10.0 (20348)",
+      "role": "Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.24.0.10",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-003",
+      "name": "wusd-dc02",
+      "fqdn": "wusd-dc02.wusd.local",
+      "os": "Windows Server 2022 Datacenter",
+      "os_version": "10.0 (20348)",
+      "role": "Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.24.0.11",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-004",
+      "name": "wusd-fs01",
+      "fqdn": "wusd-fs01.wusd.local",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "File Server",
+      "public_ip": "",
+      "internal_ip": "10.24.0.20",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-005",
+      "name": "wusd-db01",
+      "fqdn": "wusd-db01.wusd.local",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "Database Server",
+      "public_ip": "",
+      "internal_ip": "10.24.0.30",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    }
+  ],
+  "permanent_vulnerabilities": [
+    {
+      "cve": "CVE-2024-1709",
+      "cvss": 10.0,
+      "risk": "Critical",
+      "asset_fqdn": "admin-portal.wusd.local",
+      "port": 8443,
+      "name": "ConnectWise ScreenConnect Authentication Bypass",
+      "plugin_id": 209024,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2023-46604",
+      "cvss": 9.8,
+      "risk": "Critical",
+      "asset_fqdn": "wusd-dc01.wusd.local",
+      "port": 61616,
+      "name": "Apache ActiveMQ Remote Code Execution",
+      "plugin_id": 184720,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2024-21338",
+      "cvss": 7.8,
+      "risk": "High",
+      "asset_fqdn": "wusd-db01.wusd.local",
+      "port": 445,
+      "name": "Windows Kernel Elevation of Privilege Vulnerability",
+      "plugin_id": 188901,
+      "permanent": true
+    }
+  ],
+  "permanent_users": [
+    {
+      "sam": "klopez",
+      "display": "Kris Lopez",
+      "email": "klopez@wusd.edu",
+      "enabled": true,
+      "groups": [
+        "IT-Admins",
+        "IT-Staff",
+        "Staff"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "tpham",
+      "display": "Thanh Pham",
+      "email": "tpham@wusd.edu",
+      "enabled": true,
+      "groups": [
+        "IT-Admins",
+        "IT-Staff",
+        "Staff"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "vendor.sis",
+      "display": "SIS Vendor Support",
+      "email": "support@sis-vendor.com",
+      "enabled": true,
+      "groups": [
+        "Vendors",
+        "Domain Users"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "svc.backup",
+      "display": "Backup Service Account",
+      "email": "svc.backup@wusd.local",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "Service-Accounts"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "svc.sis",
+      "display": "SIS Service Account",
+      "email": "svc.sis@wusd.local",
+      "enabled": true,
+      "groups": [
+        "Service-Accounts",
+        "Domain Users"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "dlee",
+      "display": "David Lee",
+      "email": "dlee@wusd.edu",
+      "enabled": true,
+      "groups": [
+        "District-Leadership",
+        "Staff"
+      ],
+      "permanent": true
+    }
+  ]
+}

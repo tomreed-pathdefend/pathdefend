@@ -1,0 +1,17 @@
+aid,ComputerName,event_simpleName,LocalAddressIP4,RemoteAddressIP4,LocalPort,RemotePort,Protocol,ConnectionDirection
+cs-aid-001,CS-HOST-01,NetworkConnectIP4,10.0.1.5,10.0.1.20,54321,22,TCP,1
+cs-aid-001,CS-HOST-01,NetworkConnectIP4,10.0.1.5,10.0.1.30,54322,443,TCP,1
+cs-aid-002,CS-HOST-02,NetworkConnectIP4,10.0.2.5,10.0.2.10,54323,3389,TCP,1
+cs-aid-002,CS-HOST-02,NetworkConnectIP4,10.0.2.5,10.0.2.20,54324,445,TCP,1
+cs-aid-003,CS-HOST-03,NetworkConnectIP4,10.0.3.5,10.0.3.10,54325,1433,TCP,1
+cs-aid-003,CS-HOST-03,NetworkConnectIP4,10.0.3.5,10.0.3.20,54326,3306,TCP,1
+cs-aid-004,CS-HOST-04,NetworkConnectIP4,10.0.4.5,10.0.4.10,54327,80,TCP,1
+cs-aid-004,CS-HOST-04,NetworkConnectIP4,10.0.4.5,10.0.4.20,54328,88,TCP,1
+cs-aid-005,CS-HOST-05,NetworkConnectIP4,10.0.5.5,10.0.5.10,54329,389,TCP,1
+cs-aid-005,CS-HOST-05,NetworkConnectIP4,10.0.5.5,10.0.5.20,54330,5432,TCP,1
+cs-aid-006,CS-HOST-06,NetworkReceiveAcceptIP4,10.0.6.5,10.0.6.10,22,22,TCP,2
+cs-aid-007,CS-HOST-07,NetworkReceiveAcceptIP4,10.0.7.5,10.0.7.10,3389,3389,TCP,2
+cs-aid-008,CS-HOST-08,DnsRequest,10.0.8.5,,,53,UDP,
+cs-aid-009,CS-HOST-09,DnsRequest,10.0.9.5,,,53,UDP,
+cs-aid-010,CS-HOST-10,DnsRequest,10.0.10.5,,,53,UDP,
+cs-aid-001,CS-HOST-01,NetworkConnectIP4,10.0.1.5,10.0.1.20,54340,22,TCP,1

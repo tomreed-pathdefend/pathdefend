@@ -1,0 +1,6 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-09-27", "device_id": "dev-0936", "device_name": "WIN-STAFF-936", "fqdn": "win-staff-936.maplewood.edu"}
+{"type": "CVE_PATCHED", "sim_date": "2025-09-27", "cve": "CVE-2024-3400", "asset_fqdn": "dc02.maplewood.edu"}
+{"type": "USER_ONBOARDED", "sim_date": "2025-09-27", "sam": "gthompson", "display": "Gary Thompson"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-09-27", "device_id": "dev-0936", "device_name": "WIN-STAFF-936", "fqdn": "win-staff-936.maplewood.edu"}
+{"type": "CVE_PATCHED", "sim_date": "2025-09-27", "cve": "CVE-2024-30080", "asset_fqdn": "dc02.maplewood.edu"}
+{"type": "USER_ONBOARDED", "sim_date": "2025-09-27", "sam": "gthompson", "display": "Gary Thompson"}

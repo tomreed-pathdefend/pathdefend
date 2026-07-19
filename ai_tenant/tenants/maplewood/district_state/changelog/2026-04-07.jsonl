@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-04-07", "device_id": "dev-0961", "device_name": "WIN-STAFF-961", "fqdn": "win-staff-961.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-04-07", "cve": "CVE-2024-30080", "cvss": 9.8, "asset_fqdn": "sis-server.maplewood.edu", "name": "Windows MSMQ Remote Code Execution"}

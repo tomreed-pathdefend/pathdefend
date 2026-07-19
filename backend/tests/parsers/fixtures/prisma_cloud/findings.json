@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "P-001",
+      "status": "open",
+      "severity": "HIGH",
+      "policyName": "AWS EC2 instance publicly accessible",
+      "cloudType": "aws",
+      "resource": {
+        "id": "arn:aws:ec2:us-east-1:123456789:instance/i-0abc111",
+        "name": "web-server-01",
+        "resourceType": "EC2 Instance",
+        "cloudType": "aws"
+      }
+    },
+    {
+      "id": "P-002",
+      "status": "open",
+      "severity": "CRITICAL",
+      "policyName": "AWS S3 bucket publicly exposed",
+      "cloudType": "aws",
+      "resource": {
+        "id": "arn:aws:s3:::sensitive-bucket",
+        "name": "sensitive-bucket",
+        "resourceType": "S3 Bucket",
+        "cloudType": "aws"
+      }
+    },
+    {
+      "id": "P-003",
+      "status": "open",
+      "severity": "MEDIUM",
+      "policyName": "Azure Virtual Machine missing disk encryption",
+      "cloudType": "azure",
+      "resource": {
+        "id": "/subscriptions/sub-001/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/vm-prod-01",
+        "name": "vm-prod-01",
+        "resourceType": "Virtual Machine",
+        "cloudType": "azure"
+      }
+    },
+    {
+      "id": "P-004",
+      "status": "open",
+      "severity": "HIGH",
+      "policyName": "AWS RDS instance not encrypted",
+      "cloudType": "aws",
+      "resource": {
+        "id": "arn:aws:rds:us-east-1:123456789:db:prod-db",
+        "name": "prod-db",
+        "resourceType": "RDS DB Instance",
+        "cloudType": "aws"
+      }
+    },
+    {
+      "id": "P-005",
+      "status": "open",
+      "severity": "LOW",
+      "policyName": "AWS EC2 instance missing tags",
+      "cloudType": "aws",
+      "resource": {
+        "id": "arn:aws:ec2:us-east-1:123456789:instance/i-0abc111",
+        "name": "web-server-01",
+        "resourceType": "EC2 Instance",
+        "cloudType": "aws"
+      }
+    },
+    {
+      "id": "P-006",
+      "status": "open",
+      "severity": "HIGH",
+      "policyName": "GCP GKE cluster unrestricted access",
+      "cloudType": "gcp",
+      "resource": {
+        "id": "projects/my-project/locations/us-central1/clusters/prod-cluster",
+        "name": "prod-cluster",
+        "resourceType": "GKE Cluster",
+        "cloudType": "gcp"
+      }
+    }
+  ]
+}

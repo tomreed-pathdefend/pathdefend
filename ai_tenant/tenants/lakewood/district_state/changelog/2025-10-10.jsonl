@@ -1,0 +1,3 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-10-10", "cve": "CVE-2024-1709", "cvss": 10.0, "asset_fqdn": "db01.lusd.local", "name": "ConnectWise ScreenConnect Auth Bypass"}
+{"type": "CVE_PATCHED", "sim_date": "2025-10-10", "cve": "CVE-2024-1709", "asset_fqdn": "dc01.lusd.local"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2025-10-10", "sam": "kanderson", "src_country": "RU", "result": "failed"}

@@ -1,0 +1,230 @@
+{
+  "tenant_id": "0fdedcfc-b546-457f-8471-c2797b5d974e",
+  "tenant_name": "Maplewood Regional School District",
+  "it_admin_email": "jpark@maplewood.edu",
+  "cto_email": "jpark@maplewood.edu",
+  "domain": "maplewood.edu",
+  "student_domain": "students.maplewood.edu",
+  "persona": "compliance",
+  "network_zones": {
+    "staff": "10.40",
+    "student": "10.41",
+    "dmz": "10.42",
+    "server": "10.43",
+    "iot": "10.44",
+    "mgmt": "10.45"
+  },
+  "initial_counts": {
+    "windows_endpoints": 350,
+    "chromebooks": 900,
+    "staff_users": 250
+  },
+  "tool_stack": [
+    "defender_endpoint",
+    "defender_vuln",
+    "defender_alerts",
+    "active_directory",
+    "cisco_meraki",
+    "cisco_acl",
+    "jamf"
+  ],
+  "expected_attack_paths": [
+    "AP-K12-001",
+    "AP-K12-002",
+    "AP-K12-003",
+    "AP-K12-004",
+    "AP-K12-005",
+    "AP-K12-006"
+  ],
+  "permanent_servers": [
+    {
+      "id": "dev-srv-001",
+      "name": "sis-server",
+      "fqdn": "sis-server.maplewood.edu",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "SIS",
+      "public_ip": "203.0.113.40",
+      "internal_ip": "10.42.0.10",
+      "zone": "DMZ",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-002",
+      "name": "dc01",
+      "fqdn": "dc01.maplewood.edu",
+      "os": "Windows Server 2022 Datacenter",
+      "os_version": "10.0 (20348)",
+      "role": "Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.43.0.10",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-003",
+      "name": "dc02",
+      "fqdn": "dc02.maplewood.edu",
+      "os": "Windows Server 2022 Datacenter",
+      "os_version": "10.0 (20348)",
+      "role": "Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.43.0.11",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-004",
+      "name": "db01",
+      "fqdn": "db01.maplewood.edu",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "Database Server",
+      "public_ip": "",
+      "internal_ip": "10.43.0.30",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-005",
+      "name": "fileserver01",
+      "fqdn": "fileserver01.maplewood.edu",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "File Server",
+      "public_ip": "",
+      "internal_ip": "10.43.0.20",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    }
+  ],
+  "permanent_vulnerabilities": [
+    {
+      "cve": "CVE-2023-46604",
+      "cvss": 9.8,
+      "risk": "Critical",
+      "asset_fqdn": "sis-server.maplewood.edu",
+      "port": 61616,
+      "name": "Apache ActiveMQ Remote Code Execution",
+      "plugin_id": 184720,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2021-34527",
+      "cvss": 8.8,
+      "risk": "High",
+      "asset_fqdn": "dc01.maplewood.edu",
+      "port": 445,
+      "name": "Windows Print Spooler Remote Code Execution (PrintNightmare)",
+      "plugin_id": 151327,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2023-23397",
+      "cvss": 9.8,
+      "risk": "Critical",
+      "asset_fqdn": "WIN-STAFF-018",
+      "port": 445,
+      "name": "Microsoft Outlook NTLM Hash Disclosure",
+      "plugin_id": 172741,
+      "permanent": true
+    }
+  ],
+  "permanent_users": [
+    {
+      "sam": "jpark",
+      "display": "Jennifer Park",
+      "email": "jpark@maplewood.edu",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "IT-Staff",
+        "Staff"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "mlee",
+      "display": "Michael Lee",
+      "email": "mlee@maplewood.edu",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "IT-Staff",
+        "Staff"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "vendor.ps",
+      "display": "PowerSchool Support",
+      "email": "support@powerschool.com",
+      "enabled": true,
+      "groups": [
+        "Vendors",
+        "Domain Users"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "svc.backup",
+      "display": "Backup Service Account",
+      "email": "svc.backup@maplewood.edu",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "Service-Accounts"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "svc.sis",
+      "display": "SIS Service Account",
+      "email": "svc.sis@maplewood.edu",
+      "enabled": true,
+      "groups": [
+        "Service-Accounts",
+        "Domain Users"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "superintendent",
+      "display": "Dr. Patricia Walsh",
+      "email": "pwalsh@maplewood.edu",
+      "enabled": true,
+      "groups": [
+        "District-Leadership",
+        "Staff"
+      ],
+      "permanent": true
+    }
+  ],
+  "chat_questions": [
+    [
+      "We need FERPA compliance documentation. Does PathDefend produce anything we can show our legal team or school board?",
+      "How does PathDefend map to NIST CSF? We need this for our SLCGP grant application.",
+      "We had an incident last year. Our cyber insurance carrier is asking for evidence of continuous monitoring. Can PathDefend help?"
+    ],
+    [
+      "We're preparing for a state cybersecurity audit. What evidence does PathDefend generate that we can submit?",
+      "Can you walk me through the attack path report format? Our school board is asking for a presentation.",
+      "How do we document that we acted on PathDefend's recommendations? We need an audit trail."
+    ],
+    [
+      "Our district is in the process of getting cyber liability insurance. They want to see our security posture. What does PathDefend produce?",
+      "We need to demonstrate CISA K-12 Cybersecurity Guidance compliance. Does PathDefend cover those controls?",
+      "What's the best way to present PathDefend findings to a non-technical school board?"
+    ]
+  ]
+}

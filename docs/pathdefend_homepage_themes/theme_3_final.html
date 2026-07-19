@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PathDefend — Protect Student Data</title>
+<style>
+:root {
+  --navy:   #0f2340;
+  --blue:   #2463fe;
+  --blue2:  #1a50d4;
+  --sky:    #eaf3ff;
+  --ink:    #172033;
+  --muted:  #64748b;
+  --line:   #dbe5f2;
+  --green:  #16a34a;
+  --red:    #dc2626;
+  --orange: #ea580c;
+  --amber:  #d97706;
+  --white:  #fff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial; color: var(--ink); background: #fff; }
+
+/* ── ANNOUNCEMENT BAR ── */
+.top-bar {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 11px 24px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.top-bar a { color: #89c5ff; font-weight: 700; text-decoration: none; margin-left: 6px; }
+.top-bar a:hover { text-decoration: underline; }
+
+/* ── NAV ── */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 56px; height: 68px;
+  background: white; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 100;
+}
+.brand { font-size: 20px; font-weight: 900; letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
+.brand span { color: var(--blue); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.grant { color: var(--green); font-weight: 700; }
+.nav-actions { display: flex; gap: 12px; align-items: center; }
+.nav-signin { font-size: 14px; color: var(--muted); text-decoration: none; font-weight: 500; padding: 8px 14px; }
+.nav-cta { background: var(--blue); color: white; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+.nav-cta:hover { background: var(--blue2); }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(145deg, #f3f8ff 0%, #eaf3ff 50%, #f7faff 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 76px 56px 64px;
+}
+.hero-inner {
+  max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr .92fr; gap: 56px; align-items: center;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 14px;
+  color: var(--blue); font-weight: 700; font-size: 13px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+.pill-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 3px rgba(22,163,74,.15); }
+h1 {
+  font-size: 56px; line-height: 1.04; letter-spacing: -.055em;
+  color: var(--ink); margin-bottom: 20px;
+}
+h1 .blue { color: var(--blue); }
+.hero-sub {
+  font-size: 18px; color: var(--muted); line-height: 1.65;
+  max-width: 520px; margin-bottom: 32px;
+}
+.hero-ctas { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--blue); color: white; text-decoration: none;
+  padding: 14px 24px; border-radius: 12px; font-weight: 800; font-size: 15px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary:hover { background: var(--blue2); }
+.btn-secondary {
+  background: white; color: var(--ink); text-decoration: none;
+  padding: 14px 20px; border-radius: 12px; font-weight: 700; font-size: 15px;
+  border: 1px solid var(--line);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-secondary:hover { border-color: #aab; background: #fafafa; }
+.hero-meta { font-size: 13px; color: #94a3b8; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hero-meta span { color: #cbd5e1; }
+
+/* ── MORNING BRIEF WIDGET ── */
+.widget {
+  background: white; border: 1px solid var(--line);
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(36,99,254,.13), 0 2px 8px rgba(0,0,0,.04);
+}
+.widget-bar {
+  background: var(--navy); padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.widget-bar-title { color: white; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+.widget-bar-time { color: #7da9d4; font-size: 12px; }
+.widget-stats {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  background: #0c1d35; border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.ws { padding: 12px 14px; text-align: center; border-right: 1px solid rgba(255,255,255,.06); }
+.ws:last-child { border-right: none; }
+.ws-num { font-size: 22px; font-weight: 900; color: white; }
+.ws-num.red { color: #fca5a5; }
+.ws-num.orange { color: #fdba74; }
+.ws-num.green { color: #86efac; }
+.ws-num.blue { color: #93c5fd; }
+.ws-lbl { font-size: 10px; color: #64748b; margin-top: 2px; }
+.widget-body { padding: 18px 20px; }
+.widget-section-label {
+  font-size: 10px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .1em; color: #94a3b8; margin-bottom: 12px;
+}
+.inv-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 14px; margin-bottom: 8px;
+  border: 1px solid var(--line);
+}
+.inv-item:last-child { margin-bottom: 0; }
+.inv-rank {
+  width: 28px; height: 28px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.r1 { background: #fee2e2; color: var(--red); }
+.r2 { background: #fee2e2; color: var(--red); }
+.r3 { background: #ffedd5; color: var(--orange); }
+.r4 { background: #fef9c3; color: var(--amber); }
+.r5 { background: #fef9c3; color: var(--amber); }
+.inv-content { flex: 1; min-width: 0; }
+.inv-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.inv-detail { font-size: 12px; color: var(--muted); }
+.sev-badge {
+  font-size: 10px; font-weight: 800; padding: 3px 8px;
+  border-radius: 999px; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+}
+.sev-critical { background: #fee2e2; color: var(--red); }
+.sev-high { background: #ffedd5; color: var(--orange); }
+.sev-med { background: #fef9c3; color: var(--amber); }
+.widget-footer {
+  border-top: 1px solid var(--line); padding: 12px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: #f8fafc;
+}
+.widget-footer a { font-size: 13px; color: var(--blue); font-weight: 600; text-decoration: none; }
+.widget-footer-note { font-size: 11px; color: #94a3b8; }
+
+/* ── TOOLS STRIP ── */
+.tools-strip { padding: 40px 56px; border-bottom: 1px solid var(--line); }
+.tools-strip-label {
+  text-align: center; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; color: #94a3b8; margin-bottom: 20px;
+}
+.tools-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 1000px; margin: 0 auto; }
+.tool-pill {
+  background: white; border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 16px;
+  font-size: 13px; font-weight: 600; color: #42526a;
+}
+.tool-pill.highlight { background: #eff6ff; border-color: #bfdbfe; color: var(--blue); }
+
+/* ── HOW IT WORKS ── */
+.how-section { padding: 80px 56px; background: #f8fafc; }
+.how-inner { max-width: 1240px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 12px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--blue); margin-bottom: 12px;
+}
+.section-title { font-size: 38px; font-weight: 800; letter-spacing: -.04em; margin-bottom: 12px; }
+.section-sub { font-size: 17px; color: var(--muted); margin-bottom: 56px; max-width: 560px; line-height: 1.6; }
+.how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+.how-card {
+  background: white; border: 1px solid var(--line);
+  border-radius: 20px; padding: 28px;
+}
+.how-step {
+  width: 36px; height: 36px; background: var(--blue); color: white;
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 15px; margin-bottom: 18px;
+}
+.how-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.how-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.how-time { font-size: 12px; font-weight: 700; color: var(--blue); margin-top: 14px; }
+.how-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.how-tool { background: #eff6ff; color: #1d4ed8; border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; }
+
+/* ── COMPARISON ── */
+.compare-section { padding: 80px 56px; }
+.compare-inner { max-width: 960px; margin: 0 auto; }
+.compare-inner .section-title { text-align: center; }
+.compare-inner .section-sub { text-align: center; margin: 0 auto 48px; }
+.yes { color: var(--green); font-weight: 700; }
+.no { color: #94a3b8; }
+.partial { color: var(--amber); font-weight: 600; }
+
+/* ── ATTACK PATH SECTION ── */
+.path-section { padding: 80px 56px; background: var(--navy); }
+.path-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.path-text .section-eyebrow { color: #7da9d4; }
+.path-text .section-title { color: white; }
+.path-text .section-sub { color: #94a3b8; margin-bottom: 32px; }
+.path-cards { display: flex; flex-direction: column; gap: 12px; }
+.path-card {
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px; padding: 18px 20px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.path-num {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 12px; flex-shrink: 0;
+}
+.pn-red { background: rgba(220,38,38,.2); color: #fca5a5; }
+.pn-orange { background: rgba(234,88,12,.2); color: #fdba74; }
+.pn-yellow { background: rgba(217,119,6,.2); color: #fcd34d; }
+.pn-blue { background: rgba(36,99,254,.3); color: #93c5fd; }
+.path-card h4 { font-size: 14px; font-weight: 700; color: white; margin-bottom: 4px; }
+.path-card p { font-size: 13px; color: #7da9d4; line-height: 1.5; }
+.path-badge { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-top: 6px; display: inline-block; }
+.pb-red { background: rgba(220,38,38,.2); color: #fca5a5; }
+.pb-orange { background: rgba(234,88,12,.2); color: #fdba74; }
+
+/* ── PRICING ── */
+.pricing-section { padding: 80px 56px; background: #f8fafc; }
+.pricing-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+.pricing-inner .section-title { margin-bottom: 8px; }
+.pricing-inner .section-sub { margin: 0 auto 12px; }
+.grant-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #f0fdf4; border: 1px solid #bbf7d0;
+  border-radius: 8px; padding: 8px 16px;
+  font-size: 13px; color: #166534; font-weight: 500; margin-bottom: 48px;
+}
+.grant-badge a { color: #15803d; font-weight: 700; margin-left: 4px; text-decoration: none; }
+.pricing-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; text-align: left; }
+.pc {
+  background: white; border: 1px solid var(--line);
+  border-radius: 18px; padding: 28px; position: relative;
+}
+.pc.featured { border-color: var(--blue); border-width: 2px; }
+.pc-popular {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--blue); color: white; font-size: 11px; font-weight: 800;
+  padding: 3px 14px; border-radius: 999px; white-space: nowrap;
+}
+.pc-tier { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #94a3b8; margin-bottom: 10px; }
+.pc-price { font-size: 32px; font-weight: 900; letter-spacing: -.03em; margin-bottom: 4px; }
+.pc-price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+.pc-example { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.pc-grant { font-size: 12px; color: var(--green); font-weight: 700; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.pc-features { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.pc-features li { font-size: 13.5px; color: #374151; display: flex; gap: 8px; align-items: flex-start; }
+.ck { color: var(--green); font-weight: 800; flex-shrink: 0; }
+
+/* ── CTA ── */
+.cta-section { padding: 96px 56px; text-align: center; }
+.cta-section .section-title { margin-bottom: 14px; }
+.cta-section .section-sub { margin: 0 auto 48px; }
+.cta-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px; margin: 0 auto; }
+.cta-card { border-radius: 20px; padding: 36px; text-align: left; }
+.cta-card.blue { background: var(--blue); }
+.cta-card.light { background: #f8fafc; border: 1px solid var(--line); }
+.cta-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.cta-card.blue h3 { color: white; }
+.cta-card.light h3 { color: var(--ink); }
+.cta-card p { font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+.cta-card.blue p { color: #bfdbfe; }
+.cta-card.light p { color: var(--muted); }
+.cta-btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 800; text-decoration: none; }
+.btn-white { background: white; color: var(--blue); }
+.btn-dark { background: var(--ink); color: white; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy); padding: 40px 56px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-mark {
+  width: 30px; height: 30px; background: var(--blue);
+  border-radius: 7px; display: flex; align-items: center;
+  justify-content: center; color: white; font-weight: 900; font-size: 14px;
+}
+.footer-name { color: #94a3b8; font-size: 13px; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: #64748b; font-size: 13px; text-decoration: none; }
+.footer-links a:hover { color: #94a3b8; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="top-bar">
+  PowerSchool breach (Dec 2024) exposed 60M+ student records via an unpatched SIS server.
+  PathDefend's K-12 template maps this exact attack path.
+  <a href="#">Is your district exposed? →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" style="text-decoration:none; display:flex; align-items:center; gap:10px;">
+    <svg width="28" height="28" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="nav-pdBlue" x1="114" y1="70" x2="410" y2="438" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#5BB2FF"/>
+          <stop offset="0.55" stop-color="#2688FF"/>
+          <stop offset="1" stop-color="#0B5DDB"/>
+        </linearGradient>
+        <linearGradient id="nav-nodeBlue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#73C7FF"/>
+          <stop offset="1" stop-color="#1677F2"/>
+        </linearGradient>
+        <filter id="nav-softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.05 0 0 0 0 0.45 0 0 0 0 1 0 0 0 0.45 0" result="glow"/>
+          <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path d="M150 416V126C150 101.7 169.7 82 194 82H279C348.6 82 405 138.4 405 208C405 277.6 348.6 334 279 334H196"
+        stroke="url(#nav-pdBlue)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" filter="url(#nav-softGlow)"/>
+      <path d="M213 280L268 246L326 200" stroke="#BFDFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M213 280L244 340" stroke="#BFDFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M213 280L197 224" stroke="#BFDFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="197" cy="224" r="21" fill="url(#nav-nodeBlue)"/>
+      <circle cx="213" cy="280" r="23" fill="url(#nav-nodeBlue)"/>
+      <circle cx="268" cy="246" r="20" fill="#EAF5FF"/>
+      <circle cx="326" cy="200" r="22" fill="#EAF5FF"/>
+      <circle cx="244" cy="340" r="22" fill="#EAF5FF"/>
+      <circle cx="150" cy="416" r="24" fill="#EAF5FF"/>
+    </svg>
+    <img src="file:///Users/owner/Desktop/PathDefend-Logo.png" alt="PathDefend" style="height:22px; width:auto;" />
+  </a>
+  <div class="nav-links">
+    <a href="#">How It Works</a>
+    <a href="#">Investigations</a>
+    <a href="#">Pricing</a>
+    <a href="#" class="grant">💰 Grant Funding</a>
+  </div>
+  <div class="nav-actions">
+    <a class="nav-signin" href="#">Sign In</a>
+    <a class="nav-cta" href="#">Start Free Trial</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <!-- LEFT: Copy -->
+    <div>
+      <div class="pill">
+        <span class="pill-dot"></span>
+        Built exclusively for K-12 school districts
+      </div>
+      <h1>Protect Student Data with a <span class="blue">Daily Security Brief.</span></h1>
+      <p class="hero-sub">
+        PathDefend reads the tools your district already owns — Defender, Google Admin, Active Directory, Meraki — and tells you exactly what to fix this week. No new agents, no security team required.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#">Start Free Trial →</a>
+        <a class="btn-secondary" href="#">💰 Apply for Grant Funding</a>
+      </div>
+      <div class="hero-meta">
+        No new software to install
+        <span>·</span>
+        Upload existing tool exports
+        <span>·</span>
+        Results in 10 minutes
+        <span>·</span>
+        SLCGP grant eligible
+      </div>
+    </div>
+
+    <!-- RIGHT: Widget -->
+    <div class="widget">
+      <div class="widget-bar">
+        <span class="widget-bar-title">🛡 LUSD MORNING BRIEF</span>
+        <span class="widget-bar-time">Mon 6:00 AM</span>
+      </div>
+      <div class="widget-stats">
+        <div class="ws"><div class="ws-num red">3</div><div class="ws-lbl">Critical paths</div></div>
+        <div class="ws"><div class="ws-num orange">7</div><div class="ws-lbl">High priority</div></div>
+        <div class="ws"><div class="ws-num blue">1,986</div><div class="ws-lbl">Devices monitored</div></div>
+        <div class="ws"><div class="ws-num green">5</div><div class="ws-lbl">Fixed this week</div></div>
+      </div>
+      <div class="widget-body">
+        <div class="widget-section-label">Top 5 investigations — fix these first</div>
+
+        <div class="inv-item">
+          <div class="inv-rank r1">1</div>
+          <div class="inv-content">
+            <div class="inv-title">Student VLAN can reach SIS server via SMB</div>
+            <div class="inv-detail">CVE-2023-46604 · CVSS 9.8 · Meraki + Defender + Tenable</div>
+          </div>
+          <span class="sev-badge sev-critical">CRITICAL</span>
+        </div>
+
+        <div class="inv-item">
+          <div class="inv-rank r2">2</div>
+          <div class="inv-content">
+            <div class="inv-title">Domain Controller exposed via unpatched staff endpoint</div>
+            <div class="inv-detail">CVE-2023-23397 · CVSS 9.8 · Active Directory + Defender</div>
+          </div>
+          <span class="sev-badge sev-critical">CRITICAL</span>
+        </div>
+
+        <div class="inv-item">
+          <div class="inv-rank r3">3</div>
+          <div class="inv-content">
+            <div class="inv-title">Vendor remote access path to internal network</div>
+            <div class="inv-detail">Meraki policy gap · 2 recommended actions</div>
+          </div>
+          <span class="sev-badge sev-high">HIGH</span>
+        </div>
+
+        <div class="inv-item">
+          <div class="inv-rank r4">4</div>
+          <div class="inv-content">
+            <div class="inv-title">18 Chromebooks offline 45+ days — unmanaged</div>
+            <div class="inv-detail">Google Admin · possible lost or stolen devices</div>
+          </div>
+          <span class="sev-badge sev-med">MEDIUM</span>
+        </div>
+
+        <div class="inv-item">
+          <div class="inv-rank r5">5</div>
+          <div class="inv-content">
+            <div class="inv-title">3 stale admin accounts — 90+ days inactive</div>
+            <div class="inv-detail">Active Directory · review or disable</div>
+          </div>
+          <span class="sev-badge sev-med">MEDIUM</span>
+        </div>
+
+      </div>
+      <div class="widget-footer">
+        <a href="#">View full report →</a>
+        <span class="widget-footer-note">Superintendent PDF ready</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS STRIP -->
+<div class="tools-strip">
+  <div class="tools-strip-label">Works with the tools your district already has — 41 supported formats</div>
+  <div class="tools-row">
+    <span class="tool-pill highlight">Google Admin (Chromebooks)</span>
+    <span class="tool-pill highlight">Microsoft Defender</span>
+    <span class="tool-pill highlight">Cisco Meraki</span>
+    <span class="tool-pill highlight">Active Directory</span>
+    <span class="tool-pill">Tenable</span>
+    <span class="tool-pill">CrowdStrike</span>
+    <span class="tool-pill">Jamf</span>
+    <span class="tool-pill">Microsoft Intune</span>
+    <span class="tool-pill">Okta</span>
+    <span class="tool-pill">FortiGate</span>
+    <span class="tool-pill">SentinelOne</span>
+    <span class="tool-pill">Qualys</span>
+    <span class="tool-pill">Azure AD</span>
+    <span class="tool-pill">Palo Alto</span>
+    <span class="tool-pill">+ 27 more</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="how-inner">
+    <div class="section-eyebrow">How PathDefend Works</div>
+    <h2 class="section-title">From Export to Action in 10 Minutes.</h2>
+    <p class="section-sub">No implementation project. No professional services. No security engineer on staff required.</p>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-step">1</div>
+        <h3>Export from your existing tools</h3>
+        <p>Export CSVs from Defender, Google Admin, Active Directory, Meraki — whatever you already run. Drag and drop into PathDefend.</p>
+        <div class="how-tools">
+          <span class="how-tool">Defender</span>
+          <span class="how-tool">Google Admin</span>
+          <span class="how-tool">AD</span>
+          <span class="how-tool">Meraki</span>
+          <span class="how-tool">Tenable</span>
+          <span class="how-tool">+36</span>
+        </div>
+        <div class="how-time">⏱ 5 minutes</div>
+      </div>
+      <div class="how-card">
+        <div class="how-step">2</div>
+        <h3>Correlate your security data</h3>
+        <p>We stitch every tool's data into connected investigations — Chromebooks, Windows endpoints, network topology, user accounts — so you can see what no single tool can show you alone.</p>
+        <div class="how-time">⏱ 3–5 minutes processing</div>
+      </div>
+      <div class="how-card">
+        <div class="how-step">3</div>
+        <h3>Your top 5 investigations every Monday</h3>
+        <p>Not 50,000 alerts. Five prioritized, actionable investigations with plain-English steps your IT team can execute — plus a PDF your superintendent can present to the school board.</p>
+        <div class="how-time">⏱ Every Monday morning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW COMPARISON -->
+<section class="compare-section">
+  <div class="compare-inner">
+    <div class="section-eyebrow" style="text-align:center;">Why PathDefend</div>
+    <h2 class="section-title">Your Security Stack Was Never Designed To Work Together.</h2>
+    <p class="section-sub">Every tool answers a different question. Stitching the answers together is a full-time job — and most districts don't have that person.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:48px;">
+
+      <!-- TRADITIONAL -->
+      <div style="background:#f8fafc; border:1px solid var(--line); border-radius:20px; padding:32px;">
+        <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#94a3b8; margin-bottom:20px;">Traditional Workflow</div>
+        <div style="display:flex; flex-direction:column; gap:0;">
+
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; background:white; border:1px solid var(--line); border-radius:12px;">
+            <span style="font-size:18px;">🔲</span>
+            <div>
+              <div style="font-size:14px; font-weight:700;">Open Defender</div>
+              <div style="font-size:12px; color:var(--muted);">Check endpoint alerts</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; padding:4px 0; color:#cbd5e1; font-size:18px;">↓</div>
+
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; background:white; border:1px solid var(--line); border-radius:12px;">
+            <span style="font-size:18px;">🌐</span>
+            <div>
+              <div style="font-size:14px; font-weight:700;">Open Meraki Dashboard</div>
+              <div style="font-size:12px; color:var(--muted);">Check network traffic</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; padding:4px 0; color:#cbd5e1; font-size:18px;">↓</div>
+
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; background:white; border:1px solid var(--line); border-radius:12px;">
+            <span style="font-size:18px;">👤</span>
+            <div>
+              <div style="font-size:14px; font-weight:700;">Open Active Directory</div>
+              <div style="font-size:12px; color:var(--muted);">Check user accounts</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; padding:4px 0; color:#cbd5e1; font-size:18px;">↓</div>
+
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; background:white; border:1px solid var(--line); border-radius:12px;">
+            <span style="font-size:18px;">📊</span>
+            <div>
+              <div style="font-size:14px; font-weight:700;">Build a spreadsheet</div>
+              <div style="font-size:12px; color:var(--muted);">Manually correlate across tools</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; padding:4px 0; color:#cbd5e1; font-size:18px;">↓</div>
+
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; background:white; border:1px solid var(--line); border-radius:12px;">
+            <span style="font-size:18px;">📅</span>
+            <div>
+              <div style="font-size:14px; font-weight:700;">Schedule a meeting</div>
+              <div style="font-size:12px; color:var(--muted);">To discuss what it all means</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; padding:4px 0; color:#cbd5e1; font-size:18px;">↓</div>
+
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; background:#fff7ed; border:1px solid #fed7aa; border-radius:12px;">
+            <span style="font-size:18px;">🤷</span>
+            <div>
+              <div style="font-size:14px; font-weight:700; color:var(--orange);">Guess what to fix first</div>
+              <div style="font-size:12px; color:var(--muted);">Hope it was the right call</div>
+            </div>
+          </div>
+
+        </div>
+        <div style="margin-top:20px; font-size:13px; color:#94a3b8; text-align:center;">Hours of manual work · Every week</div>
+      </div>
+
+      <!-- PATHDEFEND -->
+      <div style="background:#eff6ff; border:2px solid var(--blue); border-radius:20px; padding:32px;">
+        <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--blue); margin-bottom:20px;">With PathDefend</div>
+        <div style="display:flex; flex-direction:column; gap:0;">
+
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; background:white; border:1px solid #bfdbfe; border-radius:12px;">
+            <span style="font-size:18px;">📤</span>
+            <div>
+              <div style="font-size:14px; font-weight:700;">Upload your exports</div>
+              <div style="font-size:12px; color:var(--muted);">Defender, Google Admin, AD, Meraki</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; padding:4px 0; color:#93c5fd; font-size:18px;">↓</div>
+
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; background:white; border:1px solid #bfdbfe; border-radius:12px;">
+            <span style="font-size:18px;">⚡</span>
+            <div>
+              <div style="font-size:14px; font-weight:700;">PathDefend correlates everything</div>
+              <div style="font-size:12px; color:var(--muted);">Automatically, across all 41 tools</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; padding:4px 0; color:#93c5fd; font-size:18px;">↓</div>
+
+          <div style="display:flex; align-items:center; gap:14px; padding:20px; background:var(--navy); border-radius:12px; margin-top:4px;">
+            <span style="font-size:22px;">🛡</span>
+            <div>
+              <div style="font-size:15px; font-weight:800; color:white;">Your morning brief is ready</div>
+              <div style="font-size:13px; color:#7da9d4; margin-top:2px;">Top 5 investigations · What to fix first · Board PDF ready</div>
+            </div>
+          </div>
+
+          <!-- spacer to match height -->
+          <div style="flex:1; min-height:120px; display:flex; align-items:center; justify-content:center; margin-top:16px;">
+            <div style="text-align:center;">
+              <div style="font-size:40px; font-weight:900; color:var(--blue); letter-spacing:-.03em;">10 min</div>
+              <div style="font-size:14px; color:var(--muted); margin-top:6px;">From export to answers</div>
+            </div>
+          </div>
+
+        </div>
+        <div style="margin-top:20px; font-size:13px; color:var(--blue); font-weight:700; text-align:center;">Every Monday morning · Automatically</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- K-12 ATTACK PATHS -->
+<section class="path-section">
+  <div class="path-inner">
+    <div class="path-text">
+      <div class="section-eyebrow">K-12 Attack Path Templates</div>
+      <h2 class="section-title">The 4 Paths Every District Needs to Know.</h2>
+      <p class="section-sub">Every K-12 district has the same four attack paths. PathDefend detects all four automatically — including the exact path from the December 2024 PowerSchool breach.</p>
+      <a class="btn-secondary" href="#" style="margin-top:8px;">View sample investigation report →</a>
+    </div>
+    <div class="path-cards">
+      <div class="path-card">
+        <div class="path-num pn-red">AP1</div>
+        <div>
+          <h4>Phishing → Active Directory Takeover</h4>
+          <p>Staff clicks phishing link → credential harvested → lateral movement to Domain Controller → full district access.</p>
+          <span class="path-badge pb-red">Most common K-12 path</span>
+        </div>
+      </div>
+      <div class="path-card">
+        <div class="path-num pn-red">AP2</div>
+        <div>
+          <h4>Vendor VPN → PowerSchool SIS</h4>
+          <p>Third-party vendor access + unpatched SIS server = 60M student records exposed. The December 2024 PowerSchool pattern.</p>
+          <span class="path-badge pb-red">PowerSchool breach pattern</span>
+        </div>
+      </div>
+      <div class="path-card">
+        <div class="path-num pn-orange">AP3</div>
+        <div>
+          <h4>Unpatched Server → Ransomware Deployment</h4>
+          <p>Critical CVE on internet-facing server enables remote code execution → ransomware deployed district-wide.</p>
+          <span class="path-badge pb-orange">High severity</span>
+        </div>
+      </div>
+      <div class="path-card">
+        <div class="path-num pn-orange">AP4</div>
+        <div>
+          <h4>Student Chromebook → Server VLAN Pivot</h4>
+          <p>Flat network allows student VLAN to reach server VLAN on port 445. Student device used as ransomware pivot point.</p>
+          <span class="path-badge pb-orange">Flat network risk</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section-title">Transparent Pricing for District Budgets.</h2>
+    <p class="section-sub">$2 per device per year. No surprises. Grant-invoice format available.</p>
+    <div class="grant-badge">
+      🏛️ SLCGP and state cybersecurity grants can cover 100% of your PathDefend subscription.
+      <a href="#">Download grant language →</a>
+    </div>
+    <!-- Single price hero -->
+    <div style="background:white; border:2px solid var(--blue); border-radius:24px; padding:48px; max-width:560px; margin:0 auto 32px; text-align:center; box-shadow:0 8px 32px rgba(36,99,254,.10);">
+      <div style="font-size:64px; font-weight:900; letter-spacing:-.04em; color:var(--ink);">$2</div>
+      <div style="font-size:20px; color:var(--muted); margin-top:4px; margin-bottom:32px;">per device, per year</div>
+      <div style="display:flex; flex-direction:column; gap:12px; text-align:left; margin-bottom:32px;">
+        <div style="display:flex; gap:12px; align-items:center; font-size:15px; color:#374151;">
+          <span style="color:var(--green); font-weight:800;">✓</span> All 41 parsers — every tool your district already runs
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; font-size:15px; color:#374151;">
+          <span style="color:var(--green); font-weight:800;">✓</span> K-12 attack path templates — including PowerSchool pattern
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; font-size:15px; color:#374151;">
+          <span style="color:var(--green); font-weight:800;">✓</span> Weekly morning briefing — your top 5 investigations
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; font-size:15px; color:#374151;">
+          <span style="color:var(--green); font-weight:800;">✓</span> Board-ready PDF reports — superintendent language built in
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; font-size:15px; color:#374151;">
+          <span style="color:var(--green); font-weight:800;">✓</span> Grant invoice format — SLCGP reimbursement ready
+        </div>
+      </div>
+      <a class="btn-primary" href="#" style="display:block; text-align:center; font-size:16px;">Start Free Trial →</a>
+    </div>
+
+    <!-- Size examples -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:700px; margin:0 auto;">
+      <div style="background:white; border:1px solid var(--line); border-radius:14px; padding:20px; text-align:center;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#94a3b8; margin-bottom:8px;">Small District</div>
+        <div style="font-size:24px; font-weight:900; color:var(--ink);">$1,000</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:4px;">500 devices / year</div>
+      </div>
+      <div style="background:var(--sky); border:1px solid #bfdbfe; border-radius:14px; padding:20px; text-align:center;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--blue); margin-bottom:8px;">Medium District</div>
+        <div style="font-size:24px; font-weight:900; color:var(--ink);">$3,000</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:4px;">1,500 devices / year</div>
+      </div>
+      <div style="background:white; border:1px solid var(--line); border-radius:14px; padding:20px; text-align:center;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#94a3b8; margin-bottom:8px;">Large District</div>
+        <div style="font-size:24px; font-weight:900; color:var(--ink);">$6,000</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:4px;">3,000 devices / year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-eyebrow">Get Started</div>
+  <h2 class="section-title">See Your District's Attack Paths Today.</h2>
+  <p class="section-sub">Upload one CSV. Your first investigation in 10 minutes. No contract, no agents, no security degree required.</p>
+  <div class="cta-cards">
+    <div class="cta-card blue">
+      <h3>Start Free Trial</h3>
+      <p>Upload one export file and see your first attack path in under 10 minutes. No credit card required.</p>
+      <a href="#" class="cta-btn btn-white">Get Started →</a>
+    </div>
+    <div class="cta-card light">
+      <h3>Apply for Grant Funding</h3>
+      <p>SLCGP and state cybersecurity grants can cover your entire subscription. We provide the application language.</p>
+      <a href="#" class="cta-btn btn-dark">View Grant Guide →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <svg width="22" height="22" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.6;">
+      <defs>
+        <linearGradient id="ft-pdBlue" x1="114" y1="70" x2="410" y2="438" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#5BB2FF"/>
+          <stop offset="1" stop-color="#0B5DDB"/>
+        </linearGradient>
+      </defs>
+      <path d="M150 416V126C150 101.7 169.7 82 194 82H279C348.6 82 405 138.4 405 208C405 277.6 348.6 334 279 334H196"
+        stroke="url(#ft-pdBlue)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M213 280L268 246L326 200" stroke="#BFDFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M213 280L244 340" stroke="#BFDFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M213 280L197 224" stroke="#BFDFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="197" cy="224" r="21" fill="#1677F2"/>
+      <circle cx="213" cy="280" r="23" fill="#1677F2"/>
+      <circle cx="268" cy="246" r="20" fill="#EAF5FF"/>
+      <circle cx="326" cy="200" r="22" fill="#EAF5FF"/>
+      <circle cx="244" cy="340" r="22" fill="#EAF5FF"/>
+      <circle cx="150" cy="416" r="24" fill="#EAF5FF"/>
+    </svg>
+    <span class="footer-name">© 2026 PathDefend · Built for K-12 school districts.</span>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+[
+  {
+    "alertId": "perm-T1190-dev-srv-001",
+    "title": "Exploit Public-Facing Application Attempt",
+    "severity": "High",
+    "machineId": "dev-srv-001",
+    "mitreTechniques": [
+      "T1190"
+    ],
+    "category": "Exploitation",
+    "device_ip": "10.3.0.10"
+  },
+  {
+    "alertId": "org-T1566.001-dev-0335-2025-10-20",
+    "title": "Malicious Attachment Opened",
+    "severity": "High",
+    "machineId": "dev-0335",
+    "mitreTechniques": [
+      "T1566.001"
+    ],
+    "category": "InitialAccess",
+    "device_ip": "10.1.2.82"
+  },
+  {
+    "alertId": "org-T1021.001-dev-0217-2025-10-20",
+    "title": "RDP Connection from Unusual Source",
+    "severity": "Medium",
+    "machineId": "dev-0217",
+    "mitreTechniques": [
+      "T1021.001"
+    ],
+    "category": "LateralMovement",
+    "device_ip": "10.1.1.218"
+  }
+]

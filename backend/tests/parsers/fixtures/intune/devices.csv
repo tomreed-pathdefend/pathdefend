@@ -1,0 +1,17 @@
+Device ID,Device Name,Managed By,Ownership,Compliance,OS,OS Version,Last Check-in,Primary User UPN,Serial Number
+DEV-W-001,WIN-LAPTOP-001,Intune,Corporate,Compliant,Windows,10.0.19045,2026-06-27 08:00:00,alice@contoso.com,SN-W-001
+DEV-W-002,WIN-LAPTOP-002,Intune,Corporate,Compliant,Windows,10.0.19045,2026-06-27 08:05:00,bob@contoso.com,SN-W-002
+DEV-W-003,WIN-LAPTOP-003,Intune,Corporate,Compliant,Windows,11.0.22621,2026-06-27 08:10:00,carol@contoso.com,SN-W-003
+DEV-W-004,WIN-LAPTOP-004,Intune,Corporate,Compliant,Windows,11.0.22621,2026-06-27 08:15:00,dave@contoso.com,SN-W-004
+DEV-W-005,WIN-LAPTOP-005,Co-managed,Corporate,Compliant,Windows,10.0.19045,2026-06-27 08:20:00,eve@contoso.com,SN-W-005
+DEV-W-006,WIN-LAPTOP-006,Intune,Corporate,Compliant,Windows,11.0.22621,2026-06-27 08:25:00,frank@contoso.com,SN-W-006
+DEV-W-007,WIN-LAPTOP-007,Intune,Personal,Compliant,Windows,10.0.19045,2026-06-27 08:30:00,grace@contoso.com,SN-W-007
+DEV-W-008,WIN-LAPTOP-008,Intune,Corporate,Compliant,Windows,11.0.22621,2026-06-27 08:35:00,heidi@contoso.com,SN-W-008
+DEV-W-009,WIN-LAPTOP-009,Intune,Corporate,Not compliant,Windows,10.0.18363,2026-06-20 09:00:00,ivan@contoso.com,SN-W-009
+DEV-W-010,WIN-LAPTOP-010,Intune,Personal,Not compliant,Windows,10.0.17763,2026-06-15 10:00:00,judy@contoso.com,SN-W-010
+DEV-W-011,WIN-LAPTOP-011,Intune,Corporate,Not compliant,Windows,10.0.16299,2026-06-01 11:00:00,kevin@contoso.com,SN-W-011
+DEV-M-001,MAC-LAPTOP-001,Intune,Corporate,Compliant,macOS,14.2.0,2026-06-27 07:45:00,laura@contoso.com,SN-M-001
+DEV-M-002,MAC-LAPTOP-002,Intune,Personal,Compliant,macOS,13.6.1,2026-06-26 17:00:00,mike@contoso.com,SN-M-002
+DEV-I-001,IPHONE-001,Intune,Personal,In grace period,iOS,17.2,2026-06-25 12:00:00,nancy@contoso.com,SN-I-001
+DEV-I-002,IPAD-001,Intune,Corporate,In grace period,iOS,17.1,2026-06-24 14:00:00,oscar@contoso.com,SN-I-002
+DEV-W-001,WIN-LAPTOP-001,Intune,Corporate,Compliant,Windows,10.0.19045,2026-06-27 08:00:00,alice@contoso.com,SN-W-001

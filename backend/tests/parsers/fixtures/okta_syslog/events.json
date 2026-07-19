@@ -1,0 +1,122 @@
+[
+  {
+    "eventType": "user.session.start",
+    "actor": {"id": "00u1a2b3c4d5e6f701", "displayName": "John Smith", "type": "User"},
+    "target": [{"id": "0oa1abc1234", "displayName": "Salesforce", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.1.50", "userAgent": {"os": "Windows 10"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:30:00.000Z"
+  },
+  {
+    "eventType": "user.session.start",
+    "actor": {"id": "00u2b3c4d5e6f7a802", "displayName": "Mary Jones", "type": "User"},
+    "target": [{"id": "0oa2bcd2345", "displayName": "GitHub Enterprise", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.1.51", "userAgent": {"os": "macOS"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:31:00.000Z"
+  },
+  {
+    "eventType": "user.session.start",
+    "actor": {"id": "00u3c4d5e6f7a8b903", "displayName": "Bob Wilson", "type": "User"},
+    "target": [{"id": "0oa3cde3456", "displayName": "Slack", "type": "AppInstance"}],
+    "client": {"ipAddress": "192.168.1.20", "userAgent": {"os": "Windows 11"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:32:00.000Z"
+  },
+  {
+    "eventType": "user.session.start",
+    "actor": {"id": "00u4d5e6f7a8b9c004", "displayName": "Alice Brown", "type": "User"},
+    "target": [{"id": "0oa4def4567", "displayName": "Jira", "type": "AppInstance"}],
+    "client": {"ipAddress": "192.168.1.25", "userAgent": {"os": "Linux"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:33:00.000Z"
+  },
+  {
+    "eventType": "user.session.start",
+    "actor": {"id": "00u5e6f7a8b9c0d105", "displayName": "Chris Davis", "type": "User"},
+    "target": [{"id": "0oa5efg5678", "displayName": "Confluence", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.2.10", "userAgent": {"os": "Windows 10"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:34:00.000Z"
+  },
+  {
+    "eventType": "user.authentication.sso",
+    "actor": {"id": "00u1a2b3c4d5e6f701", "displayName": "John Smith", "type": "User"},
+    "target": [{"id": "0oa6fgh6789", "displayName": "Workday", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.1.50", "userAgent": {"os": "Windows 10"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:35:00.000Z"
+  },
+  {
+    "eventType": "user.authentication.sso",
+    "actor": {"id": "00u2b3c4d5e6f7a802", "displayName": "Mary Jones", "type": "User"},
+    "target": [{"id": "0oa7ghi7890", "displayName": "ServiceNow", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.1.51", "userAgent": {"os": "macOS"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:36:00.000Z"
+  },
+  {
+    "eventType": "user.authentication.sso",
+    "actor": {"id": "00u3c4d5e6f7a8b903", "displayName": "Bob Wilson", "type": "User"},
+    "target": [{"id": "0oa8hij8901", "displayName": "Zoom", "type": "AppInstance"}],
+    "client": {"ipAddress": "192.168.1.20", "userAgent": {"os": "Windows 11"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:37:00.000Z"
+  },
+  {
+    "eventType": "user.authentication.auth_via_AD",
+    "actor": {"id": "00u4d5e6f7a8b9c004", "displayName": "Alice Brown", "type": "User"},
+    "target": [{"id": "0oa9ijk9012", "displayName": "Active Directory", "type": "AppInstance"}],
+    "client": {"ipAddress": "192.168.1.25", "userAgent": {"os": "Windows 10"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:38:00.000Z"
+  },
+  {
+    "eventType": "user.authentication.auth_via_AD",
+    "actor": {"id": "00u5e6f7a8b9c0d105", "displayName": "Chris Davis", "type": "User"},
+    "target": [{"id": "0oaaijk0123", "displayName": "Active Directory", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.2.10", "userAgent": {"os": "Windows 10"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:39:00.000Z"
+  },
+  {
+    "eventType": "user.session.start",
+    "actor": {"id": "00u6f7a8b9c0d1e206", "displayName": "Eve Hacker", "type": "User"},
+    "target": [{"id": "0oa1abc1234", "displayName": "Salesforce", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.9.99", "userAgent": {"os": "Unknown"}},
+    "outcome": {"result": "FAILURE"},
+    "published": "2024-01-15T10:40:00.000Z"
+  },
+  {
+    "eventType": "user.session.start",
+    "actor": {"id": "00u6f7a8b9c0d1e206", "displayName": "Eve Hacker", "type": "User"},
+    "target": [{"id": "0oa2bcd2345", "displayName": "GitHub Enterprise", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.9.99", "userAgent": {"os": "Unknown"}},
+    "outcome": {"result": "FAILURE"},
+    "published": "2024-01-15T10:41:00.000Z"
+  },
+  {
+    "eventType": "policy.evaluate_sign_on",
+    "actor": {"id": "00u1a2b3c4d5e6f701", "displayName": "John Smith", "type": "User"},
+    "target": [{"id": "0oa1abc1234", "displayName": "Salesforce", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.1.50", "userAgent": {"os": "Windows 10"}},
+    "outcome": {"result": "ALLOW"},
+    "published": "2024-01-15T10:42:00.000Z"
+  },
+  {
+    "eventType": "user.session.start",
+    "actor": {"id": "00u1a2b3c4d5e6f701", "displayName": "John Smith", "type": "User"},
+    "target": [{"id": "0oa1abc1234", "displayName": "Salesforce", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.1.50", "userAgent": {"os": "Windows 10"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:43:00.000Z"
+  },
+  {
+    "eventType": "user.authentication.sso",
+    "actor": {"id": "00u1a2b3c4d5e6f701", "displayName": "John Smith", "type": "User"},
+    "target": [{"id": "0oa6fgh6789", "displayName": "Workday", "type": "AppInstance"}],
+    "client": {"ipAddress": "10.0.1.50", "userAgent": {"os": "Windows 10"}},
+    "outcome": {"result": "SUCCESS"},
+    "published": "2024-01-15T10:44:00.000Z"
+  }
+]

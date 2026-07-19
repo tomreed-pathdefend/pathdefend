@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-05-29", "device_id": "dev-0969", "device_name": "WIN-STAFF-969", "fqdn": "win-staff-969.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-05-29", "cve": "CVE-2024-1709", "cvss": 10.0, "asset_fqdn": "fileserver01.maplewood.edu", "name": "ConnectWise ScreenConnect Auth Bypass"}

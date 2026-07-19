@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-07-30", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "sis-server.lusd.local", "name": "PAN-OS Command Injection"}
+{"type": "CVE_PATCHED", "sim_date": "2026-07-30", "cve": "CVE-2024-30080", "asset_fqdn": "dc01.lusd.local"}

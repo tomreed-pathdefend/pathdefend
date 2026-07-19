@@ -1,0 +1,17 @@
+Actor Email,Event Name,IP Address,Login Type,Is Suspicious,Time
+alice@example.com,login_success,203.0.113.10,google_password,false,2026-06-27T08:00:00Z
+bob@example.com,login_success,203.0.113.11,google_password,false,2026-06-27T08:05:00Z
+carol@example.com,login_success,203.0.113.12,saml,false,2026-06-27T08:10:00Z
+dave@example.com,login_success,203.0.113.13,saml,false,2026-06-27T08:15:00Z
+eve@example.com,login_success,203.0.113.14,google_password,false,2026-06-27T08:20:00Z
+frank@example.com,login_success,203.0.113.15,exchange,false,2026-06-27T08:25:00Z
+grace@example.com,login_success,203.0.113.16,google_password,false,2026-06-27T08:30:00Z
+heidi@example.com,login_success,203.0.113.17,saml,false,2026-06-27T08:35:00Z
+ivan@example.com,login_success,203.0.113.18,google_password,true,2026-06-27T08:40:00Z
+judy@example.com,login_success,203.0.113.19,google_password,false,2026-06-27T08:45:00Z
+alice@example.com,login_failure,203.0.113.99,google_password,false,2026-06-27T07:58:00Z
+bob@example.com,login_failure,203.0.113.99,google_password,false,2026-06-27T07:59:00Z
+carol@example.com,login_failure,203.0.113.88,google_password,true,2026-06-27T07:59:30Z
+dave@example.com,logout,,google_password,false,2026-06-27T17:00:00Z
+eve@example.com,logout,,google_password,false,2026-06-27T17:05:00Z
+alice@example.com,login_success,203.0.113.10,google_password,false,2026-06-27T09:00:00Z

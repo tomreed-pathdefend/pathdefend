@@ -1,0 +1,5 @@
+SamAccountName,DisplayName,EmailAddress,Enabled,MemberOf
+alice,Alice Smith,alice@corp.local,True,Domain Admins;Finance
+bob,Bob Jones,bob@corp.local,True,IT Support
+svc-backup,Backup Service,,True,Backup Operators;Domain Admins
+disabled-user,Old Employee,,False,Finance

@@ -1,0 +1,6 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-10", "device_id": "dev-1162", "device_name": "WIN-STAFF-1162", "fqdn": "win-staff-1162.lusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-10", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "sis-server.lusd.local", "name": "Windows OLE Remote Code Execution"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-10", "device_id": "dev-1162", "device_name": "WIN-STAFF-1162", "fqdn": "win-staff-1162.lusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-10", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "sis-server.lusd.local", "name": "Windows OLE Remote Code Execution"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-10", "device_id": "dev-1162", "device_name": "WIN-STAFF-1162", "fqdn": "win-staff-1162.lusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-10", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "sis-server.lusd.local", "name": "Windows OLE Remote Code Execution"}

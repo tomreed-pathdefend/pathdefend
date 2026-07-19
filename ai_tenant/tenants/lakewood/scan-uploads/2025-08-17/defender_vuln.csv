@@ -1,0 +1,10 @@
+DeviceId,DeviceName,CveId,CvssScore,VulnerabilitySeverityLevel
+dev-srv-001,sis-server,CVE-2023-46604,9.8,Critical
+dev-srv-002,dc01,CVE-2021-34527,8.8,High
+dev-srv-002,dc01,CVE-2023-36884,7.5,High
+dev-srv-003,dc02,CVE-2023-38831,7.8,High
+dev-srv-004,fileserver01,CVE-2022-41082,8.8,High
+dev-srv-003,dc02,CVE-2024-38021,8.8,High
+dev-srv-001,sis-server,CVE-2024-21334,9.8,Critical
+dev-srv-004,fileserver01,CVE-2023-44487,7.5,High
+dev-srv-006,mail,CVE-2024-30080,9.8,Critical

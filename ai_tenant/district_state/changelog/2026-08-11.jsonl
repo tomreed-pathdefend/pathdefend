@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-08-11", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "mail.lusd.local", "name": "PAN-OS Command Injection"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-08-11", "sam": "acooper", "src_country": "IR", "result": "failed"}

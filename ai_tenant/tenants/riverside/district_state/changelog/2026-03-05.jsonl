@@ -1,0 +1,2 @@
+{"type": "CVE_PATCHED", "sim_date": "2026-03-05", "cve": "CVE-2024-30080", "asset_fqdn": "dc01.rcn.local"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-03-05", "sam": "swilson", "src_country": "RU", "result": "failed"}

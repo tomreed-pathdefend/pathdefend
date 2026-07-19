@@ -1,0 +1,5 @@
+ID,Status,Severity,Policy Name,Policy Type,Description,Resource Name,Resource Type,Resource ID,Account,Region,Cloud Type
+C-001,open,HIGH,AWS EC2 instance publicly accessible,config,EC2 publicly reachable,web-server-01,EC2 Instance,arn:aws:ec2:us-east-1:123456789:instance/i-0csv111,123456789,us-east-1,aws
+C-002,open,CRITICAL,S3 bucket open to internet,config,S3 bucket public,data-bucket,S3 Bucket,arn:aws:s3:::data-bucket,123456789,us-east-1,aws
+C-003,open,MEDIUM,Azure VM missing encryption,config,VM unencrypted,vm-dev,Virtual Machine,/subscriptions/sub-001/rg/vm-dev,sub-001,eastus,azure
+C-004,open,HIGH,AWS EC2 instance missing patch,config,Unpatched EC2,web-server-01,EC2 Instance,arn:aws:ec2:us-east-1:123456789:instance/i-0csv111,123456789,us-east-1,aws

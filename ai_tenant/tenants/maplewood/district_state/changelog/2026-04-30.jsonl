@@ -1,0 +1,1 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-04-30", "cve": "CVE-2024-30080", "cvss": 9.8, "asset_fqdn": "db01.maplewood.edu", "name": "Windows MSMQ Remote Code Execution"}

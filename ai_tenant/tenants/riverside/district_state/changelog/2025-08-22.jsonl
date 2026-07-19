@@ -1,0 +1,6 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-22", "cve": "CVE-2024-38021", "cvss": 8.8, "asset_fqdn": "sis-server.rcn.local", "name": "Microsoft Outlook RCE"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-22", "cve": "CVE-2024-1709", "asset_fqdn": "dc01.rcn.local"}
+{"type": "USER_DISABLED", "sim_date": "2025-08-22", "sam": "prodriguez", "display": "Paul Rodriguez", "reason": "offboarding"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-22", "cve": "CVE-2024-38021", "cvss": 8.8, "asset_fqdn": "sis-server.rcn.local", "name": "Microsoft Outlook RCE"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-22", "cve": "CVE-2024-38021", "asset_fqdn": "dc01.rcn.local"}
+{"type": "USER_DISABLED", "sim_date": "2025-08-22", "sam": "prodriguez", "display": "Paul Rodriguez", "reason": "offboarding"}

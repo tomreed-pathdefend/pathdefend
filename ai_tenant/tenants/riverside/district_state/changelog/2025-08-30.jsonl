@@ -1,0 +1,4 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-30", "cve": "CVE-2023-44487", "cvss": 7.5, "asset_fqdn": "dc01.rcn.local", "name": "HTTP/2 Rapid Reset Attack"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-30", "cve": "CVE-2024-21334", "asset_fqdn": "dc01.rcn.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-30", "cve": "CVE-2023-44487", "cvss": 7.5, "asset_fqdn": "dc01.rcn.local", "name": "HTTP/2 Rapid Reset Attack"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-30", "cve": "CVE-2024-3400", "asset_fqdn": "sis-server.rcn.local"}

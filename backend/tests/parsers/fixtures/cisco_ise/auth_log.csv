@@ -1,0 +1,17 @@
+timestamp,username,nas_ip_address,framed_ip_address,calling_station_id,authentication_policy,authorization_policy,network_device_name,authentication_status
+2024-01-15T08:00:01Z,jsmith,10.1.1.1,10.0.1.10,aa:bb:cc:dd:ee:01,Dot1x_Policy,Corp_AuthZ,SW-CORE-01,AuthenticationPassed
+2024-01-15T08:00:02Z,mjones,10.1.1.2,10.0.1.11,aa:bb:cc:dd:ee:02,Dot1x_Policy,Corp_AuthZ,SW-CORE-02,AuthenticationPassed
+2024-01-15T08:00:03Z,bwilliams,10.1.1.3,10.0.1.12,aa:bb:cc:dd:ee:03,Dot1x_Policy,Corp_AuthZ,SW-DIST-01,AuthenticationPassed
+2024-01-15T08:00:04Z,rtaylor,10.1.1.4,10.0.1.13,aa:bb:cc:dd:ee:04,MAB_Policy,Guest_AuthZ,AP-FLOOR2-01,AuthenticationPassed
+2024-01-15T08:00:05Z,aanderson,10.1.1.5,10.0.1.14,aa:bb:cc:dd:ee:05,Dot1x_Policy,Corp_AuthZ,SW-CORE-01,AuthenticationPassed
+2024-01-15T08:00:06Z,tthomasson,10.1.1.1,10.0.1.15,aa:bb:cc:dd:ee:06,Dot1x_Policy,Corp_AuthZ,SW-CORE-01,AuthenticationPassed
+2024-01-15T08:00:07Z,ljackson,10.1.1.6,10.0.1.16,aa:bb:cc:dd:ee:07,Dot1x_Policy,Corp_AuthZ,SW-DIST-02,AuthenticationPassed
+2024-01-15T08:00:08Z,mwhite,10.1.1.7,10.0.1.17,aa:bb:cc:dd:ee:08,MAB_Policy,Printer_AuthZ,SW-CORE-02,AuthenticationPassed
+2024-01-15T08:00:09Z,device-printer-01,10.1.1.3,,ff:ee:dd:cc:bb:01,MAB_Policy,Printer_AuthZ,SW-DIST-01,AuthenticationPassed
+2024-01-15T08:00:10Z,device-camera-01,10.1.1.8,,ff:ee:dd:cc:bb:02,MAB_Policy,IoT_AuthZ,AP-LOBBY-01,AuthenticationPassed
+2024-01-15T08:00:11Z,baduser1,10.1.1.9,10.0.1.90,aa:bb:cc:dd:ee:90,Dot1x_Policy,Corp_AuthZ,SW-CORE-01,AuthenticationFailed
+2024-01-15T08:00:12Z,baduser2,10.1.1.10,10.0.1.91,aa:bb:cc:dd:ee:91,Dot1x_Policy,Corp_AuthZ,SW-DIST-01,AuthenticationFailed
+2024-01-15T08:00:13Z,baduser3,10.1.1.11,10.0.1.92,aa:bb:cc:dd:ee:92,MAB_Policy,Guest_AuthZ,AP-FLOOR2-01,AuthenticationFailed
+2024-01-15T08:00:14Z,jsmith,10.1.1.1,10.0.1.10,aa:bb:cc:dd:ee:01,Dot1x_Policy,Corp_AuthZ,SW-CORE-01,AuthenticationPassed
+2024-01-15T08:00:15Z,kmartin,10.1.1.12,10.0.1.18,aa:bb:cc:dd:ee:20,Dot1x_Policy,Corp_AuthZ,SW-DIST-02,AuthenticationPassed
+2024-01-15T08:00:16Z,pclark,10.1.1.13,10.0.1.19,aa:bb:cc:dd:ee:21,Dot1x_Policy,Corp_AuthZ,SW-CORE-02,AuthenticationPassed

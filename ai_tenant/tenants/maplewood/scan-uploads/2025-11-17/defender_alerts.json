@@ -1,0 +1,35 @@
+[
+  {
+    "alertId": "perm-T1190-dev-srv-001",
+    "title": "Exploit Public-Facing Application Attempt",
+    "severity": "High",
+    "machineId": "dev-srv-001",
+    "mitreTechniques": [
+      "T1190"
+    ],
+    "category": "Exploitation",
+    "device_ip": "10.42.0.10"
+  },
+  {
+    "alertId": "org-T1003.001-dev-0009-2025-11-17",
+    "title": "Credential Dumping Detected",
+    "severity": "High",
+    "machineId": "dev-0009",
+    "mitreTechniques": [
+      "T1003.001"
+    ],
+    "category": "CredentialAccess",
+    "device_ip": "10.40.1.10"
+  },
+  {
+    "alertId": "org-T1486-dev-0046-2025-11-17",
+    "title": "Data Encrypted for Impact",
+    "severity": "High",
+    "machineId": "dev-0046",
+    "mitreTechniques": [
+      "T1486"
+    ],
+    "category": "Impact",
+    "device_ip": "10.40.1.47"
+  }
+]

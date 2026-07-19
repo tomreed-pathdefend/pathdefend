@@ -1,0 +1,6 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-28", "device_id": "dev-0934", "device_name": "WIN-STAFF-934", "fqdn": "win-staff-934.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-28", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "sis-server.maplewood.edu", "name": "PAN-OS Command Injection"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-28", "cve": "CVE-2023-44487", "asset_fqdn": "db01.maplewood.edu"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-28", "device_id": "dev-0934", "device_name": "WIN-STAFF-934", "fqdn": "win-staff-934.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-28", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "sis-server.maplewood.edu", "name": "PAN-OS Command Injection"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-28", "cve": "CVE-2024-30080", "asset_fqdn": "dc01.maplewood.edu"}

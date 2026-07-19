@@ -1,0 +1,5 @@
+detection_id,device_id,hostname,tactic,technique,technique_id,severity
+det-001,cs-001,WIN-LAPTOP,Credential Access,OS Credential Dumping,T1003,High
+det-002,cs-002,LIN-SERVER,Execution,Command and Scripting Interpreter,T1059,Medium
+det-003,cs-003,WIN-HOST,Persistence,Registry Run Keys,T1547.001,Low
+det-004,cs-004,MAC-HOST,Discovery,System Information Discovery,T1082,Critical

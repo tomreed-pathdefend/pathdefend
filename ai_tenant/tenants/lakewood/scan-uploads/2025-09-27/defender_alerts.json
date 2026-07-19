@@ -1,0 +1,57 @@
+[
+  {
+    "alertId": "perm-T1190-dev-srv-001",
+    "title": "Exploit Public-Facing Application Attempt",
+    "severity": "High",
+    "machineId": "dev-srv-001",
+    "mitreTechniques": [
+      "T1190"
+    ],
+    "category": "Exploitation",
+    "device_ip": "10.3.0.10"
+  },
+  {
+    "alertId": "org-T1083-dev-0404-2025-09-27",
+    "title": "File and Directory Discovery",
+    "severity": "Medium",
+    "machineId": "dev-0404",
+    "mitreTechniques": [
+      "T1083"
+    ],
+    "category": "Discovery",
+    "device_ip": "10.1.2.151"
+  },
+  {
+    "alertId": "org-T1021.001-dev-0484-2025-09-27",
+    "title": "RDP Connection from Unusual Source",
+    "severity": "Medium",
+    "machineId": "dev-0484",
+    "mitreTechniques": [
+      "T1021.001"
+    ],
+    "category": "LateralMovement",
+    "device_ip": "10.1.2.231"
+  },
+  {
+    "alertId": "org-T1486-dev-0281-2025-09-27",
+    "title": "Data Encrypted for Impact",
+    "severity": "High",
+    "machineId": "dev-0281",
+    "mitreTechniques": [
+      "T1486"
+    ],
+    "category": "Impact",
+    "device_ip": "10.1.2.28"
+  },
+  {
+    "alertId": "org-T1003.001-dev-0362-2025-09-27",
+    "title": "Credential Dumping Detected",
+    "severity": "High",
+    "machineId": "dev-0362",
+    "mitreTechniques": [
+      "T1003.001"
+    ],
+    "category": "CredentialAccess",
+    "device_ip": "10.1.2.109"
+  }
+]

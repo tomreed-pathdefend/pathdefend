@@ -1,0 +1,4 @@
+id,name,os,os_version,last_internal_ip_addresses,last_external_ip_addresses,groups,policy_name,quarantined
+cb-001,WIN-HOST-01,Windows,10.0.19044,10.0.1.5,,Finance,Standard,false
+cb-002,LIN-WEBSERVER,Linux,Ubuntu 20.04,10.0.2.10,198.51.100.20,Servers,Server Policy,false
+cb-003,WIN-QUARANTINED,Windows,10.0.19044,10.0.1.9,,,Standard,true

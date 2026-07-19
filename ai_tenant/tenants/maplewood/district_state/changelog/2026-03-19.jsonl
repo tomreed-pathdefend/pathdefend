@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-03-19", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "db01.maplewood.edu", "name": "PAN-OS Command Injection"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-03-19", "sam": "superintendent", "src_country": "CN", "result": "failed"}

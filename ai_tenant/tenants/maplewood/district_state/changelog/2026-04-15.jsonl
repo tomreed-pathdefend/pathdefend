@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-04-15", "cve": "CVE-2024-21412", "cvss": 8.1, "asset_fqdn": "dc01.maplewood.edu", "name": "Windows SmartScreen Bypass"}
+{"type": "USER_DISABLED", "sim_date": "2026-04-15", "sam": "choward", "display": "Christopher Howard", "reason": "offboarding"}

@@ -1,0 +1,6 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-22", "cve": "CVE-2024-38021", "cvss": 8.8, "asset_fqdn": "sis-server.maplewood.edu", "name": "Microsoft Outlook RCE"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-22", "cve": "CVE-2024-38021", "asset_fqdn": "dc02.maplewood.edu"}
+{"type": "USER_DISABLED", "sim_date": "2025-08-22", "sam": "jmitchell", "display": "Jennifer Mitchell", "reason": "offboarding"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-22", "cve": "CVE-2024-38021", "cvss": 8.8, "asset_fqdn": "sis-server.maplewood.edu", "name": "Microsoft Outlook RCE"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-22", "cve": "CVE-2023-44487", "asset_fqdn": "dc02.maplewood.edu"}
+{"type": "USER_DISABLED", "sim_date": "2025-08-22", "sam": "jmitchell", "display": "Jennifer Mitchell", "reason": "offboarding"}

@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-02-02", "device_id": "dev-0950", "device_name": "WIN-STAFF-950", "fqdn": "win-staff-950.maplewood.edu"}
+{"type": "USER_DISABLED", "sim_date": "2026-02-02", "sam": "cwilliams", "display": "Carolyn Williams", "reason": "offboarding"}

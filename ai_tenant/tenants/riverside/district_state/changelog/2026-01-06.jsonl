@@ -1,0 +1,1 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-01-06", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "fileserver01.rcn.local", "name": "Windows OLE Remote Code Execution"}

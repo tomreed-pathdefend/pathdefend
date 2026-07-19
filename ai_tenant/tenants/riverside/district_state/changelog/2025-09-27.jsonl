@@ -1,0 +1,4 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-09-27", "device_id": "dev-0736", "device_name": "WIN-STAFF-736", "fqdn": "win-staff-736.rcn.local"}
+{"type": "CVE_PATCHED", "sim_date": "2025-09-27", "cve": "CVE-2024-3400", "asset_fqdn": "dc01.rcn.local"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-09-27", "device_id": "dev-0736", "device_name": "WIN-STAFF-736", "fqdn": "win-staff-736.rcn.local"}
+{"type": "CVE_PATCHED", "sim_date": "2025-09-27", "cve": "CVE-2023-44487", "asset_fqdn": "dc01.rcn.local"}

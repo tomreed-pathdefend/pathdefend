@@ -1,0 +1,4 @@
+{"type": "USER_DISABLED", "sim_date": "2025-09-13", "sam": "ckim", "display": "Christopher Kim", "reason": "offboarding"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2025-09-13", "sam": "dthompson", "src_country": "RU", "result": "failed"}
+{"type": "USER_DISABLED", "sim_date": "2025-09-13", "sam": "ckim", "display": "Christopher Kim", "reason": "offboarding"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2025-09-13", "sam": "dthompson", "src_country": "RU", "result": "failed"}

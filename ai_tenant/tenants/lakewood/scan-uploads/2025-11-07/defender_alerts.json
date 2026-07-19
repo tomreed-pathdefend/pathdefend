@@ -1,0 +1,46 @@
+[
+  {
+    "alertId": "perm-T1190-dev-srv-001",
+    "title": "Exploit Public-Facing Application Attempt",
+    "severity": "High",
+    "machineId": "dev-srv-001",
+    "mitreTechniques": [
+      "T1190"
+    ],
+    "category": "Exploitation",
+    "device_ip": "10.3.0.10"
+  },
+  {
+    "alertId": "org-T1078-dev-0404-2025-11-07",
+    "title": "Suspicious Account Usage",
+    "severity": "High",
+    "machineId": "dev-0404",
+    "mitreTechniques": [
+      "T1078"
+    ],
+    "category": "CredentialAccess",
+    "device_ip": "10.1.2.151"
+  },
+  {
+    "alertId": "org-T1486-dev-0059-2025-11-07",
+    "title": "Data Encrypted for Impact",
+    "severity": "High",
+    "machineId": "dev-0059",
+    "mitreTechniques": [
+      "T1486"
+    ],
+    "category": "Impact",
+    "device_ip": "10.1.1.60"
+  },
+  {
+    "alertId": "org-T1566.001-dev-0460-2025-11-07",
+    "title": "Malicious Attachment Opened",
+    "severity": "High",
+    "machineId": "dev-0460",
+    "mitreTechniques": [
+      "T1566.001"
+    ],
+    "category": "InitialAccess",
+    "device_ip": "10.1.2.207"
+  }
+]

@@ -1,0 +1,2 @@
+{"type": "CVE_PATCHED", "sim_date": "2025-11-22", "cve": "CVE-2024-26169", "asset_fqdn": "dc02.maplewood.edu"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2025-11-22", "sam": "gking", "src_country": "IR", "result": "failed"}

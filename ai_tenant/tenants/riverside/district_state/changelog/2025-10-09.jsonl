@@ -1,0 +1,4 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-10-09", "device_id": "dev-0740", "device_name": "WIN-STAFF-740", "fqdn": "win-staff-740.rcn.local"}
+{"type": "CVE_PATCHED", "sim_date": "2025-10-09", "cve": "CVE-2024-26169", "asset_fqdn": "sis-server.rcn.local"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-10-09", "device_id": "dev-0740", "device_name": "WIN-STAFF-740", "fqdn": "win-staff-740.rcn.local"}
+{"type": "CVE_PATCHED", "sim_date": "2025-10-09", "cve": "CVE-2024-3400", "asset_fqdn": "dc01.rcn.local"}

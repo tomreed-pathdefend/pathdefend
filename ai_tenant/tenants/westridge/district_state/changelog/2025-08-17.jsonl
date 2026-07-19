@@ -1,0 +1,4 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-17", "device_id": "dev-1383", "device_name": "WIN-STAFF-1383", "fqdn": "win-staff-1383.wusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-17", "cve": "CVE-2024-30080", "cvss": 9.8, "asset_fqdn": "admin-portal.wusd.local", "name": "Windows MSMQ Remote Code Execution"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-17", "device_id": "dev-1383", "device_name": "WIN-STAFF-1383", "fqdn": "win-staff-1383.wusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-17", "cve": "CVE-2024-30080", "cvss": 9.8, "asset_fqdn": "admin-portal.wusd.local", "name": "Windows MSMQ Remote Code Execution"}

@@ -1,0 +1,3 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-06-02", "device_id": "dev-0771", "device_name": "WIN-STAFF-771", "fqdn": "win-staff-771.rcn.local"}
+{"type": "CVE_PATCHED", "sim_date": "2026-06-02", "cve": "CVE-2024-21334", "asset_fqdn": "fileserver01.rcn.local"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-06-02", "sam": "mmitchell", "src_country": "RU", "result": "failed"}

@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-07-05", "device_id": "dev-0777", "device_name": "WIN-STAFF-777", "fqdn": "win-staff-777.rcn.local"}
+{"type": "CVE_PATCHED", "sim_date": "2026-07-05", "cve": "CVE-2024-1709", "asset_fqdn": "dc01.rcn.local"}

@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-12-10", "cve": "CVE-2024-21412", "cvss": 8.1, "asset_fqdn": "db01.maplewood.edu", "name": "Windows SmartScreen Bypass"}
+{"type": "CVE_PATCHED", "sim_date": "2025-12-10", "cve": "CVE-2024-1709", "asset_fqdn": "sis-server.maplewood.edu"}

@@ -1,0 +1,6 @@
+DeviceId,DeviceName,OSPlatform,OSVersion,RiskScore,ExposureLevel,PublicIP,MachineGroup,Tags
+dev-001,LAPTOP-ALICE,Windows 10,10.0.19044,High,,,"Finance","sales,marketing"
+dev-002,SRV-DC01,Windows Server 2019,10.0.17763,Critical,,8.8.8.8,IT,
+dev-003,MACBOOK-BOB,macOS,13.4,,Medium,,"Engineering",
+dev-004,LINUX-WEB,Linux,Ubuntu 22.04,,,203.0.113.5,DMZ,web
+dev-005,LAPTOP-EMPTY,Windows 10,10.0.19044,,,,,

@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-05-23", "device_id": "dev-0766", "device_name": "WIN-STAFF-766", "fqdn": "win-staff-766.rcn.local"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-05-23", "sam": "aking", "src_country": "IR", "result": "failed"}

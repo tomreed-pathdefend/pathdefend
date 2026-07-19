@@ -1,0 +1,10 @@
+IP,DNS,QID,Title,Severity,CVE ID,CVSS,Category
+10.23.0.10,admin-portal.wusd.local,100000,ConnectWise ScreenConnect Authentication Bypass,5,CVE-2024-1709,10.0,Remote Code Execution
+10.24.0.10,wusd-dc01.wusd.local,100001,Apache ActiveMQ Remote Code Execution,5,CVE-2023-46604,9.8,Remote Code Execution
+10.24.0.30,wusd-db01.wusd.local,100002,Windows Kernel Elevation of Privilege Vulnerability,4,CVE-2024-21338,7.8,Privilege Escalation
+10.24.0.10,wusd-dc01.wusd.local,100003,Windows HTML Remote Code Execution,4,CVE-2023-36884,7.5,Privilege Escalation
+10.24.0.11,wusd-dc02.wusd.local,100004,WinRAR Code Execution,4,CVE-2023-38831,7.8,Privilege Escalation
+10.24.0.20,wusd-fs01.wusd.local,100005,Microsoft Exchange Server RCE,4,CVE-2022-41082,8.8,Privilege Escalation
+10.24.0.11,wusd-dc02.wusd.local,100006,HTTP/2 Rapid Reset Attack,4,CVE-2023-44487,7.5,Privilege Escalation
+10.23.0.10,admin-portal.wusd.local,100007,Windows OLE Remote Code Execution,5,CVE-2024-21334,9.8,Remote Code Execution
+10.24.0.20,wusd-fs01.wusd.local,100008,HTTP/2 Rapid Reset Attack,4,CVE-2023-44487,7.5,Privilege Escalation

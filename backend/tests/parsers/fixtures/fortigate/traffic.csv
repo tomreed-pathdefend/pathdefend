@@ -1,0 +1,10 @@
+date,time,devname,devid,vd,srcip,srcport,srcintf,dstip,dstport,dstintf,poluuid,sessionid,proto,action,policyid,dstcountry,srccountry,service,app,appcat,duration,sentbyte,rcvdbyte,sentpkt,rcvdpkt,apprisk,utmaction
+2024-01-10,09:00:01,FGT-001,FG1K0A0000000001,root,10.0.1.5,54321,internal,10.0.2.10,22,dmz,uuid-001,1001,TCP,accept,10,Reserved,Reserved,SSH,SSH,Network.Service,30,4096,2048,10,8,medium,
+2024-01-10,09:00:02,FGT-001,FG1K0A0000000001,root,10.0.1.6,49152,internal,10.0.2.11,3389,dmz,uuid-002,1002,TCP,accept,10,Reserved,Reserved,RDP,Remote.Desktop,Remote.Access,120,8192,4096,20,15,medium,
+2024-01-10,09:00:03,FGT-001,FG1K0A0000000001,root,10.0.1.7,49153,internal,10.0.2.12,445,internal,uuid-003,1003,TCP,accept,10,Reserved,Reserved,SMB,SMB,Network.Service,10,1024,512,5,4,low,
+2024-01-10,09:00:04,FGT-001,FGT-001,root,10.0.1.8,49154,internal,10.0.2.13,1433,db,uuid-004,1004,TCP,accept,20,Reserved,Reserved,MSSQL,MS.SQL,Database,5,2048,1024,8,6,medium,
+2024-01-10,09:00:05,FGT-001,FG1K0A0000000001,root,10.0.0.1,56789,wan1,10.0.1.5,80,internal,uuid-005,1005,TCP,accept,5,US,US,HTTP,Web.Browsing,Web.Client,2,512,256,3,2,low,
+2024-01-10,09:00:06,FGT-001,FG1K0A0000000001,root,10.0.1.9,49155,internal,10.0.2.14,443,dmz,uuid-006,1006,TCP,deny,10,Reserved,Reserved,HTTPS,HTTPS,Web.Client,0,0,0,1,0,low,
+2024-01-10,09:01:00,FGT-001,FG1K0A0000000001,root,10.0.1.5,54322,internal,10.0.2.10,22,dmz,uuid-007,1007,TCP,accept,10,Reserved,Reserved,SSH,SSH,Network.Service,15,1024,512,5,3,medium,
+2024-01-10,09:01:01,FGT-001,FG1K0A0000000001,root,10.0.1.10,49156,internal,10.0.2.15,88,internal,uuid-008,1008,TCP,accept,10,Reserved,Reserved,Kerberos,Kerberos,Authentication,1,256,128,2,1,low,
+2024-01-10,09:01:02,FGT-001,FG1K0A0000000001,root,10.0.1.11,49157,internal,10.0.2.16,389,internal,uuid-009,1009,TCP,accept,10,Reserved,Reserved,LDAP,LDAP,Authentication,2,512,256,3,2,low,

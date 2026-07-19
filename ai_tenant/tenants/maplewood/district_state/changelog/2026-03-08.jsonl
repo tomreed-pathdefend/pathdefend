@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-03-08", "device_id": "dev-0956", "device_name": "WIN-STAFF-956", "fqdn": "win-staff-956.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-03-08", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "fileserver01.maplewood.edu", "name": "Windows OLE Remote Code Execution"}

@@ -1,0 +1,46 @@
+[
+  {
+    "alertId": "perm-T1190-dev-srv-001",
+    "title": "Exploit Public-Facing Application Attempt",
+    "severity": "High",
+    "machineId": "dev-srv-001",
+    "mitreTechniques": [
+      "T1190"
+    ],
+    "category": "Exploitation",
+    "device_ip": "10.3.0.10"
+  },
+  {
+    "alertId": "org-T1566.001-dev-0362-2025-10-30",
+    "title": "Malicious Attachment Opened",
+    "severity": "High",
+    "machineId": "dev-0362",
+    "mitreTechniques": [
+      "T1566.001"
+    ],
+    "category": "InitialAccess",
+    "device_ip": "10.1.2.109"
+  },
+  {
+    "alertId": "org-T1021.001-dev-0103-2025-10-30",
+    "title": "RDP Connection from Unusual Source",
+    "severity": "Medium",
+    "machineId": "dev-0103",
+    "mitreTechniques": [
+      "T1021.001"
+    ],
+    "category": "LateralMovement",
+    "device_ip": "10.1.1.104"
+  },
+  {
+    "alertId": "org-T1059.001-dev-0393-2025-10-30",
+    "title": "Suspicious PowerShell Execution",
+    "severity": "High",
+    "machineId": "dev-0393",
+    "mitreTechniques": [
+      "T1059.001"
+    ],
+    "category": "Execution",
+    "device_ip": "10.1.2.140"
+  }
+]

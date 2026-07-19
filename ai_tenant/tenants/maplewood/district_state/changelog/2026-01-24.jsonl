@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-01-24", "cve": "CVE-2024-26169", "cvss": 7.8, "asset_fqdn": "db01.maplewood.edu", "name": "Windows Error Reporting Elevation of Privilege"}
+{"type": "CVE_PATCHED", "sim_date": "2026-01-24", "cve": "CVE-2024-3400", "asset_fqdn": "db01.maplewood.edu"}

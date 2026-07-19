@@ -1,0 +1,209 @@
+# PathDefend — Template Requirements Configuration
+#
+# Authoritative mapping between:
+#   parser_outputs     : parser slug → output type tags it produces
+#   cypher_variants    : Cypher pattern number → output types needed to be meaningful
+#   template_requirements : AP-K12-XXX → output types needed (parse-time + UI unlock)
+#
+# Output type vocabulary:
+#   assets:endpoint    — managed endpoints (Windows/Mac/Linux)
+#   assets:chromebook  — ChromeOS / student Chromebook devices
+#   assets:server      — servers and databases
+#   assets:iot         — IoT, OT, printers, cameras, unmanaged devices
+#   assets:identity    — user accounts, credentials, AD users
+#   vulns:cve          — CVE findings with CVSS scores
+#   vulns:kev          — Known-Exploited Vulnerabilities (via enrichment.py after any vuln upload)
+#   alerts:mitre       — detections mapped to MITRE ATT&CK techniques
+#   network:traffic    — observed CAN_REACH edges from real network telemetry
+#   network:logon      — authentication / logon session events
+#   network:email      — email delivery and inbox rule logs  (no parser yet)
+#   network:cloud-config — cloud IAM / posture config       (no parser yet)
+#   network:backup     — backup system inventory / job logs (no parser yet)
+#
+# requires_any semantics:
+#   A list of groups. The requirement is satisfied if ANY group is fully satisfied.
+#   Each group is a list of output types ALL of which must be present in tenant coverage.
+#
+# Adding a new parser: add its slug under parser_outputs with the types it produces.
+# Adding a new template: add entry under both template_requirements and (if graph-time)
+#   cypher_variants. No code change required — only this file.
+
+# ── Parser → output types ─────────────────────────────────────────────────────
+parser_outputs:
+
+  # Assets — endpoint inventory
+  defender_endpoint:       [assets:endpoint, assets:server]   # server OS detection included
+  crowdstrike:             [assets:endpoint]
+  sentinelone:             [assets:endpoint]
+  carbon_black:            [assets:endpoint]
+  sophos:                  [assets:endpoint]
+  aws_security_hub:        [assets:server]
+  cortex_xdr:              [assets:endpoint]
+  prisma_cloud:            [assets:server]
+  panw_iot:                [assets:iot]
+  jamf:                    [assets:endpoint, assets:chromebook]   # covers iOS/iPadOS + macOS
+  intune:                  [assets:endpoint]
+  chrome_management:       [assets:chromebook]
+
+  # Network — traffic logs (write CAN_REACH edges)
+  panorama:                [network:traffic, alerts:mitre]    # threat logs → alerts too
+  fortigate:               [network:traffic]
+  cisco_meraki:            [network:traffic, assets:iot]      # client list includes device categories
+  sonicwall:               [network:traffic]
+  ubiquiti_unifi:          [network:traffic, assets:iot]      # device fingerprinting in client table
+  vpc_flow:                [network:traffic]
+  azure_nsg_flow:          [network:traffic]
+  gcp_vpc_flow:            [network:traffic]
+  defender_network:        [network:traffic]
+  crowdstrike_network:     [network:traffic]
+  sentinelone_network:     [network:traffic]
+  carbon_black_network:    [network:traffic]
+  cortex_xdr_network:      [network:traffic]
+  windows_event_logon:     [network:logon, alerts:mitre]      # failed logon → T1110 alert
+  okta_syslog:             [network:logon]
+  palo_alto_policy:        []    # firewall policy config — no canonical asset/edge output
+  fortigate_policy:        []    # same — config audit only
+  cisco_acl:               []    # same — config audit only
+
+  # Vulnerabilities — all vuln parsers produce both cve and kev
+  # (enrichment.py runs KEV lookup automatically after any vuln upload)
+  qualys:                  [vulns:cve, vulns:kev]
+  tenable:                 [vulns:cve, vulns:kev]
+  rapid7:                  [vulns:cve, vulns:kev]
+  defender_vuln:           [vulns:cve, vulns:kev]
+
+  # Alerts — MITRE technique-mapped detections
+  defender_alerts:         [alerts:mitre]
+  crowdstrike_detections:  [alerts:mitre]
+  sentinel:                [alerts:mitre]
+  splunk:                  [alerts:mitre]
+  cortex_xdr_alerts:       [alerts:mitre]
+
+  # Identity — users, accounts, credentials
+  active_directory:        [assets:identity, assets:server]   # DC nodes written as Server type
+  azure_ad:                [assets:identity]
+  okta:                    [assets:identity]
+  cisco_ise:               [assets:identity]
+  google_workspace:        [assets:identity]
+
+  # Planned parsers (not yet built — listed so unlock hints mention them)
+  # azure_ad_signin:       [network:cloud-config, assets:identity]
+  # google_workspace_alert:[network:cloud-config, assets:identity]
+  # m365_audit:            [network:email]
+  # gmail_audit:           [network:email]
+  # veeam_backup:          [network:backup]
+  # backup_exec:           [network:backup]
+  # sccm_inventory:        [assets:endpoint]     # with software list
+  # wsus_log:              [assets:endpoint]
+
+# ── Cypher variant → required output types ────────────────────────────────────
+# Controls which graph traversal patterns run for a given tenant.
+# Variants that require network:traffic are skipped when the tenant has only
+# subnet-inferred edges — they would find nothing meaningful.
+cypher_variants:
+  "1":                            # internet-facing → critical
+    requires_any:
+      - [assets:endpoint]
+      - [assets:server]
+
+  "2":                            # non-internet-facing endpoint → critical (flat network)
+    requires_any:
+      - [assets:endpoint, assets:server]
+      - [assets:chromebook, assets:server]
+
+  "3":                            # KEV CVE node → critical
+    requires_any:
+      - [vulns:kev]
+
+  "4":                            # CVSS ≥ 9.0 node → critical
+    requires_any:
+      - [vulns:cve]
+
+  "5":                            # Identity → DC via HAS_ACCESS (Kerberos)
+    requires_any:
+      - [assets:identity]
+
+  "6":                            # two-stage chain — requires real graph edges
+    requires_any:
+      - [network:traffic]
+
+  "7":                            # ghost account with observed traffic
+    requires_any:
+      - [assets:identity, network:traffic]
+
+  "8":                            # observed (non-inferred) endpoint → critical
+    requires_any:
+      - [network:traffic]
+
+  "9":                            # observed SQL-port connection to critical server
+    requires_any:
+      - [network:traffic]
+
+# ── Template requirements ─────────────────────────────────────────────────────
+# Controls parse-time filtering and the UI "locked / unlock with" messaging.
+# These are the user-visible template IDs — one template can span multiple
+# Cypher variants (e.g. AP-K12-001 is found by both variant 1 and variant 2).
+template_requirements:
+
+  AP-K12-001:
+    name: "Staff Phishing → AD → FERPA Data Breach"
+    severity: critical
+    requires_any:
+      - [assets:endpoint, assets:server]
+
+  AP-K12-002:
+    name: "Vendor VPN → Ransomware (PowerSchool-style)"
+    severity: critical
+    requires_any:
+      - [assets:endpoint, assets:server]
+
+  AP-K12-003:
+    name: "Unpatched SIS → Direct Database Dump"
+    severity: critical
+    requires_any:
+      - [vulns:cve, assets:server]
+      - [vulns:kev, assets:server]
+
+  AP-K12-004:
+    name: "Student Device → Administrative Network Pivot"
+    severity: high
+    requires_any:
+      - [assets:chromebook, assets:server]
+
+  AP-K12-005:
+    name: "Compromised Staff Credential → Domain Controller"
+    severity: critical
+    requires_any:
+      - [assets:identity, assets:server]
+
+  AP-K12-006:
+    name: "Two-Stage Compromise Chain (Pivot → Secondary Target)"
+    severity: critical
+    requires_any:
+      - [network:traffic, assets:server]
+
+  AP-K12-007:
+    name: "Ghost Account Active on Network"
+    severity: high
+    requires_any:
+      - [assets:identity, network:traffic]
+
+  AP-K12-008:
+    name: "Student VLAN → Server VLAN (Observed Traffic)"
+    severity: critical
+    requires_any:
+      - [network:traffic, assets:endpoint, assets:server]
+      - [network:traffic, assets:chromebook, assets:server]
+
+  AP-K12-009:
+    name: "Direct Database Port Access to SIS"
+    severity: critical
+    requires_any:
+      - [network:traffic, assets:server]
+
+  AP-K12-010:
+    name: "Domain Admin Workstation Internet Exposure"
+    severity: critical
+    requires_any:
+      - [assets:identity, assets:endpoint]
+      - [assets:identity, assets:chromebook]

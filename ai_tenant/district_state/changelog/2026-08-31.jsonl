@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-08-31", "device_id": "dev-1170", "device_name": "WIN-STAFF-1170", "fqdn": "win-staff-1170.lusd.local"}
+{"type": "CVE_PATCHED", "sim_date": "2026-08-31", "cve": "CVE-2024-30080", "asset_fqdn": "dc02.lusd.local"}

@@ -1,0 +1,12 @@
+Name,Source Address,Destination Address,Application,Service,Action,Disabled
+Allow-SSH-to-Servers,10.1.0.0/24,10.2.0.0/24,ssh,application-default,allow,no
+Allow-RDP-Admin,10.1.0.10,10.2.0.5,rdp,application-default,allow,no
+Allow-HTTPS-Web,10.1.0.0/24,10.2.0.0/24,ssl,tcp/443,allow,no
+Allow-MSSQL,10.1.0.0/24,10.2.0.20,mssql,application-default,allow,no
+Allow-SMB-FileServer,10.1.0.0/24,10.2.0.30,smb,application-default,allow,no
+Allow-LDAP-DomainJoin,10.1.0.0/24,10.2.0.1,ldap,application-default,allow,no
+Allow-Kerberos,10.1.0.0/24,10.2.0.1,kerberos,application-default,allow,no
+Deny-All-Outbound,any,any,any,any,deny,no
+Disabled-Rule,10.3.0.0/24,10.4.0.0/24,ssh,application-default,allow,yes
+Allow-HTTP-Internal,10.1.0.0/24,10.2.0.0/24,web-browsing,application-default,allow,no
+Allow-Explicit-Port,10.1.0.5,10.2.0.6,any,tcp/22,allow,no

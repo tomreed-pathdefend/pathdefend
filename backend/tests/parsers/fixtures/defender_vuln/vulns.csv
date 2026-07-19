@@ -1,0 +1,5 @@
+DeviceId,DeviceName,CveId,CvssScore,VulnerabilitySeverityLevel,RecommendedSecurityUpdate
+dv-001,LAPTOP-01,CVE-2021-44228,10.0,Critical,KB5005112
+dv-001,LAPTOP-01,CVE-2021-45046,9.0,Critical,KB5005112
+dv-002,SERVER-02,CVE-2022-30190,7.8,High,KB5015895
+dv-003,HOST-03,NOT-A-CVE,5.0,Medium,

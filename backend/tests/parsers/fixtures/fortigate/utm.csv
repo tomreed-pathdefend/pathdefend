@@ -1,0 +1,7 @@
+date,time,devname,devid,vd,srcip,srcport,srcintf,dstip,dstport,dstintf,sessionid,proto,action,policyid,attack,catdesc,severity,service,ref,msg,cve
+2024-01-10,09:05:00,FGT-001,FG1K0A0000000001,root,198.51.100.1,56000,wan1,10.0.1.5,8080,internal,2001,TCP,reset,10,Apache.Log4j.Remote.Code.Execution,exploit,critical,HTTP,https://nvd.nist.gov/vuln/detail/CVE-2021-44228,Log4j exploit attempt detected,CVE-2021-44228
+2024-01-10,09:05:01,FGT-001,FG1K0A0000000001,root,198.51.100.2,56001,wan1,10.0.1.6,22,internal,2002,TCP,block,10,SSH.Brute.Force,brute-force,high,SSH,,,SSH brute force from external IP,
+2024-01-10,09:05:02,FGT-001,FG1K0A0000000001,root,10.0.1.7,56002,internal,8.8.8.8,53,wan1,2003,UDP,allow,10,DNS.C2.Beacon,botnet,high,DNS,,,Suspicious DNS beaconing to external server,
+2024-01-10,09:05:03,FGT-001,FG1K0A0000000001,root,198.51.100.3,56003,wan1,10.0.2.10,80,dmz,2004,TCP,alert,5,Network.Scan.Detected,scan,medium,HTTP,,,Port scan from external host,
+2024-01-10,09:05:04,FGT-001,FG1K0A0000000001,root,10.0.1.8,56004,internal,203.0.113.5,21,wan1,2005,TCP,alert,10,FTP.Data.Exfiltration,exfiltration,high,FTP,,,Possible data exfiltration via FTP,
+2024-01-10,09:05:05,FGT-001,FG1K0A0000000001,root,198.51.100.4,56005,wan1,10.0.1.9,443,internal,2006,TCP,reset,10,Buffer.Overflow.T1203.Attempt,buffer-overflow,high,HTTPS,,,Buffer overflow exploit detected,

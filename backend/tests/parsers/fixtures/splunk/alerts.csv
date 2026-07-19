@@ -1,0 +1,5 @@
+src,dest,signature,severity,urgency,mitre_technique,rule
+10.0.0.5,10.0.0.10,Credential Dumping Detected,high,,T1003,
+10.0.0.6,10.0.0.11,PowerShell Empire,,high,,Suspicious PowerShell
+10.0.0.7,10.0.0.12,Port Scan,low,low,T1046,Network Scan Rule
+,10.0.0.13,Lateral Movement,critical,,,

@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-05-08", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "dc01.rcn.local", "name": "Windows OLE Remote Code Execution"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-05-08", "sam": "smiller", "src_country": "CN", "result": "failed"}

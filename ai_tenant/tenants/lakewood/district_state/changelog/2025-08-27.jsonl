@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-27", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "dc02.lusd.local", "name": "Windows OLE Remote Code Execution"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-27", "cve": "CVE-2022-41082", "asset_fqdn": "fileserver01.lusd.local"}

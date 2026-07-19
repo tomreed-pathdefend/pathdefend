@@ -1,0 +1,2 @@
+{"type": "CVE_PATCHED", "sim_date": "2026-03-28", "cve": "CVE-2024-38021", "asset_fqdn": "fileserver01.rcn.local"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2026-03-28", "sam": "cmorales", "src_country": "RU", "result": "failed"}

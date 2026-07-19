@@ -1,0 +1,4 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-10", "device_id": "dev-0932", "device_name": "WIN-STAFF-932", "fqdn": "win-staff-932.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-10", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "sis-server.maplewood.edu", "name": "Windows OLE Remote Code Execution"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-10", "device_id": "dev-0932", "device_name": "WIN-STAFF-932", "fqdn": "win-staff-932.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-10", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "sis-server.maplewood.edu", "name": "Windows OLE Remote Code Execution"}

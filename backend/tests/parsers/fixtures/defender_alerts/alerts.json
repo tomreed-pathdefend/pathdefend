@@ -1,0 +1,29 @@
+[
+  {
+    "alertId": "alert-001",
+    "title": "Credential Dumping",
+    "severity": "High",
+    "machineId": "dev-001",
+    "mitreTechniques": ["T1003", "T1003.001"],
+    "category": "CredentialAccess",
+    "detectionSource": "WindowsDefenderAv"
+  },
+  {
+    "alertId": "alert-002",
+    "title": "Suspicious PowerShell",
+    "severity": "Medium",
+    "machineId": "dev-002",
+    "mitreTechniques": ["T1059.001"],
+    "category": "Execution",
+    "detectionSource": "CustomDetection"
+  },
+  {
+    "alertId": "alert-003",
+    "title": "Lateral Movement Detected",
+    "severity": "Critical",
+    "machineId": "dev-003",
+    "mitreTechniques": [],
+    "category": "",
+    "detectionSource": "MicrosoftDefenderForEndpoint"
+  }
+]

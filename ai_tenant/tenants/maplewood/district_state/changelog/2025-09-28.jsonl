@@ -1,0 +1,4 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-09-28", "device_id": "dev-0937", "device_name": "WIN-STAFF-937", "fqdn": "win-staff-937.maplewood.edu"}
+{"type": "CVE_PATCHED", "sim_date": "2025-09-28", "cve": "CVE-2024-26169", "asset_fqdn": "dc02.maplewood.edu"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-09-28", "device_id": "dev-0937", "device_name": "WIN-STAFF-937", "fqdn": "win-staff-937.maplewood.edu"}
+{"type": "CVE_PATCHED", "sim_date": "2025-09-28", "cve": "CVE-2024-38021", "asset_fqdn": "sis-server.maplewood.edu"}

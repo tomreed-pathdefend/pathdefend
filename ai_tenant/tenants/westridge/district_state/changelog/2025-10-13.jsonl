@@ -1,0 +1,1 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-10-13", "cve": "CVE-2024-30080", "cvss": 9.8, "asset_fqdn": "wusd-db01.wusd.local", "name": "Windows MSMQ Remote Code Execution"}

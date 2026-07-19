@@ -1,0 +1,5 @@
+User principal name,Display name,User type,Account enabled,Last sign-in
+alice@contoso.com,Alice Smith,Member,True,2024-01-10T09:00:00
+bob@contoso.com,Bob Jones,Member,True,2024-01-09T15:00:00
+vendor@external.com,Vendor User,Guest,True,2024-01-08T10:00:00
+old@contoso.com,Old Employee,Member,False,2022-06-01T08:00:00

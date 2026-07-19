@@ -1,0 +1,92 @@
+# PathDefend Collector — Configuration
+# Copy this file to config.yaml and fill in your credentials.
+# Full setup instructions: docs/collector-user-manual.md
+
+pathdefend:
+  api_key: "pd_live_xxxxxxxxxxxxxxxxxxxx"   # From PathDefend Settings → API Keys
+  url: "https://api.pathdefend.com"
+  upload_timeout: 300                        # Seconds per file upload (default: 300)
+
+schedule:
+  hour: 2                                    # Run at 2:00 AM local time (0-23)
+  timezone: "America/Los_Angeles"            # IANA timezone string
+
+tools:
+
+  # ── Microsoft Defender for Endpoint ──────────────────────────────────────
+  # Setup: Create an Azure AD app registration with Machine.Read.All permission.
+  # Guide: docs/collector-user-manual.md → Tool 1
+  defender_endpoint:
+    enabled: false
+    tenant_id: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    client_id: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    client_secret: "your-client-secret-value"
+
+  # ── Active Directory ──────────────────────────────────────────────────────
+  # Requires: Windows domain-joined machine. No credentials needed if run as
+  # a domain user — PowerShell uses the machine's existing domain context.
+  # Guide: docs/collector-user-manual.md → Tool 2
+  active_directory:
+    enabled: false
+    server: ""          # Leave blank to use this machine's domain automatically
+    username: ""        # Only needed if running without domain context
+    password: ""
+
+  # ── Tenable.io / Nessus ───────────────────────────────────────────────────
+  # Guide: docs/collector-user-manual.md → Tool 3
+  tenable:
+    enabled: false
+    access_key: "xxxxxxxxxxxxxxxxxxxx"
+    secret_key: "xxxxxxxxxxxxxxxxxxxx"
+    url: "https://cloud.tenable.com"    # Or your on-prem Nessus URL + port
+
+  # ── Cisco Meraki ──────────────────────────────────────────────────────────
+  # Guide: docs/collector-user-manual.md → Tool 4
+  cisco_meraki:
+    enabled: false
+    api_key: "xxxxxxxxxxxxxxxxxxxx"
+    network_id: "N_xxxxxxxxxxxx"        # From Meraki Dashboard URL
+    max_rows: 5000
+
+  # ── Google Workspace / Chrome Management ──────────────────────────────────
+  # Requires: Service account with domain-wide delegation.
+  # Guide: docs/collector-user-manual.md → Tool 5
+  google_workspace:
+    enabled: false
+    service_account_json: "/path/to/service-account.json"
+    admin_email: "admin@yourdistrict.edu"
+    customer_id: "my_customer"          # Keep as "my_customer" for all Google domains
+
+  # ── CrowdStrike Falcon ────────────────────────────────────────────────────
+  # Guide: docs/collector-user-manual.md → Tool 6
+  crowdstrike:
+    enabled: false
+    client_id: "xxxxxxxxxxxxxxxxxxxx"
+    client_secret: "xxxxxxxxxxxxxxxxxxxx"
+    base_url: "https://api.crowdstrike.com"   # EU-1: https://api.eu-1.crowdstrike.com
+
+  # ── FortiGate ─────────────────────────────────────────────────────────────
+  # Requires: Collector machine can reach FortiGate management IP.
+  # Guide: docs/collector-user-manual.md → Tool 7
+  fortigate:
+    enabled: false
+    host: "192.168.1.1"
+    api_token: "xxxxxxxxxxxxxxxxxxxx"
+    verify_ssl: false       # Set true if FortiGate has a trusted CA certificate
+    log_type: "traffic"     # "traffic", "utm", or "both"
+    max_rows: 5000
+
+  # ── SentinelOne ───────────────────────────────────────────────────────────
+  # Guide: docs/collector-user-manual.md → Tool 8
+  sentinelone:
+    enabled: false
+    url: "https://yourdistrict.sentinelone.net"
+    api_token: "xxxxxxxxxxxxxxxxxxxx"
+
+  # ── Qualys VM ─────────────────────────────────────────────────────────────
+  # Guide: docs/collector-user-manual.md → Tool 9
+  qualys:
+    enabled: false
+    url: "https://qualysapi.qualys.com"   # Check your platform in the user manual
+    username: "xxxxxxxxxxxxxxxxxxxx"
+    password: "xxxxxxxxxxxxxxxxxxxx"

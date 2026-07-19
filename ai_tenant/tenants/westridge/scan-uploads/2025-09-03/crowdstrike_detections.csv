@@ -1,0 +1,4 @@
+detection_id,device_id,hostname,tactic,technique,technique_id,severity,local_ip
+perm-T1190-dev-srv-001,dev-srv-001,ADMIN-PORTAL,Exploitation,Exploit Public-Facing Application,T1190,Critical,10.23.0.10
+org-T1486-dev-0740-2025-09-03,dev-0740,WIN-STAFF-740,Impact,Data Encrypted for Impact,T1486,Critical,10.21.3.233
+org-T1083-dev-0046-2025-09-03,dev-0046,WIN-STAFF-046,Discovery,File and Directory Discovery,T1083,Medium,10.21.1.47

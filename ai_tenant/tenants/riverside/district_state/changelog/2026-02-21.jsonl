@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-02-21", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "sis-server.rcn.local", "name": "PAN-OS Command Injection"}
+{"type": "USER_DISABLED", "sim_date": "2026-02-21", "sam": "nnelson", "display": "Nicholas Nelson", "reason": "offboarding"}

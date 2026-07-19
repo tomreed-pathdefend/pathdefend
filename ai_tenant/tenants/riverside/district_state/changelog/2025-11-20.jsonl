@@ -1,0 +1,1 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-11-20", "cve": "CVE-2023-44487", "cvss": 7.5, "asset_fqdn": "fileserver01.rcn.local", "name": "HTTP/2 Rapid Reset Attack"}

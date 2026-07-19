@@ -1,0 +1,4 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-27", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "dc02.maplewood.edu", "name": "Windows OLE Remote Code Execution"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-27", "cve": "CVE-2022-41082", "asset_fqdn": "db01.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-27", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "dc02.maplewood.edu", "name": "Windows OLE Remote Code Execution"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-27", "cve": "CVE-2022-41082", "asset_fqdn": "db01.maplewood.edu"}

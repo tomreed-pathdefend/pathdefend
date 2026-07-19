@@ -1,0 +1,16 @@
+UDID,Serial Number,Computer Name,Operating System,OS Version,Last Check-in,Managed,Department,Building,Site
+AAAA-0001,C02X1111ABC1,mac-eng-01,macOS,13.6.1,2026-06-27 08:00:00,true,Engineering,HQ,Main
+AAAA-0002,C02X2222ABC2,mac-eng-02,macOS,13.6.1,2026-06-27 08:01:00,true,Engineering,HQ,Main
+AAAA-0003,C02X3333ABC3,mac-hr-01,macOS,14.0.0,2026-06-26 17:30:00,true,HR,Annex,Main
+AAAA-0004,C02X4444ABC4,mac-fin-01,macOS,13.6.1,2026-06-27 09:00:00,true,Finance,HQ,Main
+AAAA-0005,C02X5555ABC5,mac-fin-02,macOS,14.1.0,2026-06-27 09:05:00,true,Finance,HQ,Main
+AAAA-0006,C02X6666ABC6,mac-ops-01,macOS,13.5.2,2026-06-25 14:00:00,true,Operations,Annex,Main
+AAAA-0007,C02X7777ABC7,mac-ops-02,macOS,13.5.2,2026-06-25 14:30:00,true,Operations,Annex,Main
+AAAA-0008,C02X8888ABC8,mac-it-01,macOS,14.2.0,2026-06-27 07:45:00,true,IT,HQ,Main
+AAAA-0009,C02X9999ABC9,mac-sales-01,macOS,14.0.0,2026-06-27 10:00:00,true,Sales,HQ,Main
+AAAA-0010,C02XAAAAABCA,mac-sales-02,macOS,14.0.0,2026-06-27 10:05:00,true,Sales,HQ,Main
+AAAA-0011,C02XBBBBABCB,mac-unmanaged-01,macOS,12.7.0,2026-05-01 10:00:00,false,Engineering,HQ,Main
+AAAA-0012,C02XCCCCABCC,mac-unmanaged-02,macOS,12.6.0,2026-04-15 08:00:00,false,Unknown,,
+AAAA-0013,BBBB-WIN-001,win-dev-01,Windows 10,10.0.19045,2026-06-27 08:30:00,true,Engineering,HQ,Main
+AAAA-0014,BBBB-WIN-002,win-dev-02,Windows 11,10.0.22621,2026-06-27 08:35:00,true,IT,HQ,Main
+AAAA-0001,C02X1111ABC1,mac-eng-01-dup,macOS,13.6.1,2026-06-27 08:00:00,true,Engineering,HQ,Main

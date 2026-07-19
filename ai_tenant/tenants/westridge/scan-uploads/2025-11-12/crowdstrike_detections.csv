@@ -1,0 +1,5 @@
+detection_id,device_id,hostname,tactic,technique,technique_id,severity,local_ip
+perm-T1190-dev-srv-001,dev-srv-001,ADMIN-PORTAL,Exploitation,Exploit Public-Facing Application,T1190,Critical,10.23.0.10
+org-T1486-dev-0739-2025-11-12,dev-0739,WIN-STAFF-739,Impact,Data Encrypted for Impact,T1486,Critical,10.21.3.232
+org-T1078-dev-0716-2025-11-12,dev-0716,WIN-STAFF-716,CredentialAccess,Valid Accounts,T1078,High,10.21.3.209
+org-T1566.001-dev-0730-2025-11-12,dev-0730,WIN-STAFF-730,InitialAccess,Spearphishing Attachment,T1566.001,High,10.21.3.223

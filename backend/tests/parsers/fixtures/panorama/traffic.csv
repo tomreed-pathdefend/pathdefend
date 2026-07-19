@@ -1,0 +1,10 @@
+Receive Time,Serial #,Type,Source address,Destination address,Application,Source Zone,Destination Zone,Rule,Action,Bytes Sent,Bytes Received,Packets,Session ID,Source Port,Destination Port,Protocol,Elapsed Time,Flags
+2024-01-10 09:00:01,0123456789,TRAFFIC,10.0.1.5,10.0.2.10,ssh,trust,dmz,allow-internal,allow,4096,2048,10,1001,54321,22,TCP,30,0x400000
+2024-01-10 09:00:02,0123456789,TRAFFIC,10.0.1.6,10.0.2.11,rdp,trust,dmz,allow-internal,allow,8192,4096,20,1002,49152,3389,TCP,120,0x400000
+2024-01-10 09:00:03,0123456789,TRAFFIC,10.0.1.7,10.0.2.12,smb,trust,trust,allow-internal,allow,1024,512,5,1003,49153,445,TCP,10,0x400000
+2024-01-10 09:00:04,0123456789,TRAFFIC,10.0.1.8,10.0.2.13,mssql,trust,trust,allow-db,allow,2048,1024,8,1004,49154,1433,TCP,5,0x400000
+2024-01-10 09:00:05,0123456789,TRAFFIC,10.0.0.1,10.0.1.5,web-browsing,untrust,trust,allow-internet,allow,512,256,3,1005,56789,80,TCP,2,0x0
+2024-01-10 09:00:06,0123456789,TRAFFIC,10.0.1.9,10.0.2.14,ssl,trust,dmz,allow-internal,deny,0,0,1,1006,49155,443,TCP,0,0x0
+2024-01-10 09:01:00,0123456789,TRAFFIC,10.0.1.5,10.0.2.10,ssh,trust,dmz,allow-internal,allow,1024,512,5,1007,54322,22,TCP,15,0x400000
+2024-01-10 09:01:01,0123456789,TRAFFIC,10.0.1.10,10.0.2.15,kerberos,trust,trust,allow-auth,allow,256,128,2,1008,49156,88,TCP,1,0x0
+2024-01-10 09:01:02,0123456789,TRAFFIC,10.0.1.11,10.0.2.16,ldap,trust,trust,allow-auth,allow,512,256,3,1009,49157,389,TCP,2,0x0

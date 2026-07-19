@@ -1,0 +1,4 @@
+incident_id,incident_name,creation_time,description,severity,status,alert_count,hosts,mitre_techniques_ids,mitre_tactics_ids
+inc-001,Credential Access Campaign,2024-01-10T08:00:00,Multiple credential dumping alerts,high,active,5,"xdr-001,xdr-003",T1003,TA0006
+inc-002,Web Server Compromise,2024-01-10T08:30:00,Reverse shell on web server,critical,active,2,xdr-002,T1059.004,TA0002
+inc-003,Isolated Incident,2024-01-10T09:00:00,No hosts identified,medium,new,1,,,

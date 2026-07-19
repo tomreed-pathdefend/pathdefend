@@ -1,0 +1,3 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-03-22", "device_id": "dev-0959", "device_name": "WIN-STAFF-959", "fqdn": "win-staff-959.maplewood.edu"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-03-22", "cve": "CVE-2024-1709", "cvss": 10.0, "asset_fqdn": "dc01.maplewood.edu", "name": "ConnectWise ScreenConnect Auth Bypass"}
+{"type": "USER_ONBOARDED", "sim_date": "2026-03-22", "sam": "jrogers", "display": "Jeffrey Rogers"}

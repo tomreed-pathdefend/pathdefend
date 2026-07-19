@@ -1,0 +1,1 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-23", "cve": "CVE-2024-38021", "cvss": 8.8, "asset_fqdn": "dc01.lusd.local", "name": "Microsoft Outlook RCE"}

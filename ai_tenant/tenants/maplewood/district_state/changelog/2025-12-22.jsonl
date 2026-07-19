@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-12-22", "cve": "CVE-2024-38021", "cvss": 8.8, "asset_fqdn": "dc02.maplewood.edu", "name": "Microsoft Outlook RCE"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2025-12-22", "sam": "kramirez", "src_country": "BR", "result": "failed"}

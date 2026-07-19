@@ -1,0 +1,19 @@
+TimeCreated,EventId,SubjectUserName,TargetUserName,TargetDomainName,IpAddress,WorkstationName,ComputerName,LogonType,AuthenticationPackage
+2024-01-15 08:12:34,4624,svc_backup,jsmith,CORP,10.0.1.50,WS-SALES-01,DC01,3,Kerberos
+2024-01-15 08:15:11,4624,jsmith,svc_backup,CORP,10.0.1.51,WS-HR-01,SQL-PROD-01,3,Kerberos
+2024-01-15 08:22:09,4624,mjones,mjones,CORP,10.0.2.10,WS-DEV-01,APP-SRV-02,3,Kerberos
+2024-01-15 08:35:47,4624,administrator,administrator,CORP,10.0.2.20,WS-IT-01,FILE-SRV-01,3,Kerberos
+2024-01-15 09:01:22,4624,bwilson,bwilson,CORP,10.0.3.15,WS-FIN-01,EXC-SRV-01,3,Kerberos
+2024-01-15 09:10:05,4648,svc_deploy,svc_deploy,CORP,10.0.3.30,WS-OPS-01,WEB-SRV-01,3,Kerberos
+2024-01-15 09:20:44,4624,jsmith,jsmith,CORP,10.0.1.50,WS-SALES-01,DC01,10,Negotiate
+2024-01-15 09:25:18,4624,mjones,mjones,CORP,10.0.2.10,WS-DEV-01,APP-SRV-02,10,Negotiate
+2024-01-15 09:30:33,4624,bwilson,bwilson,CORP,10.0.3.15,WS-FIN-01,SQL-PROD-01,10,Negotiate
+2024-01-15 09:45:52,4648,administrator,administrator,CORP,10.0.2.20,WS-IT-01,FILE-SRV-01,10,Negotiate
+2024-01-15 10:00:01,4624,localuser,localuser,CORP,10.0.1.60,WS-MKT-01,WS-MKT-01,2,NTLM
+2024-01-15 10:05:17,4624,console_user,console_user,CORP,10.0.4.10,WS-EXEC-01,WS-EXEC-01,2,NTLM
+2024-01-15 10:10:23,4625,hacker,Administrator,CORP,10.0.9.99,UNKNOWN-PC,DC01,3,Kerberos
+2024-01-15 10:11:44,4625,hacker,jsmith,CORP,10.0.9.99,UNKNOWN-PC,SQL-PROD-01,10,NTLM
+2024-01-15 10:20:00,4624,svc_backup,jsmith,CORP,10.0.1.50,WS-SALES-01,DC01,3,Kerberos
+2024-01-15 10:21:00,4624,jsmith,svc_backup,CORP,10.0.1.51,WS-HR-01,SQL-PROD-01,3,Kerberos
+2024-01-15 11:00:00,4624,rturner,rturner,CORP,-,WS-REMOTE-01,APP-SRV-02,3,Kerberos
+2024-01-15 11:05:00,4624,nologin,nologin,CORP,-,-,FILE-SRV-01,3,Kerberos

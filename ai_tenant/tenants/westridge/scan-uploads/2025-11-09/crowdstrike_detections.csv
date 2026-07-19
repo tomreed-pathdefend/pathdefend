@@ -1,0 +1,5 @@
+detection_id,device_id,hostname,tactic,technique,technique_id,severity,local_ip
+perm-T1190-dev-srv-001,dev-srv-001,ADMIN-PORTAL,Exploitation,Exploit Public-Facing Application,T1190,Critical,10.23.0.10
+org-T1021.001-dev-0537-2025-11-09,dev-0537,WIN-STAFF-537,LateralMovement,Remote Services: RDP,T1021.001,Medium,10.21.3.30
+org-T1059.001-dev-0152-2025-11-09,dev-0152,WIN-STAFF-152,Execution,Command and Scripting: PowerShell,T1059.001,High,10.21.1.153
+org-T1078-dev-0249-2025-11-09,dev-0249,WIN-STAFF-249,CredentialAccess,Valid Accounts,T1078,High,10.21.1.250

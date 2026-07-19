@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2025-11-06", "cve": "CVE-2024-26169", "cvss": 7.8, "asset_fqdn": "wusd-db01.wusd.local", "name": "Windows Error Reporting Elevation of Privilege"}
+{"type": "LOGIN_SUSPICIOUS", "sim_date": "2025-11-06", "sam": "kharris", "src_country": "RU", "result": "failed"}

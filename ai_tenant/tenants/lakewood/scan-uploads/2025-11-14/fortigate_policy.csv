@@ -1,0 +1,13 @@
+policyid,name,srcaddr,dstaddr,service,action,status
+1,DMZ-to-Server-SSH,10.3.0.0/24,10.4.0.0/24,SSH,accept,enable
+2,DMZ-to-Server-HTTPS,10.3.0.0/24,10.4.0.0/24,HTTPS,accept,enable
+3,DMZ-to-Server-LDAP,10.3.0.0/24,10.4.0.0/24,LDAP,accept,enable
+4,DMZ-to-Server-Kerberos,10.3.0.0/24,10.4.0.0/24,Kerberos,accept,enable
+5,Staff-to-Server-SSH,10.1.0.0/16,10.4.0.0/24,SSH,accept,enable
+6,Staff-to-Server-RDP,10.1.0.0/16,10.4.0.0/24,RDP,accept,enable
+7,Staff-to-Server-HTTPS,10.1.0.0/16,10.4.0.0/24,HTTPS,accept,enable
+8,Staff-to-Server-LDAP,10.1.0.0/16,10.4.0.0/24,LDAP,accept,enable
+9,Staff-to-Server-Kerberos,10.1.0.0/16,10.4.0.0/24,Kerberos,accept,enable
+10,Staff-to-Server-MSSQL,10.1.0.0/16,10.4.0.0/24,MSSQL,accept,enable
+11,Student-to-Server-SMB,10.2.0.0/16,10.4.0.0/24,SMB,accept,enable
+12,Deny-All,all,all,ALL,deny,enable

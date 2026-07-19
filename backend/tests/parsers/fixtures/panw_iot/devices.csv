@@ -1,0 +1,17 @@
+DeviceID,Hostname,IP Address,MAC Address,Category,Profile,Vendor,OS,OS Version,Risk Score,Zone,Site,Firmware Version
+AA:BB:CC:11:22:33,camera-lobby-01,10.10.1.101,AA:BB:CC:11:22:33,Camera,IP Camera,Hikvision,,2.3.5,82,DMZ,HQ,2.3.5-build190401
+AA:BB:CC:11:22:34,camera-lobby-02,10.10.1.102,AA:BB:CC:11:22:34,Camera,IP Camera,Dahua,,2.1.0,78,DMZ,HQ,2.1.0-build200101
+AA:BB:CC:22:33:44,plc-line-01,10.20.1.10,AA:BB:CC:22:33:44,PLC,Programmable Logic Controller,Siemens,,S7-1200,91,OT Network,Plant A,
+AA:BB:CC:22:33:45,plc-line-02,10.20.1.11,AA:BB:CC:22:33:45,OT,Industrial Controller,Allen Bradley,,ControlLogix,88,OT Network,Plant A,
+AA:BB:CC:22:33:46,hmi-line-01,10.20.1.20,AA:BB:CC:22:33:46,HMI,Human Machine Interface,Wonderware,Windows,Windows 7,85,OT Network,Plant A,
+AA:BB:CC:33:44:55,printer-hr-01,10.30.1.50,AA:BB:CC:33:44:55,Printer,Laser Printer,HP,,4.4.0,15,Corp,HQ,
+AA:BB:CC:33:44:56,printer-finance-01,10.30.1.51,AA:BB:CC:33:44:56,Printer,Laser Printer,Xerox,,53.61.75,22,Corp,HQ,
+AA:BB:CC:44:55:66,voip-reception,10.10.2.30,AA:BB:CC:44:55:66,VoIP,IP Phone,Cisco,,12.1,10,Corp,HQ,
+AA:BB:CC:44:55:67,voip-exec,10.10.2.31,AA:BB:CC:44:55:67,VoIP,IP Phone,Polycom,,5.9.3,12,Corp,HQ,
+AA:BB:CC:55:66:77,router-core-01,10.0.0.1,AA:BB:CC:55:66:77,Router,Core Router,Cisco,IOS XE,17.3.1,45,Core,HQ,
+AA:BB:CC:55:66:78,switch-dist-01,10.0.0.2,AA:BB:CC:55:66:78,Switch,Distribution Switch,Cisco,IOS,15.2(7),30,Core,HQ,
+AA:BB:CC:66:77:88,ap-floor2-01,10.0.1.5,AA:BB:CC:66:77:88,Access Point,Wireless AP,Aruba,,8.8.0,18,Wireless,HQ,
+AA:BB:CC:66:77:89,ap-floor3-01,10.0.1.6,AA:BB:CC:66:77:89,Access Point,Wireless AP,Aruba,,8.8.0,18,Wireless,HQ,
+AA:BB:CC:77:88:99,bms-hvac-01,10.20.2.10,AA:BB:CC:77:88:99,Building,BACnet Controller,Honeywell,,4.2,60,Building,HQ,
+AA:BB:CC:77:88:9A,medical-infusion-01,10.40.1.5,AA:BB:CC:77:88:9A,Medical,Infusion Pump,BD,,1.6.3,72,MedNet,Clinic,
+AA:BB:CC:11:22:33,camera-lobby-01,10.10.1.101,AA:BB:CC:11:22:33,Camera,IP Camera,Hikvision,,2.3.5,82,DMZ,HQ,2.3.5-build190401

@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-07-28", "device_id": "dev-1164", "device_name": "WIN-STAFF-1164", "fqdn": "win-staff-1164.lusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-07-28", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "dc01.lusd.local", "name": "Windows OLE Remote Code Execution"}

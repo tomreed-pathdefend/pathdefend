@@ -1,0 +1,1 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-03-19", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "fileserver01.rcn.local", "name": "PAN-OS Command Injection"}

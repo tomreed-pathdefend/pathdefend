@@ -1,0 +1,6 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-28", "device_id": "dev-0734", "device_name": "WIN-STAFF-734", "fqdn": "win-staff-734.rcn.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-28", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "sis-server.rcn.local", "name": "PAN-OS Command Injection"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-28", "cve": "CVE-2023-44487", "asset_fqdn": "fileserver01.rcn.local"}
+{"type": "DEVICE_ENROLLED", "sim_date": "2025-08-28", "device_id": "dev-0734", "device_name": "WIN-STAFF-734", "fqdn": "win-staff-734.rcn.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2025-08-28", "cve": "CVE-2024-3400", "cvss": 10.0, "asset_fqdn": "sis-server.rcn.local", "name": "PAN-OS Command Injection"}
+{"type": "CVE_PATCHED", "sim_date": "2025-08-28", "cve": "CVE-2023-44487", "asset_fqdn": "dc01.rcn.local"}

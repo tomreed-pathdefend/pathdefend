@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-07-18", "device_id": "dev-1162", "device_name": "WIN-STAFF-1162", "fqdn": "win-staff-1162.lusd.local"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-07-18", "cve": "CVE-2024-38021", "cvss": 8.8, "asset_fqdn": "dc02.lusd.local", "name": "Microsoft Outlook RCE"}

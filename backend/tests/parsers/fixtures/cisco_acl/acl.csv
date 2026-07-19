@@ -1,0 +1,8 @@
+ACL Name,Action,Protocol,Source,Source Wildcard,Destination,Destination Wildcard,Port
+OUTSIDE_IN,permit,tcp,10.1.0.0,0.0.0.255,10.2.0.0,0.0.0.255,22
+OUTSIDE_IN,permit,tcp,10.1.0.0,0.0.0.255,10.2.0.0,0.0.0.255,3389
+OUTSIDE_IN,permit,tcp,10.1.0.0,0.0.0.255,10.2.0.20,0.0.0.0,1433
+OUTSIDE_IN,permit,tcp,10.1.0.0,0.0.0.255,10.2.0.0,0.0.0.255,445
+OUTSIDE_IN,permit,tcp,10.1.0.0,0.0.0.255,10.2.0.1,0.0.0.0,389
+OUTSIDE_IN,deny,ip,any,,any,,
+OUTSIDE_IN,permit,tcp,10.1.0.0,0.0.0.255,10.2.0.0,0.0.0.255,22

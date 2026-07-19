@@ -1,0 +1,227 @@
+{
+  "tenant_id": "0ccc1f1b-f5df-4287-a2a1-fff4dc7b0b37",
+  "tenant_name": "Lakewood Unified School District",
+  "it_admin_email": "jsmith@lusd.local",
+  "cto_email": "msantos@lusd.local",
+  "domain": "lusd.local",
+  "student_domain": "lusd.edu",
+  "network_zones": {
+    "staff": "10.1",
+    "student": "10.2",
+    "dmz": "10.3",
+    "server": "10.4",
+    "iot": "10.5",
+    "mgmt": "10.0"
+  },
+  "initial_counts": {
+    "windows_endpoints": 580,
+    "chromebooks": 1400,
+    "staff_users": 420
+  },
+  "tool_stack": [
+    "defender_endpoint",
+    "tenable",
+    "active_directory",
+    "cisco_meraki",
+    "defender_vuln",
+    "defender_alerts",
+    "chrome_management",
+    "fortigate_policy"
+  ],
+  "expected_attack_paths": [
+    "AP-K12-001",
+    "AP-K12-002",
+    "AP-K12-003",
+    "AP-K12-005",
+    "AP-K12-006",
+    "AP-K12-008"
+  ],
+  "permanent_servers": [
+    {
+      "id": "dev-srv-001",
+      "name": "sis-server",
+      "fqdn": "sis-server.lusd.local",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "SIS",
+      "public_ip": "203.0.113.10",
+      "internal_ip": "10.3.0.10",
+      "zone": "DMZ",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-002",
+      "name": "dc01",
+      "fqdn": "dc01.lusd.local",
+      "os": "Windows Server 2022 Datacenter",
+      "os_version": "10.0 (20348)",
+      "role": "Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.4.0.10",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-003",
+      "name": "dc02",
+      "fqdn": "dc02.lusd.local",
+      "os": "Windows Server 2022 Datacenter",
+      "os_version": "10.0 (20348)",
+      "role": "Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.4.0.11",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-004",
+      "name": "fileserver01",
+      "fqdn": "fileserver01.lusd.local",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "File Server",
+      "public_ip": "",
+      "internal_ip": "10.4.0.20",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-005",
+      "name": "db01",
+      "fqdn": "db01.lusd.local",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "Database Server",
+      "public_ip": "",
+      "internal_ip": "10.4.0.30",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-006",
+      "name": "mail",
+      "fqdn": "mail.lusd.local",
+      "os": "Windows Server 2019 Standard",
+      "os_version": "10.0 (17763)",
+      "role": "Mail Server",
+      "public_ip": "",
+      "internal_ip": "10.4.0.50",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    }
+  ],
+  "permanent_vulnerabilities": [
+    {
+      "cve": "CVE-2023-46604",
+      "cvss": 9.8,
+      "risk": "Critical",
+      "asset_fqdn": "sis-server.lusd.local",
+      "port": 61616,
+      "name": "Apache ActiveMQ Remote Code Execution",
+      "plugin_id": 184720,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2021-34527",
+      "cvss": 8.8,
+      "risk": "High",
+      "asset_fqdn": "dc01.lusd.local",
+      "port": 445,
+      "name": "Windows Print Spooler Remote Code Execution (PrintNightmare)",
+      "plugin_id": 151327,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2023-23397",
+      "cvss": 9.8,
+      "risk": "Critical",
+      "asset_fqdn": "WIN-STAFF-042",
+      "port": 445,
+      "name": "Microsoft Outlook NTLM Hash Disclosure",
+      "plugin_id": 172741,
+      "permanent": true
+    }
+  ],
+  "permanent_users": [
+    {
+      "sam": "jsmith",
+      "display": "John Smith",
+      "email": "jsmith@lusd.edu",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "IT-Staff",
+        "Staff"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "mrodriguez",
+      "display": "Maria Rodriguez",
+      "email": "mrodriguez@lusd.edu",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "IT-Staff",
+        "Staff"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "vendor.ps",
+      "display": "PowerSchool Support",
+      "email": "support@powerschool.com",
+      "enabled": true,
+      "groups": [
+        "Vendors",
+        "Domain Users"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "svc.backup",
+      "display": "Backup Service Account",
+      "email": "svc.backup@lusd.local",
+      "enabled": true,
+      "groups": [
+        "Domain Admins",
+        "Service-Accounts"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "svc.sis",
+      "display": "SIS Service Account",
+      "email": "svc.sis@lusd.local",
+      "enabled": true,
+      "groups": [
+        "Service-Accounts",
+        "Domain Users"
+      ],
+      "permanent": true
+    },
+    {
+      "sam": "msantos",
+      "display": "Dr. Maria Santos",
+      "email": "msantos@lusd.edu",
+      "enabled": true,
+      "groups": [
+        "District-Leadership",
+        "Staff"
+      ],
+      "permanent": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+IP,DNS,QID,Title,Severity,CVE ID,CVSS,Category
+10.0.0.5,server1.corp,90882,TLS 1.0 Detected,3,CVE-2021-3449,7.5,SSL
+10.0.0.5,server1.corp,370354,Log4Shell,5,"CVE-2021-44228,CVE-2021-45046",10.0,Java
+10.0.0.6,,12345,Missing Patch,2,N/A,3.1,Windows
+10.0.0.7,server2.corp,99999,Critical RCE,5,CVE-2023-1234,9.8,Web actively exploited

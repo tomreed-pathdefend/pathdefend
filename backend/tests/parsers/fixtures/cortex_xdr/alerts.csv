@@ -1,0 +1,6 @@
+alert_id,detection_timestamp,endpoint_id,endpoint_name,description,category,severity,action,mitre_technique_id,mitre_technique_name,mitre_tactic_name
+alrt-001,2024-01-10T09:15:00,xdr-001,WIN-LAPTOP-01,Credential dumping via LSASS,Credential Access,high,DETECTED,T1003,OS Credential Dumping,TA0006
+alrt-002,2024-01-10T09:20:00,xdr-002,LIN-WEBSERVER,Reverse shell spawned,Execution,critical,BLOCKED,T1059.004,Unix Shell,TA0002
+alrt-003,2024-01-10T09:25:00,xdr-003,WIN-ISOLATED,Lateral movement via SMB,Lateral Movement,high,DETECTED,T1021.002,SMB/Windows Admin Shares,TA0008
+alrt-004,2024-01-10T09:30:00,,WIN-NO-ID,Suspicious process no endpoint id,Discovery,medium,DETECTED,T1057,Process Discovery,TA0007
+alrt-005,2024-01-10T09:35:00,xdr-005,WIN-LOST,No technique detected,Defense Evasion,low,DETECTED,,,

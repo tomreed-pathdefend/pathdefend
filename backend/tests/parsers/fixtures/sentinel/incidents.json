@@ -1,0 +1,36 @@
+{
+  "value": [
+    {
+      "id": "inc-001",
+      "displayName": "Brute Force Attack",
+      "severity": "High",
+      "status": "Active",
+      "tactics": ["CredentialAccess"],
+      "techniques": ["T1110"],
+      "entities": [
+        {"kind": "Host", "properties": {"hostName": "WIN-SERVER-01"}},
+        {"kind": "IP", "properties": {"address": "10.0.0.5"}}
+      ]
+    },
+    {
+      "id": "inc-002",
+      "displayName": "Suspicious Process",
+      "severity": "Medium",
+      "status": "New",
+      "tactics": ["Execution"],
+      "techniques": [],
+      "entities": [
+        {"kind": "IP", "properties": {"address": "10.0.0.6"}}
+      ]
+    },
+    {
+      "id": "inc-003",
+      "displayName": "Exfiltration Attempt",
+      "severity": "Critical",
+      "status": "Active",
+      "tactics": [],
+      "techniques": ["T1041"],
+      "entities": []
+    }
+  ]
+}

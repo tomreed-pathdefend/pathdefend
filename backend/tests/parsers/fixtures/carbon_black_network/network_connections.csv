@@ -1,0 +1,17 @@
+device_id,device_name,remote_ip,remote_port,local_ip,local_port,proto,direction,process_name,timestamp
+cb-dev-001,CB-HOST-01,10.0.1.20,22,10.0.1.5,54321,TCP,outbound,ssh,2024-01-15T08:00:00Z
+cb-dev-001,CB-HOST-01,10.0.1.30,443,10.0.1.5,54322,TCP,outbound,chrome,2024-01-15T08:01:00Z
+cb-dev-002,CB-HOST-02,10.0.2.10,3389,10.0.2.5,54323,TCP,outbound,mstsc,2024-01-15T08:02:00Z
+cb-dev-002,CB-HOST-02,10.0.2.20,445,10.0.2.5,54324,TCP,outbound,explorer,2024-01-15T08:03:00Z
+cb-dev-003,CB-HOST-03,10.0.3.10,1433,10.0.3.5,54325,TCP,outbound,sqlcmd,2024-01-15T08:04:00Z
+cb-dev-003,CB-HOST-03,10.0.3.20,3306,10.0.3.5,54326,TCP,outbound,mysql,2024-01-15T08:05:00Z
+cb-dev-004,CB-HOST-04,10.0.4.10,80,10.0.4.5,54327,TCP,outbound,curl,2024-01-15T08:06:00Z
+cb-dev-004,CB-HOST-04,10.0.4.20,88,10.0.4.5,54328,TCP,outbound,lsass,2024-01-15T08:07:00Z
+cb-dev-005,CB-HOST-05,10.0.5.10,22,10.0.5.5,22,TCP,inbound,sshd,2024-01-15T08:08:00Z
+cb-dev-005,CB-HOST-05,10.0.5.20,443,10.0.5.5,443,TCP,inbound,nginx,2024-01-15T08:09:00Z
+cb-dev-006,CB-HOST-06,10.0.6.10,3389,10.0.6.5,3389,TCP,inbound,TermService,2024-01-15T08:10:00Z
+cb-dev-006,CB-HOST-06,10.0.6.20,5432,10.0.6.5,5432,TCP,inbound,postgres,2024-01-15T08:11:00Z
+cb-dev-007,CB-HOST-07,,80,10.0.7.5,54329,TCP,outbound,curl,2024-01-15T08:12:00Z
+cb-dev-008,CB-HOST-08,,443,10.0.8.5,54330,TCP,outbound,chrome,2024-01-15T08:13:00Z
+cb-dev-009,CB-HOST-09,0.0.0.0,22,10.0.9.5,54331,TCP,outbound,ssh,2024-01-15T08:14:00Z
+cb-dev-001,CB-HOST-01,10.0.1.20,22,10.0.1.5,54332,TCP,outbound,ssh,2024-01-15T08:15:00Z
