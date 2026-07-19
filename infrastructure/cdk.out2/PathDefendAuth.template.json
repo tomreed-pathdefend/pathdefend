@@ -1,0 +1,211 @@
+{
+ "Resources": {
+  "PathDefendUserPool46E2FFC3": {
+   "Type": "AWS::Cognito::UserPool",
+   "Properties": {
+    "AccountRecoverySetting": {
+     "RecoveryMechanisms": [
+      {
+       "Name": "verified_email",
+       "Priority": 1
+      }
+     ]
+    },
+    "AdminCreateUserConfig": {
+     "AllowAdminCreateUserOnly": false
+    },
+    "AutoVerifiedAttributes": [
+     "email"
+    ],
+    "EmailVerificationMessage": "The verification code to your new account is {####}",
+    "EmailVerificationSubject": "Verify your new account",
+    "EnabledMfas": [
+     "SOFTWARE_TOKEN_MFA"
+    ],
+    "MfaConfiguration": "OPTIONAL",
+    "Policies": {
+     "PasswordPolicy": {
+      "MinimumLength": 12,
+      "RequireLowercase": true,
+      "RequireNumbers": true,
+      "RequireSymbols": true,
+      "RequireUppercase": true
+     }
+    },
+    "Schema": [
+     {
+      "Mutable": true,
+      "Name": "email",
+      "Required": true
+     },
+     {
+      "Mutable": true,
+      "Name": "name",
+      "Required": false
+     },
+     {
+      "AttributeDataType": "String",
+      "Mutable": false,
+      "Name": "tenant_id"
+     },
+     {
+      "AttributeDataType": "String",
+      "Mutable": true,
+      "Name": "role"
+     }
+    ],
+    "SmsVerificationMessage": "The verification code to your new account is {####}",
+    "UserPoolName": "pathdefend-users",
+    "UsernameAttributes": [
+     "email"
+    ],
+    "VerificationMessageTemplate": {
+     "DefaultEmailOption": "CONFIRM_WITH_CODE",
+     "EmailMessage": "The verification code to your new account is {####}",
+     "EmailSubject": "Verify your new account",
+     "SmsMessage": "The verification code to your new account is {####}"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "PathDefendAuth/PathDefendUserPool/Resource"
+   }
+  },
+  "PathDefendWebClient5D2C5E63": {
+   "Type": "AWS::Cognito::UserPoolClient",
+   "Properties": {
+    "AccessTokenValidity": 60,
+    "AllowedOAuthFlows": [
+     "code"
+    ],
+    "AllowedOAuthFlowsUserPoolClient": true,
+    "AllowedOAuthScopes": [
+     "email",
+     "openid",
+     "profile"
+    ],
+    "CallbackURLs": [
+     "https://example.com"
+    ],
+    "ClientName": "pathdefend-web-client",
+    "ExplicitAuthFlows": [
+     "ALLOW_USER_PASSWORD_AUTH",
+     "ALLOW_USER_SRP_AUTH",
+     "ALLOW_REFRESH_TOKEN_AUTH"
+    ],
+    "RefreshTokenValidity": 43200,
+    "SupportedIdentityProviders": [
+     "COGNITO"
+    ],
+    "TokenValidityUnits": {
+     "AccessToken": "minutes",
+     "RefreshToken": "minutes"
+    },
+    "UserPoolId": {
+     "Ref": "PathDefendUserPool46E2FFC3"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendAuth/PathDefendWebClient/Resource"
+   }
+  },
+  "PathDefendDomain9CCAB580": {
+   "Type": "AWS::Cognito::UserPoolDomain",
+   "Properties": {
+    "Domain": "pathdefend-auth",
+    "UserPoolId": {
+     "Ref": "PathDefendUserPool46E2FFC3"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendAuth/PathDefendDomain/Resource"
+   }
+  },
+  "PathDefendResourceServerCF3EA15B": {
+   "Type": "AWS::Cognito::UserPoolResourceServer",
+   "Properties": {
+    "Identifier": "pathdefend-api",
+    "Name": "pathdefend-api",
+    "Scopes": [
+     {
+      "ScopeDescription": "Read access",
+      "ScopeName": "read"
+     },
+     {
+      "ScopeDescription": "Write access",
+      "ScopeName": "write"
+     },
+     {
+      "ScopeDescription": "Admin access",
+      "ScopeName": "admin"
+     }
+    ],
+    "UserPoolId": {
+     "Ref": "PathDefendUserPool46E2FFC3"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendAuth/PathDefendResourceServer/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/32ST2/bMAzFP0t5HByvy4AdfAvSdSgQtEHc9BIMgyLTCRdZ9CQqmWf4uw/+l6ZB0ZNlivrxvSdN4+m32/j2Rp38RGeHiaFtXKei9CFSJ/9L886ScFyvPbols9nUoLTmYGWFmo/oKkimEagg/IKO8gqSGrBQZCARF7CJQAcvXMxEHG2DoIcEPkEERa4ggafl88PT42zRF1LUbLN7pYVdC2Ipe0wEvvCQ5Mr4Flkq70/ssiUb0t3IguwC7U72A93hn0AO72hH4kfGUFzwCZ1WHq/qaVVs2Vx3r8vysrtpNwo+KjMOhwy9OK4gAo8mT2ln1+V3q7YGs7N62tkHOzOkfBvAdURelM2Uyy5DqpsIwpD6oyqwM9b8jOa5HS8jGhdzQ2ilvxv0/pkPaF+UoYykGgJRQfb3hk/d9I47ZDhKbGupK8+aeBbaNGvIx1Mtgh39U0Js55zhD6esvJrQXA6324WUO/T796SEN6rP3l433rHa954N33GhyG5qGB5o/9+KzLrV0mFOf0ctH3D7g2fuCj0HpzFFd0S3qYEytEI5oRs0Xrj8EPyW1DTRspI9289f4y/TeHrz2xNNXLBCBcar/vsf477et4wDAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendAuth/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "PublishOutputFnGetAttPathDefendUserPool46E2FFC3ArnD7ADEFC6": {
+   "Value": {
+    "Fn::GetAtt": [
+     "PathDefendUserPool46E2FFC3",
+     "Arn"
+    ]
+   }
+  },
+  "PublishOutputRefPathDefendUserPool46E2FFC3F3C180E9": {
+   "Value": {
+    "Ref": "PathDefendUserPool46E2FFC3"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

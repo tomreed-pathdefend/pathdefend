@@ -1,0 +1,21 @@
+{
+  "version": "54.0.0",
+  "files": {
+    "e7565111881d6aaa8086c09a34a03f3ff628b1526536034e48cd567cc070b7a5": {
+      "displayName": "PathDefendAuth Template",
+      "source": {
+        "path": "PathDefendAuth.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "419869272877-us-west-2-7bd5024a": {
+          "bucketName": "cdk-hnb659fds-assets-419869272877-us-west-2",
+          "objectKey": "e7565111881d6aaa8086c09a34a03f3ff628b1526536034e48cd567cc070b7a5.json",
+          "region": "us-west-2",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::419869272877:role/cdk-hnb659fds-file-publishing-role-419869272877-us-west-2"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

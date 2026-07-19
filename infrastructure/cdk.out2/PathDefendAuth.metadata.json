@@ -1,0 +1,201 @@
+{
+  "/PathDefendAuth": [
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/PathDefendUserPool": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "accountRecovery": 2,
+        "autoVerify": {
+          "email": true
+        },
+        "customAttributes": "*",
+        "mfa": "OPTIONAL",
+        "mfaSecondFactor": {
+          "otp": true,
+          "sms": false
+        },
+        "passwordPolicy": {
+          "minLength": "*",
+          "requireDigits": true,
+          "requireLowercase": true,
+          "requireSymbols": true,
+          "requireUppercase": true
+        },
+        "removalPolicy": "destroy",
+        "selfSignUpEnabled": true,
+        "signInAliases": {
+          "email": true
+        },
+        "standardAttributes": {},
+        "userPoolName": "*"
+      }
+    }
+  ],
+  "/PathDefendAuth/PathDefendWebClient": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "accessTokenValidity": "*",
+        "authFlows": {
+          "userPassword": true,
+          "userSrp": true
+        },
+        "oAuth": {
+          "flows": {
+            "authorizationCodeGrant": true
+          },
+          "scopes": "*"
+        },
+        "refreshTokenValidity": "*",
+        "userPoolClientName": "*",
+        "userPool": "*"
+      }
+    }
+  ],
+  "/PathDefendAuth/PathDefendDomain": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "cognitoDomain": {
+          "domainPrefix": "*"
+        },
+        "userPool": "*"
+      }
+    }
+  ],
+  "/PathDefendAuth/PathDefendResourceServer": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "identifier": "*",
+        "scopes": "*",
+        "userPool": "*"
+      }
+    }
+  ],
+  "/PathDefendAuth/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/PathDefendUserPool/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PathDefendUserPool46E2FFC3"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/PathDefendWebClient/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PathDefendWebClient5D2C5E63"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/PathDefendDomain/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PathDefendDomain9CCAB580"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/PathDefendResourceServer/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PathDefendResourceServerCF3EA15B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/Publish/Output{\"Fn::GetAtt\":[\"PathDefendUserPool46E2FFC3\",\"Arn\"]}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PublishOutputFnGetAttPathDefendUserPool46E2FFC3ArnD7ADEFC6"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/PathDefendAuth/Publish/Output{\"Ref\":\"PathDefendUserPool46E2FFC3\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PublishOutputRefPathDefendUserPool46E2FFC3F3C180E9"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ]
+}

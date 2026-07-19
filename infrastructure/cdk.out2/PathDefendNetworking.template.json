@@ -1,0 +1,897 @@
+{
+ "Resources": {
+  "PathDefendVPCD9FE8D9B": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "pathdefend-vpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/Resource"
+   }
+  },
+  "PathDefendVPCPublicSubnet1Subnet737D2BCA": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet1/Subnet"
+   }
+  },
+  "PathDefendVPCPublicSubnet1RouteTable5305B38F": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet1/RouteTable"
+   }
+  },
+  "PathDefendVPCPublicSubnet1RouteTableAssociation2E54A0A2": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "PathDefendVPCPublicSubnet1RouteTable5305B38F"
+    },
+    "SubnetId": {
+     "Ref": "PathDefendVPCPublicSubnet1Subnet737D2BCA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "PathDefendVPCPublicSubnet1DefaultRoute1F452A91": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "PathDefendVPCIGW00141878"
+    },
+    "RouteTableId": {
+     "Ref": "PathDefendVPCPublicSubnet1RouteTable5305B38F"
+    }
+   },
+   "DependsOn": [
+    "PathDefendVPCVPCGW15082A34"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "PathDefendVPCPublicSubnet1EIPD0763DA0": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PublicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet1/EIP"
+   }
+  },
+  "PathDefendVPCPublicSubnet1NATGateway4F121781": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "PathDefendVPCPublicSubnet1EIPD0763DA0",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "PathDefendVPCPublicSubnet1Subnet737D2BCA"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PublicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "PathDefendVPCPublicSubnet1DefaultRoute1F452A91",
+    "PathDefendVPCPublicSubnet1RouteTableAssociation2E54A0A2"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet1/NATGateway"
+   }
+  },
+  "PathDefendVPCPublicSubnet2Subnet4EC6F3EA": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet2/Subnet"
+   }
+  },
+  "PathDefendVPCPublicSubnet2RouteTable88F48A4B": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet2/RouteTable"
+   }
+  },
+  "PathDefendVPCPublicSubnet2RouteTableAssociationA3BF8942": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "PathDefendVPCPublicSubnet2RouteTable88F48A4B"
+    },
+    "SubnetId": {
+     "Ref": "PathDefendVPCPublicSubnet2Subnet4EC6F3EA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "PathDefendVPCPublicSubnet2DefaultRoute979FAC39": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "PathDefendVPCIGW00141878"
+    },
+    "RouteTableId": {
+     "Ref": "PathDefendVPCPublicSubnet2RouteTable88F48A4B"
+    }
+   },
+   "DependsOn": [
+    "PathDefendVPCVPCGW15082A34"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "PathDefendVPCPrivateSubnet1SubnetCEE59A20": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2a",
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PrivateSubnet1/Subnet"
+   }
+  },
+  "PathDefendVPCPrivateSubnet1RouteTable7542D832": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PrivateSubnet1/RouteTable"
+   }
+  },
+  "PathDefendVPCPrivateSubnet1RouteTableAssociationDDDD7303": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "PathDefendVPCPrivateSubnet1RouteTable7542D832"
+    },
+    "SubnetId": {
+     "Ref": "PathDefendVPCPrivateSubnet1SubnetCEE59A20"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "PathDefendVPCPrivateSubnet1DefaultRoute3F1BAE65": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "PathDefendVPCPublicSubnet1NATGateway4F121781"
+    },
+    "RouteTableId": {
+     "Ref": "PathDefendVPCPrivateSubnet1RouteTable7542D832"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "PathDefendVPCPrivateSubnet2SubnetAB7827D5": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2b",
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PrivateSubnet2/Subnet"
+   }
+  },
+  "PathDefendVPCPrivateSubnet2RouteTable750D3184": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PrivateSubnet2/RouteTable"
+   }
+  },
+  "PathDefendVPCPrivateSubnet2RouteTableAssociation87CB2525": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "PathDefendVPCPrivateSubnet2RouteTable750D3184"
+    },
+    "SubnetId": {
+     "Ref": "PathDefendVPCPrivateSubnet2SubnetAB7827D5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "PathDefendVPCPrivateSubnet2DefaultRouteD67FC47A": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "PathDefendVPCPublicSubnet1NATGateway4F121781"
+    },
+    "RouteTableId": {
+     "Ref": "PathDefendVPCPrivateSubnet2RouteTable750D3184"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "PathDefendVPCIsolatedSubnet1SubnetC8B4A10D": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2a",
+    "CidrBlock": "10.0.4.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet1/Subnet"
+   }
+  },
+  "PathDefendVPCIsolatedSubnet1RouteTableE8048456": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet1/RouteTable"
+   }
+  },
+  "PathDefendVPCIsolatedSubnet1RouteTableAssociation3B7DEFBF": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "PathDefendVPCIsolatedSubnet1RouteTableE8048456"
+    },
+    "SubnetId": {
+     "Ref": "PathDefendVPCIsolatedSubnet1SubnetC8B4A10D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet1/RouteTableAssociation"
+   }
+  },
+  "PathDefendVPCIsolatedSubnet2Subnet67CC34E5": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-west-2b",
+    "CidrBlock": "10.0.5.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet2/Subnet"
+   }
+  },
+  "PathDefendVPCIsolatedSubnet2RouteTableCD5CDD08": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet2/RouteTable"
+   }
+  },
+  "PathDefendVPCIsolatedSubnet2RouteTableAssociation4A2CF47C": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "PathDefendVPCIsolatedSubnet2RouteTableCD5CDD08"
+    },
+    "SubnetId": {
+     "Ref": "PathDefendVPCIsolatedSubnet2Subnet67CC34E5"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/IsolatedSubnet2/RouteTableAssociation"
+   }
+  },
+  "PathDefendVPCIGW00141878": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "pathdefend-vpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/IGW"
+   }
+  },
+  "PathDefendVPCVPCGW15082A34": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "PathDefendVPCIGW00141878"
+    },
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/VPCGW"
+   }
+  },
+  "PathDefendVPCRestrictDefaultSecurityGroupCustomResource2D7CBFC3": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "PathDefendVPCD9FE8D9B",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": "419869272877"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/PathDefendVPC/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:aws:ec2:us-west-2:419869272877:security-group/",
+             {
+              "Fn::GetAtt": [
+               "PathDefendVPCD9FE8D9B",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-419869272877-us-west-2",
+     "S3Key": "02b51ab524e7bcf8f477de3e71e5f9a72e448301b26ba62e9e75a14f9c55a093.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs24.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.02b51ab524e7bcf8f477de3e71e5f9a72e448301b26ba62e9e75a14f9c55a093",
+    "aws:asset:property": "Code"
+   }
+  },
+  "AlbSGE6D0E5D1": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "ALB security group",
+    "GroupName": "pathdefend-alb-sg",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "HTTPS",
+      "FromPort": 443,
+      "IpProtocol": "tcp",
+      "ToPort": 443
+     },
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "HTTP redirect",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/AlbSG/Resource"
+   }
+  },
+  "BackendSG75CF71F5": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "FastAPI backend security group",
+    "GroupName": "pathdefend-backend-sg",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/BackendSG/Resource"
+   }
+  },
+  "BackendSGfromPathDefendNetworkingAlbSGE12B257680001CC78A7C": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "ALB to backend",
+    "FromPort": 8000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "BackendSG75CF71F5",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "AlbSGE6D0E5D1",
+      "GroupId"
+     ]
+    },
+    "ToPort": 8000
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/BackendSG/from PathDefendNetworkingAlbSGE12B2576:8000"
+   }
+  },
+  "RdsSG7A20FFA2": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "RDS PostgreSQL security group",
+    "GroupName": "pathdefend-rds-sg",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "255.255.255.255/32",
+      "Description": "Disallow all traffic",
+      "FromPort": 252,
+      "IpProtocol": "icmp",
+      "ToPort": 86
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/RdsSG/Resource"
+   }
+  },
+  "RdsSGfromPathDefendNetworkingBackendSGF28A695D5432AD4E704C": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Backend to RDS",
+    "FromPort": 5432,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "RdsSG7A20FFA2",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "BackendSG75CF71F5",
+      "GroupId"
+     ]
+    },
+    "ToPort": 5432
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/RdsSG/from PathDefendNetworkingBackendSGF28A695D:5432"
+   }
+  },
+  "Neo4jSG26427054": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Neo4j graph database security group",
+    "GroupName": "pathdefend-neo4j-sg",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "PathDefendVPCD9FE8D9B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/Neo4jSG/Resource"
+   }
+  },
+  "Neo4jSGfromPathDefendNetworkingBackendSGF28A695D7687095B806A": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Backend to Neo4j Bolt",
+    "FromPort": 7687,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "Neo4jSG26427054",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "BackendSG75CF71F5",
+      "GroupId"
+     ]
+    },
+    "ToPort": 7687
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/Neo4jSG/from PathDefendNetworkingBackendSGF28A695D:7687"
+   }
+  },
+  "Neo4jSGfromPathDefendNetworkingBackendSGF28A695D747431FD882F": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Backend to Neo4j HTTP",
+    "FromPort": 7474,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "Neo4jSG26427054",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "BackendSG75CF71F5",
+      "GroupId"
+     ]
+    },
+    "ToPort": 7474
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/Neo4jSG/from PathDefendNetworkingBackendSGF28A695D:7474"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/+1WTY/TMBD9Levjyg1LkXroLRuhVSTYVu1qD1QVmjjT1NQZB3+klKj/HeWrXVgEWkFRDpxsv8y8eZ6MPDMOxpOb4OYK9nYk0t1IySSolg7EjsPefkQxDqrHQqwqlsOX8KtlU3bNOCNwd+BwD4cesT4hdJGmjcy8ASc1semqYgQ5fmfycChqYO4TJQXjTMjUvAe7a4yO/BceRpbg8CUusdUKHKbPfNaclYW4792Oax5t6HEe8VbWsiFZVQxKkAoSqaQ7fNDUBykLEafdvia+VVrsunMORUsSFzN6B57Elk2d8ciZLMpJ9IM5WCsziotyEqapQWtnFBns8tddbxAqGiFpen/682y6YtdsPRiBw1DRllJbQPVuob3DB0gUnvEzFlqrhWwITsb15m08r5dzsnlX/X+9Mjeg7ABy/mcyhqNkIDKGo+S/jMHJaF6omBwawtP70va/7hQ6B2KbIzm+ROGNdIc7o32xqmqlfRyl9D5UauZdoj2l/cOZohVGFqd4nNmnHOem2zaUmLJa5MIrbAYGARSTkoQt0nIKTYSipuznDU/ys8cuaU3FN3DfkC7Ee+Hb1/YviNgVwb8MeZlL/tambapPYzwDOoIjX6DV3gjkkbdO5/2xGVaaJvvz73OjS5miuQWLPLQW3dJBJik78vnBbTW9ehO8Hgfjq09WypHx5GSOwaJdvwHd5m66RwsAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendNetworking/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "PublishOutputRefPathDefendVPCIsolatedSubnet1SubnetC8B4A10D2E792382": {
+   "Value": {
+    "Ref": "PathDefendVPCIsolatedSubnet1SubnetC8B4A10D"
+   }
+  },
+  "PublishOutputRefPathDefendVPCIsolatedSubnet2Subnet67CC34E5200B8ACB": {
+   "Value": {
+    "Ref": "PathDefendVPCIsolatedSubnet2Subnet67CC34E5"
+   }
+  },
+  "PublishOutputRefPathDefendVPCD9FE8D9B2CD74B30": {
+   "Value": {
+    "Ref": "PathDefendVPCD9FE8D9B"
+   }
+  },
+  "PublishOutputRefPathDefendVPCPrivateSubnet1SubnetCEE59A208863E187": {
+   "Value": {
+    "Ref": "PathDefendVPCPrivateSubnet1SubnetCEE59A20"
+   }
+  },
+  "PublishOutputRefPathDefendVPCPrivateSubnet2SubnetAB7827D55D27DDE5": {
+   "Value": {
+    "Ref": "PathDefendVPCPrivateSubnet2SubnetAB7827D5"
+   }
+  },
+  "PublishOutputRefPathDefendVPCPublicSubnet1Subnet737D2BCA6B75C41B": {
+   "Value": {
+    "Ref": "PathDefendVPCPublicSubnet1Subnet737D2BCA"
+   }
+  },
+  "PublishOutputRefPathDefendVPCPublicSubnet2Subnet4EC6F3EA44A857D8": {
+   "Value": {
+    "Ref": "PathDefendVPCPublicSubnet2Subnet4EC6F3EA"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

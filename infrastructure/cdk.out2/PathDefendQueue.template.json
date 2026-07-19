@@ -1,0 +1,343 @@
+{
+ "Resources": {
+  "ScanJobsDLQCFA3267F": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "MessageRetentionPeriod": 1209600,
+    "QueueName": "pathdefend-scan-jobs-dlq"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/ScanJobsDLQ/Resource"
+   }
+  },
+  "ScanJobsQueueA95A6DD1": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "QueueName": "pathdefend-scan-jobs",
+    "RedrivePolicy": {
+     "deadLetterTargetArn": {
+      "Fn::GetAtt": [
+       "ScanJobsDLQCFA3267F",
+       "Arn"
+      ]
+     },
+     "maxReceiveCount": 3
+    },
+    "VisibilityTimeout": 360
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/ScanJobsQueue/Resource"
+   }
+  },
+  "ScanWorkerSG919475F5": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for scan-worker Lambda",
+    "GroupName": "pathdefend-scan-worker-sg",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Fn::GetStackOutput": {
+      "StackName": "PathDefendNetworking",
+      "Region": "us-west-2",
+      "OutputName": "PublishOutputRefPathDefendVPCD9FE8D9B2CD74B30"
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/ScanWorkerSG/Resource"
+   }
+  },
+  "RDSIngressFromLambda": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "FromPort": 5432,
+    "GroupId": {
+     "Fn::GetStackOutput": {
+      "StackName": "PathDefendData",
+      "Region": "us-west-2",
+      "OutputName": "PublishOutputFnGetAttPathDefendDBSecurityGroupF28F718BGroupId6EBDFF09"
+     }
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "ScanWorkerSG919475F5",
+      "GroupId"
+     ]
+    },
+    "ToPort": 5432
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/RDSIngressFromLambda"
+   }
+  },
+  "ScanWorkerLogs30AD66B8": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/pathdefend/scan-worker",
+    "RetentionInDays": 30
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/ScanWorkerLogs/Resource"
+   }
+  },
+  "ScanWorkerServiceRoleF2D772AD": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/ScanWorker/ServiceRole/Resource"
+   }
+  },
+  "ScanWorkerServiceRoleDefaultPolicy4E050D91": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetStackOutput": {
+         "StackName": "PathDefendData",
+         "Region": "us-west-2",
+         "OutputName": "PublishOutputRefPathDefendDBSecretAttachment849DE92BA7692C75"
+        }
+       }
+      },
+      {
+       "Action": [
+        "sqs:ChangeMessageVisibility",
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes",
+        "sqs:GetQueueUrl",
+        "sqs:ReceiveMessage"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "ScanJobsQueueA95A6DD1",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ScanWorkerServiceRoleDefaultPolicy4E050D91",
+    "Roles": [
+     {
+      "Ref": "ScanWorkerServiceRoleF2D772AD"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/ScanWorker/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "ScanWorkerDCE7FBA2": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "ImageUri": {
+      "Fn::Sub": "419869272877.dkr.ecr.us-west-2.${AWS::URLSuffix}/cdk-hnb659fds-container-assets-419869272877-us-west-2:c33b3414aef62098ccaf0dab4289e78bdc8379dccd83242f01a0b34eb828eff0"
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "DB_SECRET_ARN": {
+       "Fn::GetStackOutput": {
+        "StackName": "PathDefendData",
+        "Region": "us-west-2",
+        "OutputName": "PublishOutputRefPathDefendDBSecretAttachment849DE92BA7692C75"
+       }
+      }
+     }
+    },
+    "FunctionName": "pathdefend-scan-worker",
+    "LoggingConfig": {
+     "LogGroup": {
+      "Ref": "ScanWorkerLogs30AD66B8"
+     }
+    },
+    "MemorySize": 512,
+    "PackageType": "Image",
+    "Role": {
+     "Fn::GetAtt": [
+      "ScanWorkerServiceRoleF2D772AD",
+      "Arn"
+     ]
+    },
+    "Timeout": 300,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "ScanWorkerSG919475F5",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": [
+      {
+       "Fn::GetStackOutput": {
+        "StackName": "PathDefendNetworking",
+        "Region": "us-west-2",
+        "OutputName": "PublishOutputRefPathDefendVPCPrivateSubnet1SubnetCEE59A208863E187"
+       }
+      },
+      {
+       "Fn::GetStackOutput": {
+        "StackName": "PathDefendNetworking",
+        "Region": "us-west-2",
+        "OutputName": "PublishOutputRefPathDefendVPCPrivateSubnet2SubnetAB7827D55D27DDE5"
+       }
+      }
+     ]
+    }
+   },
+   "DependsOn": [
+    "ScanWorkerServiceRoleDefaultPolicy4E050D91",
+    "ScanWorkerServiceRoleF2D772AD"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/ScanWorker/Resource",
+    "aws:asset:path": "asset.c33b3414aef62098ccaf0dab4289e78bdc8379dccd83242f01a0b34eb828eff0",
+    "aws:asset:dockerfile-path": "Dockerfile",
+    "aws:asset:property": "Code.ImageUri"
+   }
+  },
+  "ScanWorkerSqsEventSourcePathDefendQueueScanJobsQueue3FB158D2AA1012E5": {
+   "Type": "AWS::Lambda::EventSourceMapping",
+   "Properties": {
+    "BatchSize": 1,
+    "EventSourceArn": {
+     "Fn::GetAtt": [
+      "ScanJobsQueueA95A6DD1",
+      "Arn"
+     ]
+    },
+    "FunctionName": {
+     "Ref": "ScanWorkerDCE7FBA2"
+    },
+    "ScalingConfig": {
+     "MaximumConcurrency": 5
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/ScanWorker/SqsEventSource:PathDefendQueueScanJobsQueue3FB158D2/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/9VUy27bMBD8lvAYKGrqAD345rhJYSBtXctAD4YRUORa2YYilSVpRyX07wX1cBTYRc89SZzZnX1xOUknn67T6wt+sFdCPl8pzNOQOS6eE36wj8G+2DT88OBhE9hL/H7jJbApu2QJI3CgHRq9BEIjW7RJApPA5QM4B9R6smlgJX9dgQDcw9x47XqBl45u3U7U92gxR4WuXmMJxndOzTaZ73Sr2yQgJmnIQHhCV38h46tNYPtK9ApcKXOYKfXdu9x4LdnUkYeESbCCsIqZ95Z2rHHMoYv1Tv8EWOiCwNomUaawaXgwxZCH6n/PNYxNb6479cGhSRQvc8nT8NmIZ6BFyQu491pE801goPdIRpdwbN6uJ0f6Q8j+WEJpqM7wN5wr07Lphl2ybcLcqL/JqH/7SmQ+1+BsHKFtf9d1FdWWhHvuIM5NGDnMMMTp/w+Ztq0fupvc7UG7zHgS8JVXFepiE5jjVMAQKedOPI3SK/nrbYRQFz9RS3N4w+dGC08EWtTHqVeGXGu/cFDec1SewPYsaJ4rkMPpLZUZDbdzh8oB2XenOy2oHl/hEhyhsHOjd1j0WEUmbpHRIJdGKaAR2/XgtPQmQV6mYWVUXHlurS9B3taxrxWhFlhxNRNitMWdTXSYiWNCTWyG5kUbGQXGejfhHVYPFcZbc57YRopLuTbLIXZnEcV61jkunhZaoYYjF2/Lv8m/67a9iRUlHRx9jnJrE5mTKKewlJnjDuIm2FHCZ+A2Xhcqvmr0yK0FZ9PRWzCLSOTSFVTGojNU33ILTdIymeNFO71l7Z6M/nCTfpykk4tfFvGKvI6Lk6667x/DZCWP9AUAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendQueue/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "PublishOutputFnGetAttScanJobsQueueA95A6DD1Arn321ED966": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ScanJobsQueueA95A6DD1",
+     "Arn"
+    ]
+   }
+  },
+  "PublishOutputRefScanJobsQueueA95A6DD19CE286EC": {
+   "Value": {
+    "Ref": "ScanJobsQueueA95A6DD1"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

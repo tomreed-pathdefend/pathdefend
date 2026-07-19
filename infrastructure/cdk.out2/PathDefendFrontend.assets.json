@@ -1,0 +1,42 @@
+{
+  "version": "54.0.0",
+  "files": {
+    "06e623a71fae5db36a8c3d1c6c5dc004fa1d2c6f4fa37a88735279e9ba025211": {
+      "displayName": "PathDefendFrontend Template",
+      "source": {
+        "path": "PathDefendFrontend.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "419869272877-us-west-2-1c027dec": {
+          "bucketName": "cdk-hnb659fds-assets-419869272877-us-west-2",
+          "objectKey": "06e623a71fae5db36a8c3d1c6c5dc004fa1d2c6f4fa37a88735279e9ba025211.json",
+          "region": "us-west-2",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::419869272877:role/cdk-hnb659fds-file-publishing-role-419869272877-us-west-2"
+        }
+      }
+    }
+  },
+  "dockerImages": {
+    "89f973cda4155cfb32a7da0f3867b2e6810cf7d58c7600afc712e6ffe0b3d0c6": {
+      "displayName": "FrontendImage",
+      "source": {
+        "directory": "asset.89f973cda4155cfb32a7da0f3867b2e6810cf7d58c7600afc712e6ffe0b3d0c6",
+        "dockerBuildArgs": {
+          "NEXT_PUBLIC_COGNITO_USER_POOL_ID": "us-west-2_l5TUKDy6P",
+          "NEXT_PUBLIC_COGNITO_CLIENT_ID": "6i8586pad0o5p8f6vkdrt18m0j",
+          "NEXT_PUBLIC_API_URL": "http://PathDe-Backe-QbNYUgsEshAR-1353022233.us-west-2.elb.amazonaws.com/api/v1"
+        },
+        "platform": "linux/amd64"
+      },
+      "destinations": {
+        "419869272877-us-west-2-d18ea2a4": {
+          "repositoryName": "cdk-hnb659fds-container-assets-419869272877-us-west-2",
+          "imageTag": "89f973cda4155cfb32a7da0f3867b2e6810cf7d58c7600afc712e6ffe0b3d0c6",
+          "region": "us-west-2",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::419869272877:role/cdk-hnb659fds-image-publishing-role-419869272877-us-west-2"
+        }
+      }
+    }
+  }
+}

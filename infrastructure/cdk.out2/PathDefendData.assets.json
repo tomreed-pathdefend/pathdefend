@@ -1,0 +1,21 @@
+{
+  "version": "54.0.0",
+  "files": {
+    "237169913e338edbfceb1de0486023c2dbd338b48d559ca6ade09f2ac62d82bf": {
+      "displayName": "PathDefendData Template",
+      "source": {
+        "path": "PathDefendData.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "419869272877-us-west-2-452cdba7": {
+          "bucketName": "cdk-hnb659fds-assets-419869272877-us-west-2",
+          "objectKey": "237169913e338edbfceb1de0486023c2dbd338b48d559ca6ade09f2ac62d82bf.json",
+          "region": "us-west-2",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::419869272877:role/cdk-hnb659fds-file-publishing-role-419869272877-us-west-2"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

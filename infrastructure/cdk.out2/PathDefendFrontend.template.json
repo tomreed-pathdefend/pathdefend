@@ -1,0 +1,499 @@
+{
+ "Resources": {
+  "FrontendCluster268760AC": {
+   "Type": "AWS::ECS::Cluster",
+   "Properties": {
+    "ClusterName": "pathdefend-frontend"
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendCluster/Resource"
+   }
+  },
+  "FrontendLogs9AD73413": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/pathdefend/frontend",
+    "RetentionInDays": 30
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendLogs/Resource"
+   }
+  },
+  "FrontendServiceLBC4FCC036": {
+   "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "Properties": {
+    "LoadBalancerAttributes": [
+     {
+      "Key": "deletion_protection.enabled",
+      "Value": "false"
+     }
+    ],
+    "Scheme": "internet-facing",
+    "SecurityGroups": [
+     {
+      "Fn::GetAtt": [
+       "FrontendServiceLBSecurityGroup83DC324B",
+       "GroupId"
+      ]
+     }
+    ],
+    "Subnets": [
+     {
+      "Fn::GetStackOutput": {
+       "StackName": "PathDefendNetworking",
+       "Region": "us-west-2",
+       "OutputName": "PublishOutputRefPathDefendVPCPublicSubnet1Subnet737D2BCA6B75C41B"
+      }
+     },
+     {
+      "Fn::GetStackOutput": {
+       "StackName": "PathDefendNetworking",
+       "Region": "us-west-2",
+       "OutputName": "PublishOutputRefPathDefendVPCPublicSubnet2Subnet4EC6F3EA44A857D8"
+      }
+     }
+    ],
+    "Type": "application"
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/LB/Resource"
+   }
+  },
+  "FrontendServiceLBSecurityGroup83DC324B": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Automatically created Security Group for ELB PathDefendFrontendFrontendServiceLB33281A79",
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow from anyone on port 80",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     }
+    ],
+    "VpcId": {
+     "Fn::GetStackOutput": {
+      "StackName": "PathDefendNetworking",
+      "Region": "us-west-2",
+      "OutputName": "PublishOutputRefPathDefendVPCD9FE8D9B2CD74B30"
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/LB/SecurityGroup/Resource"
+   }
+  },
+  "FrontendServiceLBSecurityGrouptoPathDefendFrontendFrontendServiceSecurityGroup7B976A353000B120A713": {
+   "Type": "AWS::EC2::SecurityGroupEgress",
+   "Properties": {
+    "Description": "Load balancer to target",
+    "DestinationSecurityGroupId": {
+     "Fn::GetAtt": [
+      "FrontendServiceSecurityGroupFD135B1B",
+      "GroupId"
+     ]
+    },
+    "FromPort": 3000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "FrontendServiceLBSecurityGroup83DC324B",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "ToPort": 3000
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/LB/SecurityGroup/to PathDefendFrontendFrontendServiceSecurityGroup7B976A35:3000"
+   }
+  },
+  "FrontendServiceLBPublicListener50DF6FDC": {
+   "Type": "AWS::ElasticLoadBalancingV2::Listener",
+   "Properties": {
+    "DefaultActions": [
+     {
+      "TargetGroupArn": {
+       "Ref": "FrontendServiceLBPublicListenerECSGroup56B2E0A8"
+      },
+      "Type": "forward"
+     }
+    ],
+    "LoadBalancerArn": {
+     "Ref": "FrontendServiceLBC4FCC036"
+    },
+    "Port": 80,
+    "Protocol": "HTTP"
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/LB/PublicListener/Resource"
+   }
+  },
+  "FrontendServiceLBPublicListenerECSGroup56B2E0A8": {
+   "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "Properties": {
+    "HealthCheckPath": "/",
+    "Matcher": {
+     "HttpCode": "200-399"
+    },
+    "Port": 80,
+    "Protocol": "HTTP",
+    "TargetGroupAttributes": [
+     {
+      "Key": "stickiness.enabled",
+      "Value": "false"
+     }
+    ],
+    "TargetType": "ip",
+    "VpcId": {
+     "Fn::GetStackOutput": {
+      "StackName": "PathDefendNetworking",
+      "Region": "us-west-2",
+      "OutputName": "PublishOutputRefPathDefendVPCD9FE8D9B2CD74B30"
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/LB/PublicListener/ECSGroup/Resource"
+   }
+  },
+  "FrontendServiceTaskDefTaskRoleA8543F35": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/TaskDef/TaskRole/Resource"
+   }
+  },
+  "FrontendServiceTaskDefEAA44C4A": {
+   "Type": "AWS::ECS::TaskDefinition",
+   "Properties": {
+    "ContainerDefinitions": [
+     {
+      "Environment": [
+       {
+        "Name": "NODE_ENV",
+        "Value": "production"
+       }
+      ],
+      "Essential": true,
+      "Image": {
+       "Fn::Sub": "419869272877.dkr.ecr.us-west-2.${AWS::URLSuffix}/cdk-hnb659fds-container-assets-419869272877-us-west-2:89f973cda4155cfb32a7da0f3867b2e6810cf7d58c7600afc712e6ffe0b3d0c6"
+      },
+      "LogConfiguration": {
+       "LogDriver": "awslogs",
+       "Options": {
+        "awslogs-group": {
+         "Ref": "FrontendLogs9AD73413"
+        },
+        "awslogs-stream-prefix": "frontend",
+        "awslogs-region": "us-west-2"
+       }
+      },
+      "Name": "web",
+      "PortMappings": [
+       {
+        "ContainerPort": 3000,
+        "Protocol": "tcp"
+       }
+      ]
+     }
+    ],
+    "Cpu": "512",
+    "ExecutionRoleArn": {
+     "Fn::GetAtt": [
+      "FrontendServiceTaskDefExecutionRole65651D55",
+      "Arn"
+     ]
+    },
+    "Family": "PathDefendFrontendFrontendServiceTaskDef1D051539",
+    "Memory": "1024",
+    "NetworkMode": "awsvpc",
+    "RequiresCompatibilities": [
+     "FARGATE"
+    ],
+    "TaskRoleArn": {
+     "Fn::GetAtt": [
+      "FrontendServiceTaskDefTaskRoleA8543F35",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/TaskDef/Resource"
+   }
+  },
+  "FrontendServiceTaskDefExecutionRole65651D55": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/TaskDef/ExecutionRole/Resource"
+   }
+  },
+  "FrontendServiceTaskDefExecutionRoleDefaultPolicyBD97DD25": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:BatchGetImage",
+        "ecr:GetDownloadUrlForLayer"
+       ],
+       "Effect": "Allow",
+       "Resource": "arn:aws:ecr:us-west-2:419869272877:repository/cdk-hnb659fds-container-assets-419869272877-us-west-2"
+      },
+      {
+       "Action": "ecr:GetAuthorizationToken",
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "FrontendLogs9AD73413",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "FrontendServiceTaskDefExecutionRoleDefaultPolicyBD97DD25",
+    "Roles": [
+     {
+      "Ref": "FrontendServiceTaskDefExecutionRole65651D55"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/TaskDef/ExecutionRole/DefaultPolicy/Resource"
+   }
+  },
+  "FrontendService31F14A33": {
+   "Type": "AWS::ECS::Service",
+   "Properties": {
+    "Cluster": {
+     "Ref": "FrontendCluster268760AC"
+    },
+    "DeploymentConfiguration": {
+     "DeploymentCircuitBreaker": {
+      "Enable": true,
+      "Rollback": true
+     },
+     "MaximumPercent": 200,
+     "MinimumHealthyPercent": 50
+    },
+    "DesiredCount": 1,
+    "EnableECSManagedTags": false,
+    "HealthCheckGracePeriodSeconds": 60,
+    "LaunchType": "FARGATE",
+    "LoadBalancers": [
+     {
+      "ContainerName": "web",
+      "ContainerPort": 3000,
+      "TargetGroupArn": {
+       "Ref": "FrontendServiceLBPublicListenerECSGroup56B2E0A8"
+      }
+     }
+    ],
+    "NetworkConfiguration": {
+     "AwsvpcConfiguration": {
+      "AssignPublicIp": "DISABLED",
+      "SecurityGroups": [
+       {
+        "Fn::GetAtt": [
+         "FrontendServiceSecurityGroupFD135B1B",
+         "GroupId"
+        ]
+       }
+      ],
+      "Subnets": [
+       {
+        "Fn::GetStackOutput": {
+         "StackName": "PathDefendNetworking",
+         "Region": "us-west-2",
+         "OutputName": "PublishOutputRefPathDefendVPCPrivateSubnet1SubnetCEE59A208863E187"
+        }
+       },
+       {
+        "Fn::GetStackOutput": {
+         "StackName": "PathDefendNetworking",
+         "Region": "us-west-2",
+         "OutputName": "PublishOutputRefPathDefendVPCPrivateSubnet2SubnetAB7827D55D27DDE5"
+        }
+       }
+      ]
+     }
+    },
+    "ServiceName": "pathdefend-frontend",
+    "TaskDefinition": {
+     "Ref": "FrontendServiceTaskDefEAA44C4A"
+    }
+   },
+   "DependsOn": [
+    "FrontendServiceLBPublicListenerECSGroup56B2E0A8",
+    "FrontendServiceLBPublicListener50DF6FDC",
+    "FrontendServiceTaskDefTaskRoleA8543F35"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/Service/Service"
+   }
+  },
+  "FrontendServiceSecurityGroupFD135B1B": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "PathDefendFrontend/FrontendService/Service/SecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Fn::GetStackOutput": {
+      "StackName": "PathDefendNetworking",
+      "Region": "us-west-2",
+      "OutputName": "PublishOutputRefPathDefendVPCD9FE8D9B2CD74B30"
+     }
+    }
+   },
+   "DependsOn": [
+    "FrontendServiceTaskDefTaskRoleA8543F35"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/Service/SecurityGroup/Resource"
+   }
+  },
+  "FrontendServiceSecurityGroupfromPathDefendFrontendFrontendServiceLBSecurityGroupA8BFF9453000FCFE7A24": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Load balancer to target",
+    "FromPort": 3000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "FrontendServiceSecurityGroupFD135B1B",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "FrontendServiceLBSecurityGroup83DC324B",
+      "GroupId"
+     ]
+    },
+    "ToPort": 3000
+   },
+   "DependsOn": [
+    "FrontendServiceTaskDefTaskRoleA8543F35"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/FrontendService/Service/SecurityGroup/from PathDefendFrontendFrontendServiceLBSecurityGroupA8BFF945:3000"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/51Uy27bMBD8lvBYMKzrAD34ZjttYSBoAts3IzDW1EZhTZMquUxgEPr3gqTkyHD6QA+CqJmd2QcXGovx55EYXcGrv5bV/lqrnYgrArnn8Oq3EaUXca6DJ3SbyGQ5fYcDsgn7wDh7aWQ+tY98/mS6SP4VXA2Ea/D7W3xSRpGyZpMFl09WnofyuTUEyqAbYJ3pCt2Lkrjpld13y1G6LXiP5MWtlXt0iwPUOE1I4sQSG+sVWXecgUeube1FvLP1N2dDs4lMd8dBdw4JTUrOJjej0mIvSPn8tgEidMaLadNoJSHF3lmoZqDBSKzOa+aowZOS2kK1yxHK1C9jEd9Xu81wQkOCDwXKE5q34LOx9uRQsAZXI+UmyuRPn6mnsYgrlMEpOvaD6e+Yswq9dKopE8kIaG1fp1rfB9rZYCo2eQLtseWRQVUtTO3Q+2XQyCZpf8AsjFYGC0IuIGfSGoMyefrONBj1M+CiKpvFY5t7ysaPnfOXoXFiu6BkmWNOi/leJQNB59qt0qDxC6CkvIA755YrOIi4tBo3kYH34YDV7MgmkTVOGaka0FMpbTDUjy7HJMFUniba5nr/W82ZsxpPG9w1v7YPvcmD1Uoe02W0ZZREIJ/LpZy4tD1/J//s+3s2jzoVzgtcbqNLtraJuajhEq6qFQHhAQ35s7T/CucySgVty/NvYkVQK1Mn4j5QE6jlD0d6tubjjfg0FuOrH16paxcMqQOKZXn/AvHdWpRDBQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "PathDefendFrontend/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "FrontendServiceLoadBalancerDNSAA892DED": {
+   "Value": {
+    "Fn::GetAtt": [
+     "FrontendServiceLBC4FCC036",
+     "DNSName"
+    ]
+   }
+  },
+  "FrontendServiceServiceURL94B0BA88": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "http://",
+      {
+       "Fn::GetAtt": [
+        "FrontendServiceLBC4FCC036",
+        "DNSName"
+       ]
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

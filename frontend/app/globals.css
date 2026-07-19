@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark, .dark *));
+
+:root {
+  --background: #f9fafb;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --border: #d1d5db;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --accent: #2563eb;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --success: #059669;
+  /* graph node badge colors — strong enough on light surface-2 */
+  --node-alert-active: #dc2626;
+  --node-vuln-active: #ea580c;
+  --node-badge-inactive: #4b5563;
+}
+
+.dark {
+  --background: #0a0f1e;
+  --surface: #111827;
+  --surface-2: #1f2937;
+  --border: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --node-alert-active: #f87171;
+  --node-vuln-active: #fb923c;
+  --node-badge-inactive: #6b7280;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+.react-flow {
+  --xy-background-color: var(--background);
+  --xy-node-border-radius: 8px;
+  --xy-controls-button-background-color: var(--surface-2);
+  --xy-controls-button-border-color: var(--border);
+  --xy-controls-button-color: var(--text-secondary);
+  --xy-minimap-background-color: var(--surface);
+}

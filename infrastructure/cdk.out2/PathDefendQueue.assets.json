@@ -1,0 +1,37 @@
+{
+  "version": "54.0.0",
+  "files": {
+    "e5189ca06a6634fff1fd6e91db104d90acb6aa02f7bdb79d6d6a2cacc1dacd9e": {
+      "displayName": "PathDefendQueue Template",
+      "source": {
+        "path": "PathDefendQueue.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "419869272877-us-west-2-0a81982c": {
+          "bucketName": "cdk-hnb659fds-assets-419869272877-us-west-2",
+          "objectKey": "e5189ca06a6634fff1fd6e91db104d90acb6aa02f7bdb79d6d6a2cacc1dacd9e.json",
+          "region": "us-west-2",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::419869272877:role/cdk-hnb659fds-file-publishing-role-419869272877-us-west-2"
+        }
+      }
+    }
+  },
+  "dockerImages": {
+    "c33b3414aef62098ccaf0dab4289e78bdc8379dccd83242f01a0b34eb828eff0": {
+      "displayName": "ScanWorker/AssetImage",
+      "source": {
+        "directory": "asset.c33b3414aef62098ccaf0dab4289e78bdc8379dccd83242f01a0b34eb828eff0",
+        "platform": "linux/amd64"
+      },
+      "destinations": {
+        "419869272877-us-west-2-6a3e9d51": {
+          "repositoryName": "cdk-hnb659fds-container-assets-419869272877-us-west-2",
+          "imageTag": "c33b3414aef62098ccaf0dab4289e78bdc8379dccd83242f01a0b34eb828eff0",
+          "region": "us-west-2",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::419869272877:role/cdk-hnb659fds-image-publishing-role-419869272877-us-west-2"
+        }
+      }
+    }
+  }
+}
