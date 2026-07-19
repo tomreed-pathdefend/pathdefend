@@ -13,7 +13,7 @@ env:
   ECS_CLUSTER: pathdefend
   ECS_SERVICE: pathdefend-backend
   TASK_DEF_FAMILY: PathDefendComputeBackendServiceTaskDef8FB2FDAB
-  CONTAINER_NAME: pathdefend-backend
+  CONTAINER_NAME: web
 
 jobs:
   deploy:
