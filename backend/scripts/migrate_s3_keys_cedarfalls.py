@@ -27,6 +27,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from app.core.config import settings
 from app.core.database import SessionLocal
 from app.models.scan import Scan
+import app.models.tenant        # noqa: F401 — needed for SQLAlchemy FK resolution
+import app.models.member        # noqa: F401
 import boto3
 import botocore
 
