@@ -38,6 +38,8 @@ _K12_NAMES = {
     "AP-K12-007": "Ghost Account Active on Network",
     "AP-K12-008": "Student VLAN → Server VLAN (Observed Traffic)",
     "AP-K12-009": "Direct Database Port Access to SIS",
+    "AP-K12-016": "RDP Brute Force \u2192 Remote Desktop Gateway",
+    "AP-K12-017": "Over-Permissioned Service Account \u2192 Critical Server",
 }
 
 _K12_TECHNIQUES = {
@@ -50,6 +52,8 @@ _K12_TECHNIQUES = {
     "AP-K12-007": ["T1078", "T1098", "T1531"],
     "AP-K12-008": ["T1021.002", "T1570", "T1005"],
     "AP-K12-009": ["T1190", "T1005", "T1213"],
+    "AP-K12-016": ["T1110", "T1021.001", "T1078"],
+    "AP-K12-017": ["T1078.003", "T1098", "T1003.001"],
 }
 
 
@@ -427,6 +431,48 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
             tid=tenant_id,
         ):
             _collect(record["path"], forced_pid="AP-K12-009")
+
+    # Pattern 10: Observed RDP connection to a critical server.
+    # Fires when Meraki/FortiGate logs show port-3389 traffic to a Domain Controller
+    # or SIS server — indicates brute-force / credential-stuffing attack surface.
+    # Runs BEFORE Pattern 1 so that RDP paths are labelled AP-K12-016 rather than
+    # being classified as generic internet-facing entries by assign_k12_pattern_id().
+    if 10 in enabled_variants:
+        for record in neo4j.run(
+            f"""
+            MATCH path = (src:Asset {{tenant_id: $tid}})-[r:CAN_REACH]->(dst:Asset {{tenant_id: $tid}})
+            WHERE r.port = 3389
+              AND NOT coalesce(r.inferred, false)
+              AND dst.critical
+              AND src <> dst
+              {_STALE_FILTER}
+            RETURN path LIMIT 100
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"], forced_pid="AP-K12-016")
+
+    # Pattern 11: Service account with admin-level access to critical servers.
+    # Matches Identity nodes whose name starts with 'svc.' or 'svc-' (service account
+    # naming convention) and that hold HAS_ACCESS edges to critical nodes — implying
+    # Domain Admin or equivalent group membership. Common K-12 misconfiguration:
+    # backup service accounts placed in Domain Admins.
+    # Runs BEFORE Pattern 5 so service-account paths get the specific AP-K12-017 label
+    # instead of the generic AP-K12-005 (compromised staff credential) label.
+    if 11 in enabled_variants:
+        for record in neo4j.run(
+            """
+            MATCH path = (svc:Asset {tenant_id: $tid, type: 'Identity'})
+                          -[:HAS_ACCESS*1..3]->
+                          (target:Asset {tenant_id: $tid, critical: true})
+            WHERE svc <> target
+              AND (toLower(svc.name) STARTS WITH 'svc.'
+                   OR toLower(svc.name) STARTS WITH 'svc-')
+            RETURN path LIMIT 100
+            """,
+            tid=tenant_id,
+        ):
+            _collect(record["path"], forced_pid="AP-K12-017")
 
     # Pattern 1: internet-facing → critical
     # LIMIT 500: tenants with many internet-facing endpoints (3% of endpoints get public IPs)

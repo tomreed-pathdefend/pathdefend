@@ -139,6 +139,14 @@ cypher_variants:
     requires_any:
       - [network:traffic]
 
+  "10":                           # observed RDP connection to critical server
+    requires_any:
+      - [network:traffic]
+
+  "11":                           # service account with admin access to critical server
+    requires_any:
+      - [assets:identity]
+
 # ── Template requirements ─────────────────────────────────────────────────────
 # Controls parse-time filtering and the UI "locked / unlock with" messaging.
 # These are the user-visible template IDs — one template can span multiple
@@ -207,3 +215,15 @@ template_requirements:
     requires_any:
       - [assets:identity, assets:endpoint]
       - [assets:identity, assets:chromebook]
+
+  AP-K12-016:
+    name: "RDP Brute Force → Remote Desktop Gateway"
+    severity: high
+    requires_any:
+      - [network:traffic, assets:server]
+
+  AP-K12-017:
+    name: "Over-Permissioned Service Account → Critical Server"
+    severity: critical
+    requires_any:
+      - [assets:identity, assets:server]

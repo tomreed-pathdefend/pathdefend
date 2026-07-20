@@ -137,12 +137,32 @@ _K12_PATHS = [
         # Parse-time: domain admin Identity asset AND any internet-facing asset coexist.
         lambda ctx: ctx["has_admin_identity"] and ctx["has_internet_facing"],
     ),
+    (
+        "AP-K12-016",
+        "RDP Brute Force \u2192 Remote Desktop Gateway",
+        "high",
+        ["T1110", "T1021.001", "T1078"],
+        # Graph-time: observed (non-inferred) RDP (port 3389) connection to critical server.
+        # Parse-time proxy: RDP-type connection in scan AND a server target present.
+        lambda ctx: ctx["has_rdp_connection"] and ctx["has_server"],
+    ),
+    (
+        "AP-K12-017",
+        "Over-Permissioned Service Account \u2192 Critical Server",
+        "critical",
+        ["T1078.003", "T1098", "T1003.001"],
+        # Graph-time: Identity node with svc.*/svc-* name prefix with HAS_ACCESS to critical server.
+        # Parse-time proxy: service account found in an admin group in the same scan.
+        lambda ctx: ctx["has_service_account_admin"],
+    ),
 ]
 
 _SERVER_TYPES = {"server", "database", "domaincontroller"}
 _ENDPOINT_TYPES = {"endpoint", "chromebook"}
 _SQL_EDGE_TYPES = {"sql"}
+_RDP_EDGE_TYPES = {"rdp"}
 _ADMIN_GROUPS = {"domain admins", "administrators", "enterprise admins", "schema admins"}
+_SVC_ACCOUNT_PREFIXES = ("svc.", "svc-")
 
 
 def infer_k12_attack_paths(assets, vuln_index: dict, connections=None, enabled_template_ids: set | None = None) -> list[dict]:
@@ -207,6 +227,22 @@ def infer_k12_attack_paths(assets, vuln_index: dict, connections=None, enabled_t
         getattr(c, "edge_type", None) and c.edge_type.value.lower() in _SQL_EDGE_TYPES
         for c in conn_list
     )
+    has_rdp_connection = any(
+        getattr(c, "edge_type", None) and c.edge_type.value.lower() in _RDP_EDGE_TYPES
+        for c in conn_list
+    )
+
+    # Service account with admin-group membership: Identity asset whose name follows
+    # the svc.*/svc-* naming convention AND is a member of an admin group.
+    has_service_account_admin = False
+    for a in asset_list:
+        if asset_type_by_id.get(a.raw_id) == "identity":
+            raw_name = a.raw_id.lower()
+            if raw_name.startswith(_SVC_ACCOUNT_PREFIXES):
+                tech = getattr(a, "technology_stack", []) or []
+                if any(g.lower() in _ADMIN_GROUPS for g in tech):
+                    has_service_account_admin = True
+                    break
 
     ctx = {
         "type_values": type_values,
@@ -220,8 +256,10 @@ def infer_k12_attack_paths(assets, vuln_index: dict, connections=None, enabled_t
         "cve_on_internet_facing": cve_on_internet_facing,
         "has_network_data": has_network_data,
         "has_sql_connection": has_sql_connection,
+        "has_rdp_connection": has_rdp_connection,
         "has_disabled_asset": has_disabled_asset,
         "has_admin_identity": has_admin_identity,
+        "has_service_account_admin": has_service_account_admin,
     }
 
     return [
