@@ -25,7 +25,7 @@
   ],
   "expected_attack_paths": [
     "AP-K12-001",
-    "AP-K12-004",
+    "AP-K12-008",
     "AP-K12-005"
   ],
   "permanent_servers": [
