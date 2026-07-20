@@ -868,70 +868,158 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                 />
               ) : selectedPath ? (
                 <div className="p-5 overflow-y-auto h-full">
+                  {/* Header */}
                   <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 mb-1 flex-wrap">
                         <span className={`text-xs px-1.5 py-0.5 rounded border font-medium ${(scConfig[selectedPath.severity] ?? scConfig.low).color} ${(scConfig[selectedPath.severity] ?? scConfig.low).bg} ${(scConfig[selectedPath.severity] ?? scConfig.low).border}`}>{selectedPath.severity}</span>
                         {snapshot.new_paths.some((p) => `${p.pattern_id}|${p.entry}|${p.target}` === `${selectedPath.pattern_id}|${selectedPath.entry}|${selectedPath.target}`) && (
                           <span className="text-xs px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-600/20 text-red-700 dark:text-red-400 border border-red-400 dark:border-red-600/30">new</span>
                         )}
                       </div>
                       <div className="text-sm font-semibold text-gray-900 dark:text-white leading-snug">{selectedPath.name || selectedPath.pattern_id}</div>
+                      <div className="text-xs text-gray-400 dark:text-gray-500 font-mono mt-0.5">{selectedPath.pattern_id}</div>
                     </div>
-                    <button onClick={() => setSelectedPath(null)} className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 text-xl leading-none ml-3">×</button>
+                    <button onClick={() => setSelectedPath(null)} className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 text-xl leading-none ml-3 flex-shrink-0">×</button>
                   </div>
-                  <div className="space-y-3 text-xs">
-                    <div>
-                      <div className="text-gray-500 uppercase mb-1">Entry</div>
-                      <div className="font-mono text-gray-900 dark:text-gray-200 break-all">{selectedPath.entry}</div>
-                    </div>
-                    <div>
-                      <div className="text-gray-500 uppercase mb-1">Target</div>
-                      <div className="font-mono text-gray-900 dark:text-gray-200 break-all">{selectedPath.target}</div>
-                    </div>
-                    {selectedPath.techniques && selectedPath.techniques.length > 0 && (
-                      <div>
-                        <div className="text-gray-500 uppercase mb-2">Techniques ({selectedPath.techniques.length})</div>
-                        <div className="space-y-2">
-                          {selectedPath.techniques.map((t) => {
-                            const info = getMitreTechnique(t);
-                            return (
-                              <a key={t} href={`https://attack.mitre.org/techniques/${t.replace(".", "/")}`} target="_blank" rel="noreferrer"
-                                className="block rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 p-2.5 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-colors group">
-                                <div className="flex items-center gap-2 mb-1">
-                                  <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400 flex-shrink-0 group-hover:underline">{t}</span>
-                                  {info && <span className="text-xs px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 truncate">{info.tactic}</span>}
-                                  <span className="ml-auto text-xs text-blue-500 dark:text-blue-500 opacity-0 group-hover:opacity-100 flex-shrink-0">↗</span>
+
+                  {/* Attack Chain — step-by-step */}
+                  {(() => {
+                    const chain = [selectedPath.entry, ...(selectedPath.intermediate_nodes ?? []), selectedPath.target];
+                    return (
+                      <div className="mb-5">
+                        <div className="text-xs text-gray-500 uppercase font-medium tracking-wide mb-3">
+                          Attack Chain · {chain.length} step{chain.length !== 1 ? "s" : ""}
+                        </div>
+                        {chain.map((nodeKey, i) => {
+                          const bn = baseName(nodeKey);
+                          const isFirst = i === 0;
+                          const isLast = i === chain.length - 1;
+                          const nextKey = chain[i + 1];
+                          const node = snapshotGraph?.nodes.find((n) => n.id === nodeKey);
+                          const cves = nodeVulns.get(bn) ?? [];
+                          const alerts = nodeAlerts.get(bn) ?? [];
+                          const identity = nodeIdentities.get(bn);
+                          const nodeType = node?.type ?? (identity ? "Identity" : (!isFirst || (selectedPath.intermediate_nodes ?? []).length > 0) && !isFirst ? "Server" : "Endpoint");
+                          const edgeKey = nextKey ? `${bn}|${baseName(nextKey)}` : "";
+                          const protos = nextKey ? (edgeProtocols.get(edgeKey) ?? edgeProtocols.get(`${baseName(nextKey)}|${bn}`) ?? []) : [];
+                          const stepLabel = isFirst ? "Entry" : isLast ? "Target" : "Pivot";
+                          const stepChipCls = isFirst
+                            ? "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700/40 text-blue-700 dark:text-blue-400"
+                            : isLast
+                            ? "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-600/40 text-red-700 dark:text-red-400"
+                            : "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-600/40 text-amber-700 dark:text-amber-400";
+
+                          return (
+                            <div key={`${nodeKey}-${i}`} className="flex gap-2.5">
+                              {/* Timeline spine */}
+                              <div className="flex flex-col items-center flex-shrink-0 w-6">
+                                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border ${
+                                  isFirst ? "bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-600/50 text-blue-700 dark:text-blue-400"
+                                  : isLast ? "bg-red-100 dark:bg-red-900/30 border-red-300 dark:border-red-600/50 text-red-700 dark:text-red-400"
+                                  : "bg-amber-100 dark:bg-amber-900/30 border-amber-300 dark:border-amber-600/50 text-amber-700 dark:text-amber-400"
+                                }`}>
+                                  {i + 1}
                                 </div>
-                                {info ? (
-                                  <>
-                                    <div className="text-xs font-semibold text-gray-900 dark:text-gray-100 mb-0.5">{info.name}</div>
-                                    <div className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{info.description}</div>
-                                  </>
-                                ) : (
-                                  <span className="text-xs text-blue-600 dark:text-blue-400">View on MITRE ATT&CK ↗</span>
+                                {!isLast && <div className="w-px flex-1 min-h-[2rem] bg-gray-200 dark:bg-gray-700 mt-1" />}
+                              </div>
+
+                              {/* Node card */}
+                              <div className="flex-1 min-w-0 pb-4">
+                                {/* Chips row */}
+                                <div className="flex items-center gap-1 flex-wrap mb-1">
+                                  <span className={`text-xs px-1 py-0.5 rounded border font-medium ${stepChipCls}`}>{stepLabel}</span>
+                                  <span className="text-xs px-1 py-0.5 rounded border bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400">{nodeType}</span>
+                                  {node?.critical && <span className="text-xs px-1 py-0.5 rounded border bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-600/30 text-orange-700 dark:text-orange-400">critical</span>}
+                                  {node?.internet_facing && <span className="text-xs px-1 py-0.5 rounded border bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-600/30 text-purple-700 dark:text-purple-400">internet-facing</span>}
+                                </div>
+
+                                {/* Node name */}
+                                <div className="font-mono text-xs text-gray-900 dark:text-gray-100 break-all leading-relaxed">{nodeKey}</div>
+
+                                {/* Identity details */}
+                                {identity && (
+                                  <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                    {identity.display_name && <span className="text-gray-700 dark:text-gray-300 font-medium">{identity.display_name}</span>}
+                                    {identity.groups.length > 0 && (
+                                      <span className="ml-1">· {identity.groups.slice(0, 2).join(", ")}{identity.groups.length > 2 ? ` +${identity.groups.length - 2}` : ""}</span>
+                                    )}
+                                  </div>
                                 )}
-                              </a>
-                            );
-                          })}
-                        </div>
+
+                                {/* CVEs */}
+                                {cves.length > 0 && (
+                                  <div className="mt-1.5 flex flex-wrap gap-1">
+                                    {cves.slice(0, 3).map((c) => (
+                                      <span key={c.cve} className={`text-xs px-1.5 py-0.5 rounded border font-mono ${
+                                        c.cvss >= 9.0 ? "bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border-red-200 dark:border-red-600/30"
+                                        : c.cvss >= 7.0 ? "bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400 border-orange-200 dark:border-orange-600/30"
+                                        : "bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-600/30"
+                                      }`}>
+                                        {c.cve} · {c.cvss.toFixed(1)}
+                                      </span>
+                                    ))}
+                                    {cves.length > 3 && <span className="text-xs text-gray-400">+{cves.length - 3} more</span>}
+                                  </div>
+                                )}
+
+                                {/* Alerts */}
+                                {alerts.length > 0 && (
+                                  <div className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+                                    ⚠ {alerts.length} alert{alerts.length !== 1 ? "s" : ""}{alerts[0]?.technique ? ` · ${alerts[0].technique}` : ""}
+                                  </div>
+                                )}
+
+                                {/* Edge → next hop protocols */}
+                                {!isLast && (
+                                  <div className="mt-2 flex items-center gap-1.5 text-xs">
+                                    <span className="text-gray-300 dark:text-gray-600">↓</span>
+                                    {protos.length > 0 ? protos.map((p) => (
+                                      <span key={p} className="font-mono bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 px-1.5 py-0.5 rounded">{p}</span>
+                                    )) : (
+                                      <span className="text-gray-400 dark:text-gray-600 italic text-xs">lateral movement</span>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
-                    )}
-                    {(() => {
-                      const key = `${baseName(selectedPath.entry)}|${baseName(selectedPath.target)}`;
-                      const protos = edgeProtocols.get(key) ?? edgeProtocols.get(`${baseName(selectedPath.target)}|${baseName(selectedPath.entry)}`) ?? [];
-                      return protos.length > 0 ? (
-                        <div>
-                          <div className="text-gray-500 uppercase mb-2">Protocols</div>
-                          <div className="flex flex-wrap gap-1.5">
-                            {protos.map((p) => (
-                              <span key={p} className="font-mono text-xs bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-2 py-1 rounded">{p}</span>
-                            ))}
-                          </div>
-                        </div>
-                      ) : null;
-                    })()}
-                  </div>
+                    );
+                  })()}
+
+                  {/* MITRE ATT&CK techniques */}
+                  {selectedPath.techniques && selectedPath.techniques.length > 0 && (
+                    <div>
+                      <div className="text-xs text-gray-500 uppercase font-medium tracking-wide mb-3">
+                        MITRE ATT&CK · {selectedPath.techniques.length} technique{selectedPath.techniques.length !== 1 ? "s" : ""}
+                      </div>
+                      <div className="space-y-2">
+                        {selectedPath.techniques.map((t) => {
+                          const info = getMitreTechnique(t);
+                          return (
+                            <a key={t} href={`https://attack.mitre.org/techniques/${t.replace(".", "/")}`} target="_blank" rel="noreferrer"
+                              className="block rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 p-2.5 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-colors group">
+                              <div className="flex items-center gap-2 mb-1">
+                                <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400 flex-shrink-0 group-hover:underline">{t}</span>
+                                {info && <span className="text-xs px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 truncate">{info.tactic}</span>}
+                                <span className="ml-auto text-xs text-blue-500 opacity-0 group-hover:opacity-100 flex-shrink-0">↗</span>
+                              </div>
+                              {info ? (
+                                <>
+                                  <div className="text-xs font-semibold text-gray-900 dark:text-gray-100 mb-0.5">{info.name}</div>
+                                  <div className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{info.description}</div>
+                                </>
+                              ) : (
+                                <span className="text-xs text-blue-600 dark:text-blue-400">View on MITRE ATT&CK ↗</span>
+                              )}
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : snapHighlightedPathKeys.size > 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center p-8">
