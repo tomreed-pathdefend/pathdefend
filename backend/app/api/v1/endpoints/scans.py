@@ -515,13 +515,18 @@ def upload_scan(
                 today=today_str, stale_cutoff=stale_cutoff,
             )
 
-    # Wall-clock time used for last_seen_at on network edges.
-    # last_seen_at drives the 30-day staleness filter in Pattern 7/8/9.
-    # Using upload time (not session_time from CSV) ensures edges remain
-    # "active" as long as scans keep arriving — regardless of the sim_date
-    # or the timestamp embedded in the source CSV.
+    # last_seen_at on network edges drives both:
+    #   1. The 30-day staleness filter in Pattern 7/8/9 (attack_path_runner.py)
+    #   2. The Network page date filter (network.py: last_seen_at >= date_from)
+    # When a scan_date (sim date) is provided, use it so both filters work
+    # correctly against the simulated date. For real uploads with no scan_date,
+    # fall back to wall-clock time as before.
     # first_seen_at still records the original session_time for historical context.
-    now_network = datetime.now(timezone.utc)
+    now_network = (
+        datetime.strptime(scan_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        if scan_date
+        else datetime.now(timezone.utc)
+    )
 
     for conn in result.connections:
         src_raw = conn.source_raw_id or ""
