@@ -382,21 +382,18 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
         ):
             _collect(record["path"], forced_pid="AP-K12-007")
 
-    # Pattern 8: Observed endpoint → critical server (non-inferred edge only).
-    # Distinguishes from Pattern 2 (AP-K12-004) by requiring real FortiGate/Meraki
-    # traffic evidence rather than subnet-inferred reachability. Runs before Pattern 2
-    # so it wins dedup for confirmed paths, labelling them AP-K12-008 instead of AP-K12-004.
-    # Uses r.protocol <> 'inferred' instead of coalesce(r.inferred, false): the inferred
-    # boolean property is unreliable across Neo4j driver versions (LocalDateTime vs
-    # ZonedDateTime type conflicts silently return null). Protocol is always set as a
-    # plain string and 'inferred' is the canonical protocol for subnet-inference edges.
+    # Pattern 8: Observed endpoint → critical server.
+    # Distinguishes from Pattern 2 (AP-K12-004) by ONLY running when network:traffic
+    # coverage is present (Meraki/FortiGate uploaded). Runs before Pattern 2 so it
+    # wins the dedup key for direct student→server paths, labelling them AP-K12-008
+    # ("Observed Traffic") instead of AP-K12-004 ("Inferred Reachability").
+    # No protocol filter needed — enabled_variants already gates on network:traffic.
     if 8 in enabled_variants:
         for record in neo4j.run(
             """
             MATCH path = (src:Asset {tenant_id: $tid, type: 'Endpoint'})
                   -[r:CAN_REACH]->(dst:Asset {tenant_id: $tid, critical: true})
-            WHERE r.protocol <> 'inferred'
-              AND NOT src.internet_facing
+            WHERE NOT src.internet_facing
               AND src <> dst
             RETURN path LIMIT 200
             """,
