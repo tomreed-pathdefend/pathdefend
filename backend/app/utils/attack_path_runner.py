@@ -382,12 +382,15 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
         ):
             _collect(record["path"], forced_pid="AP-K12-007")
 
-    # Pattern 8: Observed endpoint → critical server.
+    # Pattern 8: Observed student-VLAN endpoint → critical server.
     # Distinguishes from Pattern 2 (AP-K12-004) by ONLY running when network:traffic
     # coverage is present (Meraki/FortiGate uploaded). Runs before Pattern 2 so it
-    # wins the dedup key for direct student→server paths, labelling them AP-K12-008
+    # wins the dedup key for student→server paths, labelling them AP-K12-008
     # ("Observed Traffic") instead of AP-K12-004 ("Inferred Reachability").
-    # No protocol filter needed — enabled_variants already gates on network:traffic.
+    # src.name = src.ip_address: only matches IP-stub nodes (created by Meraki when the
+    # src IP has no existing hostname node). This excludes managed staff endpoints
+    # (which have hostnames like WIN-STAFF-001 from Defender/AD) so they continue to
+    # be classified as AP-K12-001 by Pattern 2 and assign_k12_pattern_id().
     if 8 in enabled_variants:
         for record in neo4j.run(
             """
@@ -395,6 +398,9 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
                   -[r:CAN_REACH]->(dst:Asset {tenant_id: $tid, critical: true})
             WHERE NOT src.internet_facing
               AND src <> dst
+              AND src.ip_address IS NOT NULL
+              AND src.ip_address <> ''
+              AND src.name = src.ip_address
             RETURN path LIMIT 200
             """,
             tid=tenant_id,
