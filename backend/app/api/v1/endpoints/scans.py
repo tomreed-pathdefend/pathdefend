@@ -288,7 +288,7 @@ def _infer_subnet_edges(tenant_id: str, neo4j) -> None:
         if len(parts) == 4:
             subnet_groups[".".join(parts[:3])].append(row["ip"])
 
-    now = datetime.utcnow().isoformat()
+    now = datetime.utcnow()
     for ips in subnet_groups.values():
         ips = list(set(ips))
         if len(ips) < 2:
@@ -514,7 +514,7 @@ def upload_scan(
     # "active" as long as scans keep arriving — regardless of the sim_date
     # or the timestamp embedded in the source CSV.
     # first_seen_at still records the original session_time for historical context.
-    now_network = datetime.utcnow().isoformat()
+    now_network = datetime.utcnow()
 
     for conn in result.connections:
         src_raw = conn.source_raw_id or ""
@@ -878,7 +878,7 @@ def upload_scan(
         for a in result.assets
     )
     if has_identity:
-        now_ts = datetime.utcnow().isoformat()
+        now_ts = datetime.utcnow()
         # First: clean up any stale HAS_ACCESS edges to non-HVT targets (e.g. workstations
         # that were incorrectly typed Server and thus critical, but are not real servers).
         neo4j.run(
