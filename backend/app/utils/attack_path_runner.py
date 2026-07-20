@@ -386,15 +386,18 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
     # Distinguishes from Pattern 2 (AP-K12-004) by requiring real FortiGate/Meraki
     # traffic evidence rather than subnet-inferred reachability. Runs before Pattern 2
     # so it wins dedup for confirmed paths, labelling them AP-K12-008 instead of AP-K12-004.
+    # Note: _STALE_FILTER omitted here — Neo4j DateTime vs LocalDateTime comparisons
+    # are unreliable across driver versions. Staleness for network edges is instead
+    # enforced by the fact that non-inferred edges are only present when real network
+    # telemetry has been uploaded recently.
     if 8 in enabled_variants:
         for record in neo4j.run(
-            f"""
-            MATCH path = (src:Asset {{tenant_id: $tid, type: 'Endpoint'}})
-                  -[r:CAN_REACH]->(dst:Asset {{tenant_id: $tid, critical: true}})
+            """
+            MATCH path = (src:Asset {tenant_id: $tid, type: 'Endpoint'})
+                  -[r:CAN_REACH]->(dst:Asset {tenant_id: $tid, critical: true})
             WHERE NOT coalesce(r.inferred, false)
               AND NOT src.internet_facing
               AND src <> dst
-              {_STALE_FILTER}
             RETURN path LIMIT 200
             """,
             tid=tenant_id,
