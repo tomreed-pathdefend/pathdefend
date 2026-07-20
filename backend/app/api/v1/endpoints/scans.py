@@ -333,12 +333,19 @@ def upload_scan(
     tenant_id = member.tenant_id
 
     # Save raw file to S3 if bucket is configured (non-fatal on failure)
+    # Key structure: {slug}_{tenant_id}/{YYYY_MM_DD}/{stem}_{YYYY_MM_DD}.{ext}
     s3_key = None
     if settings.scan_storage_s3_bucket:
         try:
             import boto3
+            from app.models.tenant import Tenant
+            tenant = db.query(Tenant).filter(Tenant.id == tenant_id).first()
+            tenant_slug = tenant.slug if tenant else "unknown"
+            date_str = (scan_date or date.today().isoformat()).replace("-", "_")
+            stem, _, ext = filename.rpartition(".")
+            dated_filename = f"{stem}_{date_str}.{ext}" if stem else f"{filename}_{date_str}"
+            s3_key = f"{tenant_slug}_{tenant_id}/{date_str}/{dated_filename}"
             s3 = boto3.client("s3", region_name="us-west-2")
-            s3_key = f"scans/{tenant_id}/{scan_id}/{filename}"
             s3.put_object(
                 Bucket=settings.scan_storage_s3_bucket,
                 Key=s3_key,

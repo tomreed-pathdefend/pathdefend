@@ -77,6 +77,17 @@ class ComputeStack(Stack):
             resources=[user_pool.user_pool_arn],
         ))
 
+        # ECS Exec — allows `aws ecs execute-command` for one-off scripts / debugging
+        task_role.add_to_policy(iam.PolicyStatement(
+            actions=[
+                "ssmmessages:CreateControlChannel",
+                "ssmmessages:CreateDataChannel",
+                "ssmmessages:OpenControlChannel",
+                "ssmmessages:OpenDataChannel",
+            ],
+            resources=["*"],
+        ))
+
         scan_queue.grant_send_messages(task_role)
 
         # S3 bucket for raw scan file storage
@@ -124,6 +135,7 @@ class ComputeStack(Stack):
             cpu=512,
             memory_limit_mib=1024,
             desired_count=1,
+            enable_execute_command=True,
             circuit_breaker=ecs.DeploymentCircuitBreaker(rollback=True),
             task_image_options=ecs_patterns.ApplicationLoadBalancedTaskImageOptions(
                 image=ecs.ContainerImage.from_docker_image_asset(backend_image),

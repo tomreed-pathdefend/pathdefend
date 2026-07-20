@@ -59,7 +59,41 @@ uvicorn app.main:app --reload --port 8000
 | `COGNITO_CLIENT_ID` | Cognito app client ID |
 | `PROVISION_SECRET` | Shared secret with Post Confirmation Lambda |
 | `SQS_QUEUE_URL` | SQS URL for scan jobs (omit to disable queueing) |
+| `SCAN_STORAGE_S3_BUCKET` | S3 bucket for raw scan file storage (e.g. `pathdefend-scan-files-prod`); omit to skip S3 save |
 | `ENVIRONMENT` | `development` or `production` |
+
+---
+
+## S3 Scan File Storage
+
+Raw uploaded scan files are stored in S3 under the bucket configured by `SCAN_STORAGE_S3_BUCKET`. If the variable is not set, the upload is skipped (non-fatal).
+
+### Key structure
+
+```
+{tenant_slug}_{tenant_id}/{YYYY_MM_DD}/{filename}_{YYYY_MM_DD}.{ext}
+```
+
+**Examples:**
+
+```
+cedarfalls_ce1f05ce-81cb-44c5-9942-67a2945e6707/2026_07_21/chrome_devices_2026_07_21.csv
+cedarfalls_ce1f05ce-81cb-44c5-9942-67a2945e6707/2026_07_21/defender_endpoints_2026_07_21.csv
+lakewood_0ccc1f1b-f5df-4287-a2a1-fff4dc7b0b37/2026_07_21/tenable_export_2026_07_21.csv
+```
+
+**Path components:**
+
+| Part | Source | Example |
+|------|--------|---------|
+| `tenant_slug` | `tenants.slug` DB lookup | `cedarfalls` |
+| `tenant_id` | JWT `custom:tenant_id` claim | `ce1f05ce-...` |
+| `YYYY_MM_DD` | `scan_date` form field, or today if omitted | `2026_07_21` |
+| `filename` stem | Original uploaded filename (stem only) | `chrome_devices` |
+| `YYYY_MM_DD` (suffix) | Same date as folder | `2026_07_21` |
+| extension | Original uploaded file extension | `.csv` |
+
+The S3 key is stored in `scans.config["s3_key"]` so the raw file can be retrieved later via `GET /api/v1/scans/{id}/raw` or re-parsed via `POST /api/v1/snapshots/{date}/recalculate`.
 
 ---
 
