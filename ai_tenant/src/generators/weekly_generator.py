@@ -1,10 +1,10 @@
 """
-Weekly export generator — produces scan files from district state.
+Daily scan generator — produces scan files from district state.
 
 The set of scans generated is driven by config.tool_stack so each tenant
 can run a different parser combination without any Python changes.
 
-Called by the IT Admin agent every Monday (or on demand for accelerated mode).
+Called by the IT Admin agent every day (or on demand for accelerated mode).
 """
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
@@ -26,6 +26,9 @@ from src.generators.parsers import (
     fortigate_policy_generator,
     palo_alto_policy_generator,
     cisco_acl_generator,
+    intune_generator,
+    sentinel_generator,
+    azure_ad_generator,
 )
 
 if TYPE_CHECKING:
@@ -140,13 +143,31 @@ _GENERATOR_MAP: dict = {
         "txt",
         "Cisco ACL Export",
     ),
+    "intune": (
+        lambda state: intune_generator.generate(state),
+        "intune_devices_{date}.csv",
+        "csv",
+        "Microsoft Intune Device Export",
+    ),
+    "sentinel": (
+        lambda state, config=None: sentinel_generator.generate(state, config),
+        "sentinel_incidents_{date}.json",
+        "json",
+        "Microsoft Sentinel Incidents",
+    ),
+    "azure_ad": (
+        lambda state: azure_ad_generator.generate(state),
+        "azure_ad_users_{date}.csv",
+        "csv",
+        "Azure AD User Export",
+    ),
 }
 
 # active_directory expands into two scans (computers + users)
 _AD_EXPANSION = ["active_directory_computers", "active_directory_users"]
 
 
-def generate_weekly_scans(state: DistrictState, config: "TenantConfig") -> list[ScanSpec]:
+def generate_daily_scans(state: DistrictState, config: "TenantConfig") -> list[ScanSpec]:
     """
     Generate scan files for the current sim_date.
     The set of scans is determined by config.tool_stack.
@@ -174,3 +195,6 @@ def generate_weekly_scans(state: DistrictState, config: "TenantConfig") -> list[
             ))
 
     return specs
+
+# Backward-compat alias
+generate_weekly_scans = generate_daily_scans

@@ -508,13 +508,21 @@ def upload_scan(
                 today=today_str, stale_cutoff=stale_cutoff,
             )
 
+    # Wall-clock time used for last_seen_at on network edges.
+    # last_seen_at drives the 30-day staleness filter in Pattern 7/8/9.
+    # Using upload time (not session_time from CSV) ensures edges remain
+    # "active" as long as scans keep arriving — regardless of the sim_date
+    # or the timestamp embedded in the source CSV.
+    # first_seen_at still records the original session_time for historical context.
+    now_network = datetime.utcnow().isoformat()
+
     for conn in result.connections:
         src_raw = conn.source_raw_id or ""
         tgt_raw = conn.target_raw_id or ""
         if not src_raw or not tgt_raw:
             continue
         protocol = conn.edge_type.value if conn.edge_type else "Unknown"
-        session_ts = conn.session_time or datetime.utcnow().isoformat()
+        session_ts = conn.session_time or now_network
 
         # CIDR-based connections (firewall policy parsers: palo_alto_policy,
         # fortigate_policy, cisco_acl) emit source_raw_id / target_raw_id as
@@ -533,14 +541,14 @@ def upload_scan(
                 WHERE tgt.ip_address STARTS WITH $tgt_prefix
                   AND src <> tgt
                 MERGE (src)-[r:CAN_REACH {protocol: $protocol, port: $port}]->(tgt)
-                ON CREATE SET r.first_seen_at = $ts, r.last_seen_at = $ts,
+                ON CREATE SET r.first_seen_at = $ts, r.last_seen_at = $now_ts,
                               r.from_policy = true
-                ON MATCH SET  r.last_seen_at = $ts
+                ON MATCH SET  r.last_seen_at = $now_ts
                 """,
                 tid=tenant_id,
                 src_prefix=src_prefix, tgt_prefix=tgt_prefix,
                 protocol=protocol, port=conn.port or 0,
-                ts=session_ts,
+                ts=session_ts, now_ts=now_network,
             )
             continue
 
@@ -566,14 +574,14 @@ def upload_scan(
                 tgt.severity = 'low', tgt.cvss_score = 0.0, tgt.has_cve = false,
                 tgt.provider = $provider, tgt.metadata = '{}'
             MERGE (src)-[r:CAN_REACH {protocol: $protocol, port: $port}]->(tgt)
-            ON CREATE SET r.first_seen_at = $session_ts, r.last_seen_at = $session_ts
-            ON MATCH SET  r.last_seen_at = $session_ts
+            ON CREATE SET r.first_seen_at = $session_ts, r.last_seen_at = $now_ts
+            ON MATCH SET  r.last_seen_at = $now_ts
             """,
             tenant_id=tenant_id,
             src_ip=src_ip, src_id=f"{tenant_id}:{src_ip}", src_external=src_external,
             tgt_ip=tgt_ip, tgt_id=f"{tenant_id}:{tgt_ip}", tgt_external=tgt_external,
             protocol=protocol, port=conn.port or 0, provider=parser.PRODUCT_SLUG,
-            session_ts=session_ts,
+            session_ts=session_ts, now_ts=now_network,
         )
 
     now = datetime.utcnow()

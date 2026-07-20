@@ -1,0 +1,294 @@
+{
+  "tenant_id": "ce1f05ce-81cb-44c5-9942-67a2945e6707",
+  "tenant_name": "Cedar Falls Unified School District",
+  "tenant_slug": "cedarfalls",
+  "location": "Cedar Falls, Iowa",
+  "sim_start_date": "2025-08-01",
+
+  "it_admin_email": "jdoe@cedarfalls.k12.ia.us",
+  "cto_email": "slarsen@cedarfalls.k12.ia.us",
+  "domain": "cedarfalls.k12.ia.us",
+  "student_domain": "cedarfalls.k12.ia.us",
+
+  "network_zones": {
+    "server":  "10.1.1",
+    "staff":   "10.20",
+    "student": "10.2",
+    "guest":   "10.3",
+    "mgmt":    "10.4",
+    "printer": "10.5",
+    "dmz":     "10.6",
+    "iot":     "10.7"
+  },
+
+  "sites": [
+    { "code": "DO",   "name": "District Office & Technology Center", "staff_subnet": "10.1.10", "student_subnet": null },
+    { "code": "CFHS", "name": "Cedar Falls High School",             "staff_subnet": "10.1.20", "student_subnet": "10.2.20" },
+    { "code": "CFMS", "name": "Cedar Falls Middle School",           "staff_subnet": "10.1.30", "student_subnet": "10.2.30" },
+    { "code": "PJHS", "name": "Peet Junior High",                   "staff_subnet": "10.1.40", "student_subnet": "10.2.40" },
+    { "code": "HES",  "name": "Hansen Elementary",                  "staff_subnet": "10.1.50", "student_subnet": "10.2.50" },
+    { "code": "LES",  "name": "Lincoln Elementary",                  "staff_subnet": "10.1.60", "student_subnet": "10.2.60" },
+    { "code": "OHES", "name": "Orchard Hill Elementary",             "staff_subnet": "10.1.70", "student_subnet": "10.2.70" }
+  ],
+
+  "initial_counts": {
+    "windows_endpoints": 320,
+    "chromebooks": 1800,
+    "staff_users": 386,
+    "servers": 8,
+    "network_devices": 49
+  },
+
+  "endpoint_growth": {
+    "monthly_addition": 5,
+    "end_of_year_target": 380
+  },
+
+  "tool_stack": [
+    "defender_endpoint",
+    "tenable",
+    "active_directory",
+    "cisco_meraki",
+    "intune",
+    "chrome_management",
+    "sentinel",
+    "azure_ad"
+  ],
+
+  "expected_attack_paths": [
+    "AP-K12-001",
+    "AP-K12-002",
+    "AP-K12-003",
+    "AP-K12-005",
+    "AP-K12-008"
+  ],
+
+  "permanent_servers": [
+    {
+      "id": "dev-srv-001",
+      "name": "dc01",
+      "fqdn": "dc01.cedarfalls.k12.ia.us",
+      "os": "Windows Server",
+      "os_platform": "Windows Server",
+      "os_version": "10.0.17763.5329",
+      "role": "Primary Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.1.1.10",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-002",
+      "name": "dc02",
+      "fqdn": "dc02.cedarfalls.k12.ia.us",
+      "os": "Windows Server",
+      "os_platform": "Windows Server",
+      "os_version": "10.0.17763.5329",
+      "role": "Secondary Domain Controller",
+      "public_ip": "",
+      "internal_ip": "10.1.1.11",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-003",
+      "name": "sis01",
+      "fqdn": "sis01.cedarfalls.k12.ia.us",
+      "os": "Windows Server",
+      "os_platform": "Windows Server",
+      "os_version": "10.0.14393.7159",
+      "role": "SIS",
+      "public_ip": "203.0.113.20",
+      "internal_ip": "10.1.1.20",
+      "zone": "Server-VLAN",
+      "risk": "Critical",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-004",
+      "name": "fs01",
+      "fqdn": "fs01.cedarfalls.k12.ia.us",
+      "os": "Windows Server",
+      "os_platform": "Windows Server",
+      "os_version": "10.0.17763.5329",
+      "role": "File Server",
+      "public_ip": "",
+      "internal_ip": "10.1.1.30",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-005",
+      "name": "mail01",
+      "fqdn": "mail01.cedarfalls.k12.ia.us",
+      "os": "Windows Server",
+      "os_platform": "Windows Server",
+      "os_version": "10.0.17763.5329",
+      "role": "Mail Relay",
+      "public_ip": "",
+      "internal_ip": "10.1.1.40",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-006",
+      "name": "backup01",
+      "fqdn": "backup01.cedarfalls.k12.ia.us",
+      "os": "Windows Server",
+      "os_platform": "Windows Server",
+      "os_version": "10.0.20348.2340",
+      "role": "Backup Server",
+      "public_ip": "",
+      "internal_ip": "10.1.1.50",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-007",
+      "name": "print01",
+      "fqdn": "print01.cedarfalls.k12.ia.us",
+      "os": "Windows Server",
+      "os_platform": "Windows Server",
+      "os_version": "10.0.14393.7159",
+      "role": "Print Server",
+      "public_ip": "",
+      "internal_ip": "10.1.1.60",
+      "zone": "Server-VLAN",
+      "risk": "High",
+      "enabled": true,
+      "is_server": true
+    },
+    {
+      "id": "dev-srv-008",
+      "name": "app01",
+      "fqdn": "app01.cedarfalls.k12.ia.us",
+      "os": "Windows Server",
+      "os_platform": "Windows Server",
+      "os_version": "10.0.17763.5329",
+      "role": "Student Records Database",
+      "public_ip": "",
+      "internal_ip": "10.1.1.70",
+      "zone": "Server-VLAN",
+      "risk": "Medium",
+      "enabled": true,
+      "is_server": true
+    }
+  ],
+
+  "permanent_vulnerabilities": [
+    {
+      "cve": "CVE-2023-46604",
+      "cvss": 9.8,
+      "risk": "Critical",
+      "asset_fqdn": "sis01.cedarfalls.k12.ia.us",
+      "port": 61616,
+      "name": "Apache ActiveMQ Remote Code Execution",
+      "plugin_id": 184720,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2023-23397",
+      "cvss": 9.8,
+      "risk": "Critical",
+      "asset_fqdn": "WIN-STAFF-042",
+      "port": 445,
+      "name": "Microsoft Outlook NTLM Hash Disclosure",
+      "plugin_id": 172741,
+      "permanent": true
+    },
+    {
+      "cve": "CVE-2021-1675",
+      "cvss": 8.8,
+      "risk": "High",
+      "asset_fqdn": "print01.cedarfalls.k12.ia.us",
+      "port": 445,
+      "name": "Windows Print Spooler Remote Code Execution (PrintNightmare)",
+      "plugin_id": 151327,
+      "permanent": true
+    }
+  ],
+
+  "permanent_users": [
+    {
+      "sam": "jdoe",
+      "display": "John Doe",
+      "email": "jdoe@cedarfalls.k12.ia.us",
+      "enabled": true,
+      "groups": ["Domain Admins", "Enterprise Admins", "IT-Staff", "Staff"],
+      "permanent": true
+    },
+    {
+      "sam": "mwilson",
+      "display": "Mary Wilson",
+      "email": "mwilson@cedarfalls.k12.ia.us",
+      "enabled": true,
+      "groups": ["Domain Admins", "IT-Staff", "Staff"],
+      "permanent": true
+    },
+    {
+      "sam": "svc.powerschool",
+      "display": "PowerSchool Service",
+      "email": "svc.powerschool@cedarfalls.k12.ia.us",
+      "enabled": true,
+      "groups": ["Service-Accounts", "SIS-Admins", "Domain Users"],
+      "permanent": true
+    },
+    {
+      "sam": "svc.backup",
+      "display": "Veeam Backup Service",
+      "email": "svc.backup@cedarfalls.k12.ia.us",
+      "enabled": true,
+      "groups": ["Domain Admins", "Backup-Operators", "Service-Accounts"],
+      "permanent": true
+    },
+    {
+      "sam": "superintendent",
+      "display": "Susan Larsen",
+      "email": "slarsen@cedarfalls.k12.ia.us",
+      "enabled": true,
+      "groups": ["District-Leadership", "All-Staff", "Staff"],
+      "permanent": true
+    },
+    {
+      "sam": "principal.cfhs",
+      "display": "David Kim",
+      "email": "dkim@cedarfalls.k12.ia.us",
+      "enabled": true,
+      "groups": ["Building-Principals", "All-Staff", "Staff"],
+      "permanent": true
+    }
+  ],
+
+  "permanent_alert": {
+    "device": "WIN-STAFF-050",
+    "user": "kpark",
+    "display_name": "Kevin Park",
+    "alert_title": "Suspicious outbound C2 connection",
+    "mitre_technique": "T1071",
+    "severity": "Medium",
+    "description": "Outbound beacon to known C2 infrastructure. Low and slow — fires every school day. Device compromised via phishing May 2025. Drives AP-K12-001.",
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+  },
+
+  "flat_network_misconfiguration": {
+    "src_vlan": "Student",
+    "src_subnet": "10.2",
+    "dst_vlan": "Server",
+    "dst_subnet": "10.1.1",
+    "port": 445,
+    "protocol": "SMB",
+    "disposition": "allow",
+    "description": "Student VLAN can reach Server VLAN on port 445. Meraki ACL was never configured. Permanent. Drives AP-K12-008."
+  }
+}

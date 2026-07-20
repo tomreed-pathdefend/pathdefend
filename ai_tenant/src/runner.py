@@ -72,7 +72,7 @@ def cmd_weekly(slug: str, _pm_reports: list | None = None) -> int:
     pm = PMAgent(config)
 
     logger.info(f"[Runner] Starting weekly cycle for tenant: {slug}")
-    upload_summary = it_admin.run_weekly_upload()
+    upload_summary = it_admin.run_daily_upload()
     sim_date = upload_summary.get("sim_date", datetime.utcnow().date().isoformat())
     audit_result = auditor.run_audit(sim_date)
 
@@ -220,7 +220,7 @@ def cmd_daily_scan(slug: str) -> int:
 
     it_admin = ITAdminAgent(config)
     try:
-        it_admin.run_weekly_upload()
+        it_admin.run_daily_upload()
     except Exception as exc:
         logger.warning(f"[Runner:{slug}] Upload failed: {exc}")
         return 1
@@ -232,7 +232,7 @@ def _run_daily_upload_silent(config) -> None:
     from src.agents.it_admin import ITAdminAgent
     it_admin = ITAdminAgent(config)
     try:
-        it_admin.run_weekly_upload()
+        it_admin.run_daily_upload()
     except Exception as exc:
         logger.warning(f"[Runner:{config.slug}] Daily upload failed: {exc}")
 
@@ -244,7 +244,7 @@ def _run_weekly_silent(config) -> None:
     from src.agents.csat_scorer import CSATScorer
     it_admin = ITAdminAgent(config)
     auditor = AuditorAgent(config)
-    summary = it_admin.run_weekly_upload()
+    summary = it_admin.run_daily_upload()
     sim_date = summary.get("sim_date", datetime.utcnow().date().isoformat())
     auditor.run_audit(sim_date)
     try:

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "bef5610b-f4f1-6985-a180-ecfe048831a6",
+    "displayName": "Suspicious outbound C2 connection",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CommandAndControl"
+    ],
+    "techniques": [
+      "T1071"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-050"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.51"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-20T10:30:06Z"
+  },
+  {
+    "id": "ec045f37-6303-8ab9-e6d3-5c2834a847b3",
+    "displayName": "New local administrator account created",
+    "severity": "Low",
+    "status": "New",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [
+      "T1136"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-039"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.40"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-20T12:09:33Z"
+  },
+  {
+    "id": "821969c3-3aa9-d6af-2d4d-7efa5a391177",
+    "displayName": "SMB lateral movement attempt",
+    "severity": "High",
+    "status": "New",
+    "tactics": [
+      "LateralMovement"
+    ],
+    "techniques": [
+      "T1021.002"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-048"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.49"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-20T09:08:50Z"
+  }
+]

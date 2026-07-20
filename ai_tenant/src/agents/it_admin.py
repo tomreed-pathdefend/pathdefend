@@ -2,13 +2,13 @@
 IT Admin agent — simulates the IT Admin for this tenant's school district.
 
 Responsibilities:
-  1. Generate weekly scan exports from district state
+  1. Generate daily scan exports from district state
   2. Upload each scan to the PathDefend backend
   3. Wait for processing to complete
   4. Log results to logs/upload_log.jsonl
   5. Return upload summary for the Auditor to evaluate
 
-Runs every Monday (or on demand in accelerated mode).
+Runs every day (advance 1) or on demand for accelerated mode.
 """
 import json
 import logging
@@ -16,7 +16,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 
 from src.generators.district_state import load_state
-from src.generators.weekly_generator import generate_weekly_scans, ScanSpec
+from src.generators.weekly_generator import generate_daily_scans, ScanSpec
 from src.client.pathdefend_client import PathDefendClient
 
 if TYPE_CHECKING:
@@ -30,17 +30,17 @@ class ITAdminAgent:
         self._config = config
         self._log_file = config.logs_dir / "upload_log.jsonl"
 
-    def run_weekly_upload(self) -> dict:
+    def run_daily_upload(self) -> dict:
         """
-        Generate and upload all weekly scans.
+        Generate and upload all daily scans.
         Returns a summary dict consumed by the Auditor agent.
         """
         state = load_state(self._config)
         sim_date = state.sim_date
-        scans = generate_weekly_scans(state, self._config)
+        scans = generate_daily_scans(state, self._config)
 
         logger.info(
-            f"[ITAdmin:{self._config.slug}] Starting weekly upload "
+            f"[ITAdmin:{self._config.slug}] Starting daily upload "
             f"for sim_date={sim_date} ({len(scans)} scans)"
         )
 
@@ -72,6 +72,9 @@ class ITAdminAgent:
             f"{summary['total_uploaded']}/{len(scans)} scans, {len(errors)} errors"
         )
         return summary
+
+    # Backward-compat alias
+    run_weekly_upload = run_daily_upload
 
     def _upload_one(self, client: PathDefendClient, spec: ScanSpec, sim_date: str) -> dict:
         """Upload a single scan file. Returns result dict. Retries once on timeout."""
