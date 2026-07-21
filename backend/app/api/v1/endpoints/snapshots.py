@@ -363,6 +363,43 @@ def _replay_scans_to_neo4j(scans: list, tenant_id: str, neo4j) -> dict:
         except Exception as exc:
             logger.warning(f"Server type repair failed (non-fatal): {exc}")
 
+    # ── Section 6f: HAS_ACCESS edges for identity/credential paths ─────────
+    # Mirrors scans.py section 6f exactly. Without this step, AP-K12-005
+    # (Staff Credential → DC) and AP-K12-017 (Service Account → DC) never
+    # fire after a recalculate because Pattern 5/11 traverse HAS_ACCESS edges.
+    from datetime import datetime as _dtnow, timezone as _tz
+    has_identity_nodes = neo4j.run(
+        "MATCH (n:Asset {tenant_id: $tid, type: 'Identity'}) RETURN count(n) AS cnt",
+        tid=tenant_id,
+    ).single()
+    if has_identity_nodes and (has_identity_nodes["cnt"] or 0) > 0:
+        now_ts = _dtnow.now(_tz.utc)
+        # Remove stale HAS_ACCESS edges to non-HVT targets
+        neo4j.run(
+            """
+            MATCH (id:Asset {tenant_id: $tid, type: 'Identity'})
+                  -[r:HAS_ACCESS]->
+                  (target:Asset {tenant_id: $tid})
+            WHERE NOT coalesce(target.high_value_target, false)
+            DELETE r
+            """,
+            tid=tenant_id,
+        )
+        # Create HAS_ACCESS edges from every Identity node to every HVT critical server
+        neo4j.run(
+            """
+            MATCH (id:Asset {tenant_id: $tid, type: 'Identity'})
+            MATCH (dc:Asset {tenant_id: $tid})
+            WHERE dc.critical = true AND coalesce(dc.high_value_target, false) = true
+            AND NOT id.critical
+            MERGE (id)-[r:HAS_ACCESS {protocol: 'Kerberos', port: 88}]->(dc)
+            ON CREATE SET r.inferred = true, r.first_seen_at = $now, r.last_seen_at = $now
+            ON MATCH SET  r.last_seen_at = $now
+            """,
+            tid=tenant_id,
+            now=now_ts,
+        )
+
     return {"replayed_scans": replayed, "assets_merged": total_assets}
 
 
