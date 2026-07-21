@@ -226,6 +226,13 @@ export interface ScanHistory {
   total_weeks: number
 }
 
+export interface PathRecommendation {
+  category: "entry" | "path" | "target"
+  title: string
+  action: string
+  grant_note?: string
+}
+
 export interface AttackPathSummary {
   id: string
   pattern_id: string
@@ -238,6 +245,7 @@ export interface AttackPathSummary {
   cves?: string[]
   risk_score?: number
   target_blast_radius?: number
+  recommendations?: PathRecommendation[]
 }
 
 export interface DailySnapshotSummary {

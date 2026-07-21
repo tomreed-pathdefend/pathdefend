@@ -56,6 +56,139 @@ _K12_TECHNIQUES = {
     "AP-K12-017": ["T1078.003", "T1098", "T1003.001"],
 }
 
+# ── Per-path remediation recommendations ──────────────────────────────────────
+# Each entry: (entry_title, entry_action, path_title, path_action,
+#              target_title, target_action, grant_note | None)
+# entry_title may contain the placeholder "{cves}" which is replaced at runtime
+# with the detected CVE IDs when cves are present.
+
+_K12_RECOMMENDATIONS: dict[str, tuple] = {
+    "AP-K12-001": (
+        "Enable MFA on all staff accounts",
+        "Require MFA for Office 365 and AD authentication. Deploy quarterly phishing simulation training.",
+        "Restrict Kerberos from workstations",
+        "Block ports 88/389 from the staff workstation VLAN to domain controllers except via jump server. Enable Entra ID Conditional Access.",
+        "Protect Domain Admin credentials",
+        "Add all Domain Admin accounts to the Protected Users security group. Enable Windows Defender Credential Guard on domain controllers.",
+        None,
+    ),
+    "AP-K12-002": (
+        "Require MFA for all vendor VPN access",
+        "Mandate MFA + certificate for every vendor VPN connection. Rotate all shared vendor credentials immediately.",
+        "Isolate vendor VPN in a DMZ VLAN",
+        "Terminate vendor VPN sessions in a DMZ VLAN with explicit firewall rules — no default-allow to internal servers.",
+        "Remove SIS from direct internet access",
+        "Place the SIS server behind a WAF. Enable application allow-listing (Windows Defender Application Control) on the SIS server.",
+        "Eligible for SLCGP/E-Rate funding",
+    ),
+    "AP-K12-003": (
+        "Patch {cves} on this server immediately",
+        "Apply the security update for the affected service. If patching is not possible, disable the vulnerable component and block its exposed port at the perimeter.",
+        "Block the vulnerable port from untrusted networks",
+        "Add a firewall rule to block inbound connections to the CVE-affected port from all VLANs except the required application tier.",
+        "Restrict database access to the app tier only",
+        "Allow database connections (ports 1433/3306/5432) only from the designated application server IP. Enable SQL audit logging.",
+        None,
+    ),
+    "AP-K12-004": (
+        "Block outbound student device traffic to server VLANs",
+        "Configure Chrome Management policies to restrict student devices to internet-only access. Isolate students to a dedicated SSID.",
+        "Add one Meraki ACL rule",
+        "Deny traffic from the student VLAN to the server VLAN on ports 445, 389, 88, 3389. This single rule also eliminates AP-K12-008.",
+        "Restrict server VLAN access to staff VLAN only",
+        "Enable Meraki anomaly alerting on any student-to-server traffic. Server VLAN ACL should default-deny from student subnets.",
+        "Eligible for SLCGP/E-Rate funding",
+    ),
+    "AP-K12-005": (
+        "Enable MFA for all staff AD logins",
+        "Enforce MFA via Microsoft Entra ID Conditional Access. Block authentication from unmanaged or unknown devices.",
+        "Restrict AD authentication to managed devices",
+        "Block ports 389/88 from any IP outside the staff or server VLAN. Require device compliance policy before granting AD tokens.",
+        "Implement tiered administration for DCs",
+        "Domain controllers should only accept admin connections from a jump server. Enable Defender for Identity to alert on unusual Kerberos requests.",
+        None,
+    ),
+    "AP-K12-006": (
+        "Fix the upstream path that reaches the pivot server",
+        "The pivot server became reachable via AP-K12-001, AP-K12-002, or AP-K12-003. Fix that path first to break this chain.",
+        "Segment the server VLAN internally",
+        "Domain controllers should not have direct SMB or SQL access to SIS/database servers. Apply Windows Firewall host-based rules on every server.",
+        "Remove excess service account permissions",
+        "Service accounts should have database-only access — never Domain Admin. Audit and remove all unnecessary memberships in privileged groups.",
+        None,
+    ),
+    "AP-K12-007": (
+        "Automate the employee separation workflow",
+        "Disable AD accounts within 24h of separation; delete after 90 days. Tie the process to HR system triggers.",
+        "Enable 802.1X port-based authentication",
+        "Disabled accounts should be unable to obtain a Kerberos ticket or DHCP lease. 802.1X ensures only active, enrolled devices join the network.",
+        "Alert on any disabled account generating traffic",
+        "Enable Defender for Identity: 'Suspicious activity from disabled account.' Review all disabled accounts with network activity in the last 30 days.",
+        None,
+    ),
+    "AP-K12-008": (
+        "Restrict student device access to internet-only",
+        "Deploy a dedicated student SSID with no access to any internal IP. Apply Chrome Management policies to block local network browsing.",
+        "Apply the same Meraki ACL as AP-K12-004",
+        "One ACL rule — deny student VLAN to server VLAN on port 445 — eliminates both AP-K12-004 and AP-K12-008. Verify L3 firewall rule order.",
+        "Enable Meraki IDS on the student VLAN",
+        "Any SMB connection attempt from a student IP to a server IP should trigger an intrusion detection alert.",
+        None,
+    ),
+    "AP-K12-009": (
+        "Remove direct database port access from non-app hosts",
+        "Only the designated application server IP should be allowed to connect to the database port. All other hosts should be blocked.",
+        "Block SQL ports at both VLAN and host level",
+        "Add a Meraki ACL to block ports 1433/3306/5432/1521 from all VLANs except the app server subnet. Apply Windows Firewall rules on the DB server itself.",
+        "Enable SQL audit logging",
+        "Enable SQL Server audit to detect unexpected connections. Rotate the SA/admin password. Disable SQL Server Browser service if not required.",
+        None,
+    ),
+    "AP-K12-016": (
+        "Block RDP port 3389 at the perimeter firewall",
+        "No RDP should be directly internet-accessible. Require VPN authentication before RDP is reachable. Enable Account Lockout: 5 failures / 15-minute window.",
+        "Disable RDP on all servers except the RD Gateway",
+        "Move all remote access through a single Remote Desktop Gateway with MFA. Disable RDP on all other servers.",
+        "Enable NLA and brute-force alerting",
+        "Require Network Level Authentication on all RDP-enabled servers. Enable Defender for Endpoint alert on T1110 (Brute Force).",
+        None,
+    ),
+    "AP-K12-017": (
+        "Remove service accounts from Domain Admins",
+        "Audit with Get-ADGroupMember 'Domain Admins' and remove any 'svc.' accounts. Migrate to Group Managed Service Accounts (gMSA) for auto-rotating passwords.",
+        "Restrict service account access to required resources only",
+        "Service accounts should have access only to the specific server and service they need — never to all domain resources.",
+        "Alert on service account access to DCs",
+        "Enable Defender for Identity: any service account authenticating to a domain controller outside business hours should trigger an alert.",
+        "Eligible for SLCGP/E-Rate funding",
+    ),
+}
+
+
+def _get_path_recommendations(pattern_id: str, cves: list[str]) -> list[dict]:
+    """Return the three remediation cards for a given attack pattern.
+
+    The Fix Entry title supports a {cves} placeholder that is replaced with the
+    detected CVE IDs when present, producing specific guidance instead of generic text.
+    """
+    row = _K12_RECOMMENDATIONS.get(pattern_id)
+    if not row:
+        return []
+    entry_title, entry_action, path_title, path_action, target_title, target_action, grant_note = row
+
+    if "{cves}" in entry_title and cves:
+        entry_title = entry_title.replace("{cves}", ", ".join(cves[:2]))
+    elif "{cves}" in entry_title:
+        entry_title = entry_title.replace("{cves}", "the CVE")
+
+    recs = [
+        {"category": "entry",  "title": entry_title,  "action": entry_action},
+        {"category": "path",   "title": path_title,   "action": path_action,
+         **({"grant_note": grant_note} if grant_note else {})},
+        {"category": "target", "title": target_title, "action": target_action},
+    ]
+    return recs
+
 
 # ── Node helpers ──────────────────────────────────────────────────────────────
 
@@ -626,6 +759,7 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
             "intermediate_nodes": intermediate_nodes,
             "techniques": _derive_techniques(p["node_ids"], p.get("path_edges", []), nodes_map, pid, p.get("cves")),
             "cves": p.get("cves", []),
+            "recommendations": _get_path_recommendations(pid, p.get("cves", [])),
             "risk_score": _path_risk_score(p["node_ids"], p.get("path_edges", []), nodes_map),
             # Retained for blast radius lookup; stripped before final return
             "_last_nid": all_nids[-1] if all_nids else "",

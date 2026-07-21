@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, Suspense } from "rea
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { GitBranch, AlertTriangle, Filter, ChevronRight, PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronsLeft, ChevronsRight, Calendar, ExternalLink, RefreshCw, Loader2 } from "lucide-react";
-import { api, type Scan, type DailySnapshotDetail, type AttackPathSummary, type TenantAsset } from "@/lib/api";
+import { api, type Scan, type DailySnapshotDetail, type AttackPathSummary, type TenantAsset, type PathRecommendation } from "@/lib/api";
 import { getMitreTechnique, mitreUrl } from "@/lib/mitre";
 import DatePageNav from "@/components/DatePageNav";
 import dynamic from "next/dynamic";
@@ -294,133 +294,13 @@ function blastBadge(br: number) {
   );
 }
 
-interface PathRecommendation {
-  category: "entry" | "path" | "target";
-  title: string;
-  action: string;
-  grantNote?: string;
-}
+function RecommendationsPanel({ recommendations }: { recommendations?: PathRecommendation[] }) {
+  if (!recommendations || recommendations.length === 0) return null;
 
-const _REC_DATA: Record<string, [string, string, string, string, string, string, string?]> = {
-  // pattern_id → [entryTitle, entryAction, pathTitle, pathAction, targetTitle, targetAction, grantNote?]
-  "AP-K12-001": [
-    "Enable MFA on all staff accounts",
-    "Require MFA for Office 365 and AD authentication. Deploy quarterly phishing simulation training.",
-    "Restrict Kerberos from workstations",
-    "Block port 88/389 from the staff workstation VLAN to domain controllers except via jump server. Enable Entra ID Conditional Access.",
-    "Protect Domain Admin credentials",
-    "Add all Domain Admin accounts to the Protected Users security group. Enable Windows Defender Credential Guard on domain controllers.",
-  ],
-  "AP-K12-002": [
-    "Require MFA for all vendor VPN access",
-    "Mandate MFA + certificate for every vendor VPN connection. Rotate all shared vendor credentials immediately.",
-    "Isolate vendor VPN in a DMZ VLAN",
-    "Terminate vendor VPN sessions in a DMZ VLAN with explicit firewall rules — no default-allow to internal servers.",
-    "Remove SIS from direct internet access",
-    "Place the SIS server behind a WAF. Enable application allow-listing (Windows Defender Application Control) on the SIS server.",
-    "Eligible for SLCGP/E-Rate funding",
-  ],
-  "AP-K12-003": [
-    "Patch the CVE on this server immediately",
-    "Apply the security update for the affected service. If patching is not possible, disable the vulnerable component and block its exposed port at the perimeter.",
-    "Block the vulnerable port from untrusted networks",
-    "Add a firewall rule to block inbound connections to the CVE-affected port from all VLANs except the required application tier.",
-    "Restrict database access to the app tier only",
-    "Allow database connections (ports 1433/3306/5432) only from the designated application server IP. Enable SQL audit logging.",
-  ],
-  "AP-K12-004": [
-    "Block outbound student device traffic to server VLANs",
-    "Configure Chrome Management policies to restrict student devices to internet-only access. Isolate students to a dedicated SSID.",
-    "Add one Meraki ACL rule",
-    "Deny traffic from the student VLAN (10.2.x) to the server VLAN (10.1.x) on ports 445, 389, 88, 3389. This single rule also eliminates AP-K12-008.",
-    "Restrict server VLAN access to staff VLAN only",
-    "Enable Meraki anomaly alerting on any student-to-server traffic. Server VLAN ACL should default-deny from student subnets.",
-    "Eligible for SLCGP/E-Rate funding",
-  ],
-  "AP-K12-005": [
-    "Enable MFA for all staff AD logins",
-    "Enforce MFA via Microsoft Entra ID Conditional Access. Block authentication from unmanaged or unknown devices.",
-    "Restrict AD authentication to managed devices",
-    "Block ports 389/88 from any IP outside the staff or server VLAN. Require device compliance policy before granting AD tokens.",
-    "Implement tiered administration for DCs",
-    "Domain controllers should only accept admin connections from a jump server. Enable Defender for Identity to alert on unusual Kerberos requests.",
-  ],
-  "AP-K12-006": [
-    "Fix the upstream path that reaches the pivot server",
-    "The pivot server became reachable via AP-K12-001, AP-K12-002, or AP-K12-003. Fix that path first to break this chain.",
-    "Segment the server VLAN internally",
-    "Domain controllers should not have direct SMB or SQL access to SIS/database servers. Apply Windows Firewall host-based rules on every server.",
-    "Remove excess service account permissions",
-    "Service accounts should have database-only access — never Domain Admin. Audit and remove all unnecessary memberships in privileged groups.",
-  ],
-  "AP-K12-007": [
-    "Automate the employee separation workflow",
-    "Disable AD accounts within 24h of separation; delete after 90 days. Tie the process to HR system triggers (Microsoft Identity Governance or PowerShell).",
-    "Enable 802.1X port-based authentication",
-    "Disabled accounts should be unable to obtain a Kerberos ticket or DHCP lease. 802.1X ensures only active, enrolled devices join the network.",
-    "Alert on any disabled account generating traffic",
-    "Enable Defender for Identity: 'Suspicious activity from disabled account.' Review all disabled accounts with network activity in the last 30 days.",
-  ],
-  "AP-K12-008": [
-    "Restrict student device access to internet-only",
-    "Deploy a dedicated student SSID with no access to any internal IP. Apply Chrome Management policies to block local network browsing.",
-    "Apply the same Meraki ACL as AP-K12-004",
-    "One ACL rule — deny student VLAN to server VLAN on port 445 — eliminates both AP-K12-004 and AP-K12-008. Verify L3 firewall rule order.",
-    "Enable Meraki IDS on the student VLAN",
-    "Any SMB connection attempt from a student IP to a server IP should trigger an intrusion detection alert.",
-  ],
-  "AP-K12-009": [
-    "Remove direct database port access from non-app hosts",
-    "Only the designated application server IP should be allowed to connect to the database port. All other hosts should be blocked.",
-    "Block SQL ports at both VLAN and host level",
-    "Add a Meraki ACL to block ports 1433/3306/5432/1521 from all VLANs except the app server subnet. Apply Windows Firewall rules on the DB server itself.",
-    "Enable SQL audit logging",
-    "Enable SQL Server audit to detect unexpected connections. Rotate the SA/admin password. Disable SQL Server Browser service if not required.",
-  ],
-  "AP-K12-016": [
-    "Block RDP port 3389 at the perimeter firewall",
-    "No RDP should be directly internet-accessible. Require VPN authentication before RDP is reachable. Enable Account Lockout: 5 failures / 15-minute window.",
-    "Disable RDP on all servers except the RD Gateway",
-    "Move all remote access through a single Remote Desktop Gateway with MFA (Entra ID NPS extension). Disable RDP on all other servers.",
-    "Enable NLA and brute-force alerting",
-    "Require Network Level Authentication on all RDP-enabled servers. Enable Defender for Endpoint alert on T1110 (Brute Force).",
-  ],
-  "AP-K12-017": [
-    "Remove service accounts from Domain Admins",
-    "Audit: run Get-ADGroupMember 'Domain Admins' and remove any account with a 'svc.' prefix. Migrate to Group Managed Service Accounts (gMSA) for auto-rotating passwords.",
-    "Restrict service account access to required resources only",
-    "Service accounts should have access only to the specific server and service they need — never to all domain resources.",
-    "Alert on service account access to DCs",
-    "Enable Defender for Identity: any service account authenticating to a domain controller outside business hours should trigger an alert.",
-    "Eligible for SLCGP/E-Rate funding",
-  ],
-};
-
-function getPathRecommendations(patternId: string, cves?: string[]): PathRecommendation[] {
-  const row = _REC_DATA[patternId];
-  if (!row) return [];
-  const [entryTitle, entryAction, pathTitle, pathAction, targetTitle, targetAction, grantNote] = row;
-
-  // Dynamic CVE substitution in Fix Entry
-  const resolvedEntryTitle = cves && cves.length > 0
-    ? `Patch ${cves.slice(0, 2).join(", ")} on this server`
-    : entryTitle;
-
-  return [
-    { category: "entry",  title: resolvedEntryTitle, action: entryAction },
-    { category: "path",   title: pathTitle,           action: pathAction,  grantNote: grantNote },
-    { category: "target", title: targetTitle,         action: targetAction },
-  ];
-}
-
-function RecommendationsPanel({ patternId, cves }: { patternId: string; cves?: string[] }) {
-  const recs = getPathRecommendations(patternId, cves);
-  if (recs.length === 0) return null;
-
-  const catConfig = {
-    entry:  { label: "Fix Entry",     dot: "bg-red-500",    border: "border-red-200 dark:border-red-800/50",    bg: "bg-red-50 dark:bg-red-900/10" },
-    path:   { label: "Cut the Path",  dot: "bg-amber-500",  border: "border-amber-200 dark:border-amber-800/50", bg: "bg-amber-50 dark:bg-amber-900/10" },
-    target: { label: "Harden Target", dot: "bg-green-500",  border: "border-green-200 dark:border-green-800/50", bg: "bg-green-50 dark:bg-green-900/10" },
+  const catConfig: Record<string, { label: string; dot: string; border: string; bg: string }> = {
+    entry:  { label: "Fix Entry",     dot: "bg-red-500",   border: "border-red-200 dark:border-red-800/50",    bg: "bg-red-50 dark:bg-red-900/10" },
+    path:   { label: "Cut the Path",  dot: "bg-amber-500", border: "border-amber-200 dark:border-amber-800/50", bg: "bg-amber-50 dark:bg-amber-900/10" },
+    target: { label: "Harden Target", dot: "bg-green-500", border: "border-green-200 dark:border-green-800/50", bg: "bg-green-50 dark:bg-green-900/10" },
   };
 
   return (
@@ -429,14 +309,14 @@ function RecommendationsPanel({ patternId, cves }: { patternId: string; cves?: s
         Recommended Actions
       </div>
       <div className="space-y-2">
-        {recs.map((rec) => {
-          const cfg = catConfig[rec.category];
+        {recommendations.map((rec) => {
+          const cfg = catConfig[rec.category] ?? catConfig.target;
           return (
             <div key={rec.category} className={`rounded-lg border p-3 ${cfg.border} ${cfg.bg}`}>
               <div className="flex items-center gap-2 mb-1">
                 <span className={`w-2 h-2 rounded-full flex-shrink-0 ${cfg.dot}`} />
                 <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide flex-shrink-0">{cfg.label}</span>
-                {rec.grantNote && (
+                {rec.grant_note && (
                   <span className="ml-auto text-xs px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-700/40">
                     Grant eligible
                   </span>
@@ -1178,7 +1058,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                       </div>
                     </div>
                   )}
-                  <RecommendationsPanel patternId={selectedPath.pattern_id} cves={selectedPath.cves} />
+                  <RecommendationsPanel recommendations={selectedPath.recommendations} />
                 </div>
               ) : snapHighlightedPathKeys.size > 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center p-8">
@@ -1291,7 +1171,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                   </div>
                 </div>
               )}
-              <RecommendationsPanel patternId={selectedPath.pattern_id} cves={selectedPath.cves} />
+              <RecommendationsPanel recommendations={selectedPath.recommendations} />
             </div>
           ) : (
             <div className="flex-1 border border-gray-200 dark:border-gray-800 rounded-xl flex items-center justify-center text-center p-12" style={{ background: "var(--surface)" }}>
