@@ -72,8 +72,10 @@ def list_network_edges(
         if protocol and proto.lower() != protocol.lower():
             continue
 
-        last_seen = rec["last_seen_at"] or ""
-        first_seen = rec["first_seen_at"] or ""
+        # Neo4j returns DateTime objects for datetime properties — convert to
+        # ISO string first so [:10] slicing works reliably.
+        last_seen = str(rec["last_seen_at"]) if rec["last_seen_at"] is not None else ""
+        first_seen = str(rec["first_seen_at"]) if rec["first_seen_at"] is not None else ""
         edge_last_date = last_seen[:10]
         edge_first_date = first_seen[:10]
         # "Active on date X" semantics: first_seen <= date_to AND last_seen >= date_from
@@ -96,8 +98,8 @@ def list_network_edges(
             "tgt_critical": bool(rec["tgt_critical"]),
             "protocol":     proto,
             "port":         port_str,
-            "first_seen_at": rec["first_seen_at"] or "",
-            "last_seen_at":  rec["last_seen_at"] or "",
+            "first_seen_at": first_seen,
+            "last_seen_at":  last_seen,
         })
 
     return {
