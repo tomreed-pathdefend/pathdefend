@@ -581,14 +581,23 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
     raw_candidates.sort(key=lambda p: sev_order.get(p["severity"], 0), reverse=True)
 
     # Dedup: one path per (entry_type, entry_internet_facing, entry_subnet, target_id)
+    # For Identity entries, subnet is always empty (no IP), so we split on whether the
+    # account is a service account (svc.*) vs staff. This allows AP-K12-017 (service
+    # account paths) and AP-K12-005 (staff credential paths) to coexist for the same
+    # target node instead of service-account paths consuming all dedup slots first.
     seen_patterns: set[tuple] = set()
     paths_out: list[dict] = []
     for candidate in raw_candidates:
         entry_snap = nodes_map.get(candidate["_first_nid"], {})
+        entry_name = entry_snap.get("name", "").lower()
+        is_svc = entry_snap.get("type", "") == "Identity" and (
+            entry_name.startswith("svc.") or entry_name.startswith("svc-")
+        )
+        entry_bucket = ip_subnet(entry_snap.get("ip_address", "")) or ("svc" if is_svc else "staff")
         pattern_key = (
             entry_snap.get("type", ""),
             entry_snap.get("internet_facing", False),
-            ip_subnet(entry_snap.get("ip_address", "")),
+            entry_bucket,
             candidate["_last_nid"],
         )
         if pattern_key in seen_patterns:
