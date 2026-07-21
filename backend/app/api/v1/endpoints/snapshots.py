@@ -14,7 +14,7 @@ from app.core.database import get_db
 from app.core.neo4j import get_neo4j
 from app.models.daily_snapshot import DailySnapshot
 from app.models.scan import Scan, ScanStatus
-from app.utils.attack_path_runner import run_attack_paths
+from app.utils.attack_path_runner import run_attack_paths, _get_path_recommendations
 from app.utils.k12_inference import risk_score_from_paths
 from app.utils.template_coverage import get_tenant_coverage
 
@@ -78,11 +78,20 @@ def get_snapshot(
     if not row:
         raise HTTPException(status_code=404, detail=f"No snapshot for {snapshot_date}")
 
+    def _inject_recommendations(paths: list) -> list:
+        for p in paths:
+            if not p.get("recommendations"):
+                p["recommendations"] = _get_path_recommendations(
+                    p.get("id") or p.get("pattern_id", ""),
+                    p.get("cves", []),
+                )
+        return paths
+
     return {
         **_summary(row),
-        "attack_paths": row.attack_paths or [],
-        "new_paths": row.new_paths or [],
-        "resolved_paths": row.resolved_paths or [],
+        "attack_paths": _inject_recommendations(list(row.attack_paths or [])),
+        "new_paths": _inject_recommendations(list(row.new_paths or [])),
+        "resolved_paths": _inject_recommendations(list(row.resolved_paths or [])),
         "new_assets": row.new_assets or [],
     }
 
