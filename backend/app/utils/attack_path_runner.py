@@ -836,7 +836,7 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
         r["target_blast_radius"] = br
         # W-006: composite sort score — risk_score weighted 60%, blast radius 40%
         r["composite_score"] = round(
-            r["risk_score"] * 0.6 + (br / max_br) * 0.4 * 100.0, 1
+            min(r["risk_score"] * 0.6 + (br / max_br) * 0.4 * 100.0, 100.0), 1
         )
 
     # W-006: Sort by composite_score (blast-radius-aware) instead of risk_score alone

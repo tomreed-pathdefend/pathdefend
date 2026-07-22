@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, Suspense } from "rea
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { GitBranch, AlertTriangle, Filter, ChevronRight, PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronsLeft, ChevronsRight, Calendar, ExternalLink, RefreshCw, Loader2 } from "lucide-react";
-import { api, type Scan, type DailySnapshotDetail, type AttackPathSummary, type TenantAsset, type PathRecommendation, type EntryAsset } from "@/lib/api";
+import { api, type Scan, type DailySnapshotDetail, type AttackPathSummary, type TenantAsset, type PathRecommendation } from "@/lib/api";
 import { getMitreTechnique, mitreUrl } from "@/lib/mitre";
 import DatePageNav from "@/components/DatePageNav";
 import dynamic from "next/dynamic";
@@ -338,7 +338,6 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
   const [error, setError] = useState("");
   const [recalculating, setRecalculating] = useState(false);
   const [selectedPath, setSelectedPath] = useState<AttackPathSummary | null>(null);
-  const [entryAssetsOpen, setEntryAssetsOpen] = useState(false);
   const [snapshotView, setSnapshotView] = useState<"list" | "graph">("graph");
   const [snapshotLayout, setSnapshotLayout] = useState<LayoutType>("horizontal");
   const [availableDates, setAvailableDates] = useState<string[]>([]);
@@ -751,7 +750,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                   return (
                     <button
                       key={i}
-                      onClick={() => { setSelectedPath(isSelected ? null : path); setEntryAssetsOpen(false); setSnapSelectedNode(null); setSnapSelectedEdge(null); setSnapHighlightedPathKeys(new Set()); }}
+                      onClick={() => { setSelectedPath(isSelected ? null : path); setSnapSelectedNode(null); setSnapSelectedEdge(null); setSnapHighlightedPathKeys(new Set()); }}
                       className={`w-full text-left border rounded-xl p-4 transition-all ${
                         isSelected
                           ? "border-blue-600/50 bg-blue-600/5"
@@ -826,6 +825,9 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                   const chain = [selectedPath.entry, ...(selectedPath.intermediate_nodes ?? []), selectedPath.target];
                   return chain.slice(0, -1).map((n, i) => ({ source: n, target: chain[i + 1] }));
                 })() : []}
+                entryNodeId={selectedPath?.entry}
+                entryAssets={selectedPath?.entry_assets}
+                entryCount={selectedPath?.total_entry_count}
                 onNodeClick={(node) => {
                   setSnapSelectedNode(node as GraphNode);
                   setSnapSelectedEdge(null);
@@ -971,40 +973,6 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                                   <span className="text-xs px-1 py-0.5 rounded border bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400">{nodeType}</span>
                                   {node?.critical && <span className="text-xs px-1 py-0.5 rounded border bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-600/30 text-orange-700 dark:text-orange-400">critical</span>}
                                   {node?.internet_facing && <span className="text-xs px-1 py-0.5 rounded border bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-600/30 text-purple-700 dark:text-purple-400">internet-facing</span>}
-                                  {/* Entry assets tooltip — only on the entry step */}
-                                  {isFirst && selectedPath.entry_assets && selectedPath.entry_assets.length > 0 && (
-                                    <div className="relative">
-                                      <span
-                                        className="cursor-default text-xs px-1.5 py-0.5 rounded border bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-600/30 text-blue-700 dark:text-blue-400 font-medium"
-                                        onMouseEnter={() => setEntryAssetsOpen(true)}
-                                        onMouseLeave={() => setEntryAssetsOpen(false)}
-                                      >
-                                        {selectedPath.total_entry_count ?? selectedPath.entry_assets.length} devices
-                                      </span>
-                                      {entryAssetsOpen && (
-                                        <div
-                                          className="absolute left-0 top-full mt-1.5 z-50 w-64 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-xl p-2"
-                                          onMouseEnter={() => setEntryAssetsOpen(true)}
-                                          onMouseLeave={() => setEntryAssetsOpen(false)}
-                                        >
-                                          <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-1 mb-1.5">
-                                            Entry Assets · {selectedPath.total_entry_count ?? selectedPath.entry_assets.length}
-                                            {(selectedPath.total_entry_count ?? 0) > selectedPath.entry_assets.length && (
-                                              <span className="ml-1 font-normal normal-case text-gray-400">first {selectedPath.entry_assets.length}</span>
-                                            )}
-                                          </div>
-                                          <div className="space-y-0.5 max-h-52 overflow-y-auto">
-                                            {selectedPath.entry_assets.map((a) => (
-                                              <div key={a.id} className="flex items-center gap-2 px-1.5 py-1 rounded">
-                                                <span className="text-xs font-mono text-gray-900 dark:text-white flex-1 truncate">{a.name || a.id}</span>
-                                                {a.ip_address && <span className="text-xs text-gray-400 font-mono flex-shrink-0">{a.ip_address}</span>}
-                                              </div>
-                                            ))}
-                                          </div>
-                                        </div>
-                                      )}
-                                    </div>
-                                  )}
                                 </div>
 
                                 {/* Node name */}
@@ -1782,6 +1750,7 @@ function AttackPathsInner() {
           </div>
         </div>
       ))}
+
     </div>
   );
 }

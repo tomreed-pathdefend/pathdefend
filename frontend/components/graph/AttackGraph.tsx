@@ -17,6 +17,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { computeLayout, type LayoutType } from "./layouts";
 import { mitreUrl } from "@/lib/mitre";
+import { type EntryAsset } from "@/lib/api";
 
 export interface GraphNode {
   id: string;
@@ -49,6 +50,9 @@ interface Props {
   layout: LayoutType;
   colorMode?: "dark" | "light";
   showEdgeLabels?: boolean;
+  entryNodeId?: string;
+  entryAssets?: EntryAsset[];
+  entryCount?: number;
 }
 
 const NODE_COLORS: Record<string, string> = {
@@ -94,6 +98,8 @@ interface AttackNodeData {
   cves: Array<{ cve: string; cvss: number; name: string }>;
   alerts: Array<{ technique: string; category: string; severity: string }>;
   identities: Array<{ display_name: string | null; groups: string[] }>;
+  entry_assets: EntryAsset[];
+  entry_count: number;
   [key: string]: unknown;
 }
 
@@ -115,7 +121,7 @@ const TOOLTIP_STYLE: React.CSSProperties = {
 
 function AttackNode({ data, selected }: NodeProps) {
   const d = data as AttackNodeData;
-  const [hoveredBadge, setHoveredBadge] = useState<"alerts" | "vulns" | "identity" | null>(null);
+  const [hoveredBadge, setHoveredBadge] = useState<"alerts" | "vulns" | "identity" | "entry_assets" | null>(null);
   const bg = NODE_COLORS[d.nodeType] ?? "#6b7280";
 
   // Selection priority: clicked (cyan) > path-highlighted (blue) > severity color
@@ -321,6 +327,47 @@ function AttackNode({ data, selected }: NodeProps) {
           )}
         </div>
       )}
+
+      {/* Entry assets badge — shown on the entry node when a path is selected */}
+      {d.entry_assets && d.entry_assets.length > 0 && (
+        <div
+          onMouseEnter={() => setHoveredBadge("entry_assets")}
+          onMouseLeave={() => setHoveredBadge(null)}
+          style={{ position: "relative", marginTop: 5 }}
+        >
+          <span style={{
+            fontSize: 10, color: "#60a5fa", fontWeight: 600,
+            cursor: "default", userSelect: "none", textDecoration: "underline dotted",
+          }}>
+            📱 {d.entry_count || d.entry_assets.length} device{(d.entry_count || d.entry_assets.length) !== 1 ? "s" : ""}
+          </span>
+
+          {hoveredBadge === "entry_assets" && (
+            <div style={{ ...TOOLTIP_STYLE, minWidth: 220 }}>
+              <div style={{ fontSize: 10, fontWeight: 700, color: "#60a5fa", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                Entry Assets ({d.entry_count || d.entry_assets.length})
+                {d.entry_count > d.entry_assets.length && (
+                  <span style={{ fontWeight: 400, color: "#6b7280", marginLeft: 4 }}>first {d.entry_assets.length}</span>
+                )}
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 3, maxHeight: 180, overflowY: "auto" }}>
+                {d.entry_assets.map((a) => (
+                  <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    <span style={{ fontSize: 10, fontFamily: "monospace", color: "#e5e7eb", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {a.name || a.id}
+                    </span>
+                    {a.ip_address && (
+                      <span style={{ fontSize: 9, color: "#6b7280", fontFamily: "monospace", flexShrink: 0 }}>
+                        {a.ip_address}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -369,6 +416,9 @@ export default function AttackGraph({
   layout,
   colorMode = "dark",
   showEdgeLabels = true,
+  entryNodeId,
+  entryAssets,
+  entryCount,
 }: Props) {
   const [rfNodes, setRFNodes, onNodesChange] = useNodesState<RFNode>([]);
   const [rfEdges, setRFEdges, onEdgesChange] = useEdgesState<RFEdge>([]);
@@ -401,6 +451,8 @@ export default function AttackGraph({
         cves: n.cves ?? [],
         alerts: n.alerts ?? [],
         identities: n.identities ?? [],
+        entry_assets: [],
+        entry_count: 0,
         _original: n,
       },
     }));
@@ -441,7 +493,12 @@ export default function AttackGraph({
     setRFNodes((prev) =>
       prev.map((n) => ({
         ...n,
-        data: { ...n.data, highlighted: highlighted.has(n.id) },
+        data: {
+          ...n.data,
+          highlighted: highlighted.has(n.id),
+          entry_assets: n.id === entryNodeId ? (entryAssets ?? []) : [],
+          entry_count: n.id === entryNodeId ? (entryCount ?? 0) : 0,
+        },
       }))
     );
 
@@ -487,7 +544,7 @@ export default function AttackGraph({
       })
     );
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [highlightNodeIds, highlightEdges, selectedEdgeKey, layoutVersion, colorMode, showEdgeLabels]);
+  }, [highlightNodeIds, highlightEdges, selectedEdgeKey, layoutVersion, colorMode, showEdgeLabels, entryNodeId, entryAssets, entryCount]);
 
   // ── Effect 3: Zoom to path nodes only when highlight CHANGES (not on layout) ─
   // Separate from Effect 2 so layout recomputes don't re-trigger zoom-to-path.
