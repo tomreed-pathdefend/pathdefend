@@ -970,6 +970,30 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                                   <span className="text-xs px-1 py-0.5 rounded border bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400">{nodeType}</span>
                                   {node?.critical && <span className="text-xs px-1 py-0.5 rounded border bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-600/30 text-orange-700 dark:text-orange-400">critical</span>}
                                   {node?.internet_facing && <span className="text-xs px-1 py-0.5 rounded border bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-600/30 text-purple-700 dark:text-purple-400">internet-facing</span>}
+                                  {/* Entry assets tooltip — only on the entry step */}
+                                  {isFirst && selectedPath.entry_assets && selectedPath.entry_assets.length > 0 && (
+                                    <div className="relative group/ea">
+                                      <span className="cursor-default text-xs px-1.5 py-0.5 rounded border bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-600/30 text-blue-700 dark:text-blue-400 font-medium">
+                                        {selectedPath.total_entry_count ?? selectedPath.entry_assets.length} devices
+                                      </span>
+                                      <div className="absolute left-0 top-full mt-1.5 z-50 hidden group-hover/ea:block w-64 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-xl p-2">
+                                        <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-1 mb-1.5">
+                                          Entry Assets · {selectedPath.total_entry_count ?? selectedPath.entry_assets.length}
+                                          {(selectedPath.total_entry_count ?? 0) > selectedPath.entry_assets.length && (
+                                            <span className="ml-1 font-normal normal-case text-gray-400">first {selectedPath.entry_assets.length}</span>
+                                          )}
+                                        </div>
+                                        <div className="space-y-0.5 max-h-52 overflow-y-auto">
+                                          {selectedPath.entry_assets.map((a) => (
+                                            <div key={a.id} className="flex items-center gap-2 px-1.5 py-1 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                                              <span className="text-xs font-mono text-gray-900 dark:text-white flex-1 truncate">{a.name || a.id}</span>
+                                              {a.ip_address && <span className="text-xs text-gray-400 font-mono flex-shrink-0">{a.ip_address}</span>}
+                                            </div>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
                                 </div>
 
                                 {/* Node name */}
@@ -1026,27 +1050,6 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                       </div>
                     );
                   })()}
-
-                  {/* Entry Assets */}
-                  {selectedPath.entry_assets && selectedPath.entry_assets.length > 0 && (
-                    <div className="mb-5">
-                      <div className="text-xs text-gray-500 uppercase font-medium tracking-wide mb-3">
-                        Entry Assets · {selectedPath.total_entry_count ?? selectedPath.entry_count ?? selectedPath.entry_assets.length}
-                        {(selectedPath.total_entry_count ?? 0) > selectedPath.entry_assets.length && (
-                          <span className="ml-1 text-gray-400">(showing first {selectedPath.entry_assets.length})</span>
-                        )}
-                      </div>
-                      <div className="space-y-1">
-                        {selectedPath.entry_assets.map((a) => (
-                          <div key={a.id} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800">
-                            <span className="text-xs font-mono text-gray-900 dark:text-white flex-1 truncate">{a.name || a.id}</span>
-                            {a.ip_address && <span className="text-xs text-gray-400 font-mono flex-shrink-0">{a.ip_address}</span>}
-                            <span className="text-xs text-gray-500 flex-shrink-0">{a.type}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
 
                   {/* MITRE ATT&CK techniques */}
                   {selectedPath.techniques && selectedPath.techniques.length > 0 && (
