@@ -91,6 +91,39 @@ class ITAdminAgent:
         )
         return summary
 
+    def generate_local_only(self) -> dict:
+        """
+        Generate scan files for the current sim_date and save them locally.
+        Does NOT upload to the backend — for manual upload testing.
+        Returns a summary with paths to saved files.
+        """
+        state = load_state(self._config)
+        sim_date = state.sim_date
+        scans = generate_daily_scans(state, self._config)
+
+        logger.info(
+            f"[ITAdmin:{self._config.slug}] Generating {len(scans)} files locally "
+            f"for sim_date={sim_date} (no upload)"
+        )
+
+        upload_dir = self._config.logs_dir.parent / "scan-uploads" / sim_date
+        upload_dir.mkdir(parents=True, exist_ok=True)
+
+        saved = []
+        for spec in scans:
+            ext = spec.content_type if spec.content_type in ("json", "txt") else "csv"
+            local_path = upload_dir / f"{spec.parser_slug}.{ext}"
+            local_path.write_text(spec.file_content, encoding="utf-8")
+            saved.append(str(local_path))
+            logger.info(f"[ITAdmin:{self._config.slug}] Saved {local_path.name}")
+
+        return {
+            "tenant_slug": self._config.slug,
+            "sim_date": sim_date,
+            "files": saved,
+            "total_files": len(saved),
+        }
+
     # Backward-compat alias
     run_weekly_upload = run_daily_upload
 

@@ -184,23 +184,27 @@ def cmd_daily(slug: str, sim_date: str | None = None) -> int:
 
 
 def cmd_advance(slug: str, days: int, start_date: str | None = None) -> int:
-    """Advance district by N days — pure daily cadence: advance state + upload every day."""
+    """Advance district by N days — advances state and saves scan files locally.
+    Does NOT upload to the backend; use the UI to upload the generated files."""
     config = _load_config(slug)
     from src.state_engine.daily_engine import DailyEngine
     from src.generators.district_state import load_state
+    from src.agents.it_admin import ITAdminAgent
 
     engine = DailyEngine(config)
+    it_admin = ITAdminAgent(config)
     state = load_state(config, start_date=start_date)
     current = state.sim_date
 
-    logger.info(f"[Runner:{slug}] Advancing {days} days from {current}")
+    logger.info(f"[Runner:{slug}] Advancing {days} days from {current} (local files only, no upload)")
 
+    new_date = current
     for i in range(days):
         new_date = (
             datetime.fromisoformat(current) + timedelta(days=i + 1)
         ).date().isoformat()
         engine.run(sim_date=new_date)
-        _run_daily_upload_silent(config)
+        result = it_admin.generate_local_only()
         if (i + 1) % 30 == 0:
             logger.info(f"[Runner:{slug}] Day {i+1}/{days} ({new_date})")
 
