@@ -233,6 +233,13 @@ export interface PathRecommendation {
   grant_note?: string
 }
 
+export interface EntryAsset {
+  id: string
+  name: string
+  type: string
+  ip_address?: string | null
+}
+
 export interface AttackPathSummary {
   id: string
   pattern_id: string
@@ -246,6 +253,9 @@ export interface AttackPathSummary {
   risk_score?: number
   target_blast_radius?: number
   recommendations?: PathRecommendation[]
+  entry_assets?: EntryAsset[]
+  entry_count?: number
+  total_entry_count?: number
 }
 
 export interface DailySnapshotSummary {

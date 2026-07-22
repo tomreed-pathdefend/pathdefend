@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, Suspense } from "rea
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { GitBranch, AlertTriangle, Filter, ChevronRight, PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronsLeft, ChevronsRight, Calendar, ExternalLink, RefreshCw, Loader2 } from "lucide-react";
-import { api, type Scan, type DailySnapshotDetail, type AttackPathSummary, type TenantAsset, type PathRecommendation } from "@/lib/api";
+import { api, type Scan, type DailySnapshotDetail, type AttackPathSummary, type TenantAsset, type PathRecommendation, type EntryAsset } from "@/lib/api";
 import { getMitreTechnique, mitreUrl } from "@/lib/mitre";
 import DatePageNav from "@/components/DatePageNav";
 import dynamic from "next/dynamic";
@@ -1026,6 +1026,27 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                       </div>
                     );
                   })()}
+
+                  {/* Entry Assets */}
+                  {selectedPath.entry_assets && selectedPath.entry_assets.length > 0 && (
+                    <div className="mb-5">
+                      <div className="text-xs text-gray-500 uppercase font-medium tracking-wide mb-3">
+                        Entry Assets · {selectedPath.total_entry_count ?? selectedPath.entry_count ?? selectedPath.entry_assets.length}
+                        {(selectedPath.total_entry_count ?? 0) > selectedPath.entry_assets.length && (
+                          <span className="ml-1 text-gray-400">(showing first {selectedPath.entry_assets.length})</span>
+                        )}
+                      </div>
+                      <div className="space-y-1">
+                        {selectedPath.entry_assets.map((a) => (
+                          <div key={a.id} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800">
+                            <span className="text-xs font-mono text-gray-900 dark:text-white flex-1 truncate">{a.name || a.id}</span>
+                            {a.ip_address && <span className="text-xs text-gray-400 font-mono flex-shrink-0">{a.ip_address}</span>}
+                            <span className="text-xs text-gray-500 flex-shrink-0">{a.type}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {/* MITRE ATT&CK techniques */}
                   {selectedPath.techniques && selectedPath.techniques.length > 0 && (
