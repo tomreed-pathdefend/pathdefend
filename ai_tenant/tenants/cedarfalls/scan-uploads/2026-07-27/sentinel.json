@@ -1,0 +1,83 @@
+[
+  {
+    "id": "d066f9df-e5f1-d082-60cf-f38506064dae",
+    "displayName": "Suspicious outbound C2 connection",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CommandAndControl"
+    ],
+    "techniques": [
+      "T1071"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-050"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.51"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-27T08:51:49Z"
+  },
+  {
+    "id": "0958f545-2c36-df58-181e-6fb3ddeec9f6",
+    "displayName": "New local administrator account created",
+    "severity": "Low",
+    "status": "New",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [
+      "T1136"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-092"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.93"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-27T14:38:14Z"
+  },
+  {
+    "id": "7f2c41b4-cbac-62d0-2da3-524460210ccf",
+    "displayName": "Credential dumping tool signature detected",
+    "severity": "High",
+    "status": "New",
+    "tactics": [
+      "CredentialAccess"
+    ],
+    "techniques": [
+      "T1003"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-005"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.6"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-27T07:59:15Z"
+  }
+]

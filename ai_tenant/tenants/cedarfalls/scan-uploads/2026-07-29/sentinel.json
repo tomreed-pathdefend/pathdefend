@@ -1,0 +1,83 @@
+[
+  {
+    "id": "a71607a2-6ba6-f03a-fb05-5046f92d0d29",
+    "displayName": "Suspicious outbound C2 connection",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CommandAndControl"
+    ],
+    "techniques": [
+      "T1071"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-050"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.51"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-29T16:06:19Z"
+  },
+  {
+    "id": "a8559ed0-98a4-f6cc-78c8-65a3eede2e3b",
+    "displayName": "New local administrator account created",
+    "severity": "Low",
+    "status": "New",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [
+      "T1136"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-058"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.59"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-29T07:56:37Z"
+  },
+  {
+    "id": "71b95552-5af3-fd34-d856-3c3c5ef94c95",
+    "displayName": "New local administrator account created",
+    "severity": "Low",
+    "status": "New",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [
+      "T1136"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-097"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.98"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-29T16:09:07Z"
+  }
+]

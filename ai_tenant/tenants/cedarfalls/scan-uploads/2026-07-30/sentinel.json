@@ -1,0 +1,83 @@
+[
+  {
+    "id": "fdb90376-d1af-fac6-ad09-6abf0c8c26a7",
+    "displayName": "Suspicious outbound C2 connection",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CommandAndControl"
+    ],
+    "techniques": [
+      "T1071"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-050"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.51"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-30T15:45:19Z"
+  },
+  {
+    "id": "fb40722a-0727-6562-69c3-d2cb7b12d6a6",
+    "displayName": "Credential dumping tool signature detected",
+    "severity": "High",
+    "status": "New",
+    "tactics": [
+      "CredentialAccess"
+    ],
+    "techniques": [
+      "T1003"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-054"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.55"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-30T07:20:09Z"
+  },
+  {
+    "id": "23e32dc0-efbd-dd87-29fb-4db685603918",
+    "displayName": "SMB lateral movement attempt",
+    "severity": "High",
+    "status": "New",
+    "tactics": [
+      "LateralMovement"
+    ],
+    "techniques": [
+      "T1021.002"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-007"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.8"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-30T15:54:49Z"
+  }
+]

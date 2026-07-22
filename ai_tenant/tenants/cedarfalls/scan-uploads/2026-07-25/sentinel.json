@@ -1,0 +1,56 @@
+[
+  {
+    "id": "89362581-ad2e-a0ca-2852-63c1dd1834ea",
+    "displayName": "Multiple failed login attempts detected",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CredentialAccess"
+    ],
+    "techniques": [
+      "T1110"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-027"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.28"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-25T16:53:38Z"
+  },
+  {
+    "id": "49da7f1f-9c5a-d4c6-d939-3b916ece48d9",
+    "displayName": "New local administrator account created",
+    "severity": "Low",
+    "status": "New",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [
+      "T1136"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-049"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.50"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-25T09:18:01Z"
+  }
+]

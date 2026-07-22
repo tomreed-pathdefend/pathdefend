@@ -1,0 +1,2 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-07-24", "cve": "CVE-2024-1709", "cvss": 10.0, "asset_fqdn": "print01.cedarfalls.k12.ia.us", "name": "ConnectWise ScreenConnect Auth Bypass"}
+{"type": "CVE_PATCHED", "sim_date": "2026-07-24", "cve": "CVE-2022-41082", "asset_fqdn": "fs01.cedarfalls.k12.ia.us"}

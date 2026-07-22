@@ -1,0 +1,1 @@
+{"type": "CVE_PUBLISHED", "sim_date": "2026-07-29", "cve": "CVE-2024-30080", "cvss": 9.8, "asset_fqdn": "fs01.cedarfalls.k12.ia.us", "name": "Windows MSMQ Remote Code Execution"}

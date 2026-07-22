@@ -25,6 +25,8 @@ execute and uses DB-stored names. Falls back to hardcoded defaults if db=None.
 """
 from __future__ import annotations
 
+from collections import defaultdict
+
 
 # ── K-12 catalogue (fallback — overridden by DB when db session is provided) ──
 
@@ -720,6 +722,9 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
     # target node instead of service-account paths consuming all dedup slots first.
     seen_patterns: set[tuple] = set()
     paths_out: list[dict] = []
+    paths_keys: list[tuple] = []   # parallel to paths_out — stores pattern_key for each survivor
+    bucket_assets: dict[tuple, list[dict]] = defaultdict(list)
+    bucket_seen_ids: dict[tuple, set[str]] = defaultdict(set)
     for candidate in raw_candidates:
         entry_snap = nodes_map.get(candidate["_first_nid"], {})
         entry_name = entry_snap.get("name", "").lower()
@@ -733,10 +738,32 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
             entry_bucket,
             candidate["_last_nid"],
         )
+        # Accumulate all entry assets for this bucket (before dedup check)
+        entry_id = entry_snap.get("id", candidate["_first_nid"])
+        if entry_id not in bucket_seen_ids[pattern_key]:
+            bucket_seen_ids[pattern_key].add(entry_id)
+            bucket_assets[pattern_key].append({
+                "id": entry_id,
+                "name": entry_snap.get("name", ""),
+                "type": entry_snap.get("type", ""),
+                "ip_address": entry_snap.get("ip_address"),
+            })
         if pattern_key in seen_patterns:
             continue
         seen_patterns.add(pattern_key)
         paths_out.append({k: v for k, v in candidate.items() if k not in ("_first_nid", "_last_nid")})
+        paths_keys.append(pattern_key)
+
+    # W-005 (entry_count): computed during dedup — see bucket_assets accumulation above.
+    # entry_count = total_entry_count = len(bucket_assets[pattern_key]).
+    # Note: bounded by Cypher LIMIT on each pattern query; accurate for all K-12 district sizes.
+    _MAX_ENTRY_ASSETS = 50
+    for i, p in enumerate(paths_out):
+        key = paths_keys[i]
+        all_assets = sorted(bucket_assets[key], key=lambda a: a["name"])
+        p["entry_assets"] = all_assets[:_MAX_ENTRY_ASSETS]
+        p["total_entry_count"] = len(all_assets)
+        p["entry_count"] = len(all_assets)
 
     # Assign K-12 pattern IDs and compute risk scores
     result = []
@@ -761,6 +788,9 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
             "cves": p.get("cves", []),
             "recommendations": _get_path_recommendations(pid, p.get("cves", [])),
             "risk_score": _path_risk_score(p["node_ids"], p.get("path_edges", []), nodes_map),
+            "entry_assets": p.get("entry_assets", []),
+            "total_entry_count": p.get("total_entry_count", 0),
+            "entry_count": p.get("entry_count", 0),
             # Retained for blast radius lookup; stripped before final return
             "_last_nid": all_nids[-1] if all_nids else "",
             "_entry_subnet": ip_subnet(nodes_map.get(all_nids[0], {}).get("ip_address", "") if all_nids else ""),
@@ -797,24 +827,6 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
 
     # W-006: Sort by composite_score (blast-radius-aware) instead of risk_score alone
     result.sort(key=lambda x: x.get("composite_score", 0.0), reverse=True)
-
-    # ── W-005: Phase B — Entry count per deduplicated path ────────────────────
-    # How many endpoints can reach each target? The dedup hides this from users.
-    # One batched query groups by target_nid; result attached as entry_count.
-    if target_nids:
-        for row in neo4j.run(
-            """
-            UNWIND $nids AS nid
-            MATCH (n:Asset {tenant_id: $tid, type: 'Endpoint'})-[:CAN_REACH*1..4]->(target:Asset {tenant_id: $tid, id: nid})
-            RETURN nid, count(DISTINCT n) AS cnt
-            """,
-            tid=tenant_id, nids=target_nids,
-        ):
-            entry_count_map_val = row["cnt"] or 0
-            # Attach to all paths sharing this target
-            for r in result:
-                if r.get("_last_nid") == row["nid"]:
-                    r["entry_count"] = entry_count_map_val
 
     # W-004: Phase C — Batch-enrich all path nodes with their CVEs ─────────────
     # Attach per-node CVE context so the UI can show which hop is the vulnerable one.
@@ -853,8 +865,6 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
         r.pop("_last_nid", None)
         r.pop("_entry_subnet", None)
         r.pop("_entry_type", None)
-        # Ensure entry_count is set even for paths with no Endpoint entry
-        r.setdefault("entry_count", 0)
 
     # ── W-001: Topology confidence ─────────────────────────────────────────────
     # Check ratio of inferred vs observed CAN_REACH edges for this tenant.

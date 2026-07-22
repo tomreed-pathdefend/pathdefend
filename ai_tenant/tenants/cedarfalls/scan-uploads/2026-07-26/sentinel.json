@@ -1,0 +1,29 @@
+[
+  {
+    "id": "71058d2c-5dc8-ead7-b438-b74894ad116e",
+    "displayName": "Credential dumping tool signature detected",
+    "severity": "High",
+    "status": "New",
+    "tactics": [
+      "CredentialAccess"
+    ],
+    "techniques": [
+      "T1003"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-088"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.89"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-26T07:13:34Z"
+  }
+]

@@ -106,13 +106,22 @@ export default function ScansPage() {
   const [loading, setLoading] = useState(true);
   const [showNew, setShowNew] = useState(false);
 
-  // Upload scan state
-  const [uploadName, setUploadName] = useState("");
-  const [parserSlug, setParserSlug] = useState("");
-  const [uploadFile, setUploadFile] = useState<File | null>(null);
+  // Batch upload state
+  type UploadStatus = "queued" | "uploading" | "completed" | "failed";
+  interface QueuedFile {
+    id: string;
+    file: File;
+    parserSlug: string;
+    name: string;
+    status: UploadStatus;
+    error?: string;
+  }
+  const [queue, setQueue] = useState<QueuedFile[]>([]);
+  const [isDragging, setIsDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState("");
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [finalizing, setFinalizing] = useState(false);
+  const [finalizeMsg, setFinalizeMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const batchFileInputRef = useRef<HTMLInputElement>(null);
 
   // Sort state — default: newest created_at first
   const [sortKey, setSortKey] = useState<SortKey>("created_at");
@@ -164,30 +173,113 @@ export default function ScansPage() {
     ? currentIdx !== -1 ? currentIdx < availableDates.length - 1 : availableDates.some((d) => d > currentDate)
     : false;
 
-  function closeModal() {
-    setShowNew(false);
-    setUploadError("");
-    setUploadName("");
-    setUploadFile(null);
-    setParserSlug("");
+  function guessSlug(filename: string): string {
+    const f = filename.toLowerCase();
+    if (f.includes("defender") && (f.includes("vuln") || f.includes("vulnerability"))) return "defender_vuln";
+    if (f.includes("defender") && f.includes("alert")) return "defender_alerts";
+    if (f.includes("defender") && f.includes("network")) return "defender_network";
+    if (f.includes("defender")) return "defender_endpoint";
+    if (f.includes("tenable") || f.includes("nessus")) return "tenable";
+    if (f.includes("qualys")) return "qualys";
+    if (f.includes("rapid7") || f.includes("insightvm")) return "rapid7";
+    if (f.includes("crowdstrike") && f.includes("detect")) return "crowdstrike_detections";
+    if (f.includes("crowdstrike") && f.includes("network")) return "crowdstrike_network";
+    if (f.includes("crowdstrike")) return "crowdstrike";
+    if (f.includes("sentinelone") && f.includes("network")) return "sentinelone_network";
+    if (f.includes("sentinelone") || f.includes("sentinel_one")) return "sentinelone";
+    if (f.includes("sentinel")) return "sentinel";
+    if (f.includes("meraki")) return "cisco_meraki";
+    if (f.includes("fortigate") || f.includes("fortinet")) return "fortigate";
+    if (f.includes("panorama")) return "panorama";
+    if (f.includes("sonicwall")) return "sonicwall";
+    if (f.includes("unifi") || f.includes("ubiquiti")) return "ubiquiti_unifi";
+    if (f.includes("active_directory") || f.includes("activedirectory") || f.includes("ad_export") || f.includes("adexport")) return "active_directory";
+    if (f.includes("azure_ad") || f.includes("azuread") || f.includes("entra")) return "azure_ad";
+    if (f.includes("chrome")) return "chrome_management";
+    if (f.includes("intune")) return "intune";
+    if (f.includes("jamf")) return "jamf";
+    if (f.includes("okta") && f.includes("syslog")) return "okta_syslog";
+    if (f.includes("okta")) return "okta";
+    if (f.includes("splunk")) return "splunk";
+    if (f.includes("carbon_black") || f.includes("carbonblack")) return "carbon_black";
+    if (f.includes("cortex")) return "cortex_xdr";
+    if (f.includes("sophos")) return "sophos";
+    if (f.includes("vpc_flow") || f.includes("vpcflow")) return "vpc_flow";
+    if (f.includes("nsg_flow") || f.includes("nsgflow")) return "azure_nsg_flow";
+    if (f.includes("gcp") && f.includes("flow")) return "gcp_vpc_flow";
+    if (f.includes("windows_event") || f.includes("windowsevent") || f.includes("evtx")) return "windows_event_logon";
+    if (f.includes("cisco_ise") || f.includes("ciscoise")) return "cisco_ise";
+    if (f.includes("google_workspace") || f.includes("workspace")) return "google_workspace";
+    if (f.includes("panw_iot") || f.includes("paloalto_iot")) return "panw_iot";
+    if (f.includes("aws") || f.includes("security_hub")) return "aws_security_hub";
+    if (f.includes("prisma")) return "prisma_cloud";
+    return "";
   }
 
-  async function handleUploadScan() {
-    if (!uploadName.trim() || !uploadFile) return;
+  function autoName(file: File): string {
+    const slug = guessSlug(file.name);
+    const label = slug
+      ? (PARSER_SLUGS.find((p) => p.value === slug)?.label ?? slug)
+      : file.name.replace(/\.(csv|json|txt)$/i, "");
+    const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    return `${label} · ${today}`;
+  }
+
+  function addFiles(files: FileList | File[]) {
+    const arr = Array.from(files).filter((f) => /\.(csv|json|txt)$/i.test(f.name));
+    if (!arr.length) return;
+    setQueue((prev) => [
+      ...prev,
+      ...arr.map((f) => ({
+        id: Math.random().toString(36).slice(2),
+        file: f,
+        parserSlug: guessSlug(f.name),
+        name: autoName(f),
+        status: "queued" as const,
+      })),
+    ]);
+  }
+
+  function closeUploadModal() {
+    if (uploading) return;
+    setShowNew(false);
+    setQueue([]);
+    setFinalizeMsg(null);
+    setIsDragging(false);
+  }
+
+  async function uploadAll() {
+    const queued = queue.filter((q) => q.status === "queued");
+    if (!queued.length) return;
     setUploading(true);
-    setUploadError("");
+    await Promise.all(queued.map(async (item) => {
+      setQueue((prev) => prev.map((q) => q.id === item.id ? { ...q, status: "uploading" } : q));
+      try {
+        const fd = new FormData();
+        fd.append("name", item.name);
+        fd.append("file", item.file);
+        if (item.parserSlug) fd.append("parser_slug", item.parserSlug);
+        const newScan = await api.uploadScan(fd);
+        setScans((prev) => [newScan, ...prev]);
+        setQueue((prev) => prev.map((q) => q.id === item.id ? { ...q, status: "completed" } : q));
+      } catch {
+        setQueue((prev) => prev.map((q) => q.id === item.id ? { ...q, status: "failed", error: "Upload failed — check file format" } : q));
+      }
+    }));
+    setUploading(false);
+  }
+
+  async function handleFinalize() {
+    setFinalizing(true);
+    setFinalizeMsg(null);
     try {
-      const fd = new FormData();
-      fd.append("name", uploadName.trim());
-      fd.append("file", uploadFile);
-      if (parserSlug) fd.append("parser_slug", parserSlug);
-      const newScan = await api.uploadScan(fd);
-      setScans((prev) => [newScan, ...prev]);
-      closeModal();
+      const today = new Date().toISOString().split("T")[0];
+      await api.recalculateSnapshot(today);
+      setFinalizeMsg({ ok: true, text: "Attack paths calculated — view results on the Attack Paths page." });
     } catch {
-      setUploadError("Failed to process file. Check format or select tool manually.");
+      setFinalizeMsg({ ok: false, text: "Calculation failed. Try again from the filter bar." });
     } finally {
-      setUploading(false);
+      setFinalizing(false);
     }
   }
 
@@ -323,7 +415,7 @@ export default function ScansPage() {
           onClick={() => setShowNew(true)}
           className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
         >
-          <Plus size={16} /> New Scan
+          <Upload size={16} /> Upload Files
         </button>
       </div>
       <DatePageNav date={currentDate} />
@@ -353,71 +445,136 @@ export default function ScansPage() {
         })}
       </div>
 
-      {/* New Scan Modal */}
+      {/* Batch Upload Modal */}
       {showNew && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="border border-gray-200 dark:border-gray-800 rounded-xl p-8 w-full max-w-md" style={{ background: "var(--surface)" }}>
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-5">New Scan</h2>
-            <div className="space-y-5">
+          <div
+            className="border border-gray-200 dark:border-gray-800 rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col"
+            style={{ background: "var(--surface)" }}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-800">
               <div>
-                <label className="block text-sm text-gray-500 dark:text-gray-400 mb-1.5">Scan Name</label>
-                <input
-                  type="text"
-                  value={uploadName}
-                  onChange={(e) => setUploadName(e.target.value)}
-                  placeholder="e.g. Defender Export — June 2026"
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-600 focus:outline-none focus:border-blue-600 text-sm"
-                />
+                <h2 className="text-base font-bold text-gray-900 dark:text-white">Upload Security Exports</h2>
+                <p className="text-xs text-gray-500 mt-0.5">Drop exports from Defender, Tenable, Meraki, AD, and any other tool. Tool is auto-detected from file content.</p>
               </div>
-              <div>
-                <label className="block text-sm text-gray-500 dark:text-gray-400 mb-1.5">File</label>
-                <div
-                  onClick={() => fileInputRef.current?.click()}
-                  className="w-full px-4 py-4 rounded-lg border border-dashed border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-sm text-center cursor-pointer hover:border-gray-500 transition-colors"
-                >
-                  {uploadFile ? (
-                    <span className="text-gray-900 dark:text-white">{uploadFile.name}</span>
-                  ) : (
-                    <span className="text-gray-500 flex items-center justify-center gap-2">
-                      <Upload size={14} /> Click to select CSV or JSON file
-                    </span>
-                  )}
-                </div>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".csv,.json"
-                  className="hidden"
-                  onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
-                />
+              <button onClick={closeUploadModal} className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-xl leading-none ml-4">×</button>
+            </div>
+
+            {/* Drop zone */}
+            <div className="px-6 pt-5">
+              <div
+                onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                onDragLeave={() => setIsDragging(false)}
+                onDrop={(e) => { e.preventDefault(); setIsDragging(false); addFiles(e.dataTransfer.files); }}
+                onClick={() => batchFileInputRef.current?.click()}
+                className={`w-full rounded-xl border-2 border-dashed py-8 flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors ${
+                  isDragging
+                    ? "border-blue-500 bg-blue-500/5"
+                    : "border-gray-300 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-500 bg-gray-50 dark:bg-gray-900/50"
+                }`}
+              >
+                <Upload size={24} className="text-gray-400" />
+                <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                  {isDragging ? "Drop files here" : "Drag & drop files, or click to browse"}
+                </p>
+                <p className="text-xs text-gray-400">CSV or JSON · multiple files supported</p>
               </div>
-              <div>
-                <label className="block text-sm text-gray-500 dark:text-gray-400 mb-1.5">Security Tool <span className="text-gray-500 dark:text-gray-600">(auto-detect if blank)</span></label>
-                <select
-                  value={parserSlug}
-                  onChange={(e) => setParserSlug(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-blue-600 text-sm"
-                >
-                  {PARSER_SLUGS.map((s) => (
-                    <option key={s.value} value={s.value}>{s.label}</option>
-                  ))}
-                </select>
+              <input
+                ref={batchFileInputRef}
+                type="file"
+                accept=".csv,.json"
+                multiple
+                className="hidden"
+                onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }}
+              />
+            </div>
+
+            {/* Queue list */}
+            {queue.length > 0 && (
+              <div className="flex-1 overflow-y-auto px-6 mt-4 space-y-2 min-h-0">
+                {queue.map((item) => (
+                  <div key={item.id} className="flex items-center gap-3 rounded-lg border border-gray-200 dark:border-gray-800 px-3 py-2.5 bg-gray-50 dark:bg-gray-900/40">
+                    {/* Status indicator */}
+                    <div className="flex-shrink-0 w-5 h-5 flex items-center justify-center">
+                      {item.status === "queued"    && <div className="w-2 h-2 rounded-full bg-gray-400" />}
+                      {item.status === "uploading" && <Loader2 size={14} className="animate-spin text-blue-400" />}
+                      {item.status === "completed" && <CheckCircle size={14} className="text-green-400" />}
+                      {item.status === "failed"    && <XCircle size={14} className="text-red-400" />}
+                    </div>
+
+                    {/* Name + filename */}
+                    <div className="flex-1 min-w-0">
+                      <div className="text-sm font-medium text-gray-900 dark:text-white truncate">{item.name}</div>
+                      <div className="text-xs text-gray-400 truncate">{item.file.name}</div>
+                      {item.error && <div className="text-xs text-red-400 mt-0.5">{item.error}</div>}
+                    </div>
+
+                    {/* Tool override */}
+                    <select
+                      value={item.parserSlug}
+                      disabled={item.status !== "queued"}
+                      onChange={(e) => setQueue((prev) => prev.map((q) => q.id === item.id ? { ...q, parserSlug: e.target.value } : q))}
+                      className="text-xs px-2 py-1 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 focus:outline-none disabled:opacity-50 max-w-[180px]"
+                    >
+                      {PARSER_SLUGS.map((s) => (
+                        <option key={s.value} value={s.value}>{s.label}</option>
+                      ))}
+                    </select>
+
+                    {/* Remove */}
+                    {item.status === "queued" && (
+                      <button
+                        onClick={() => setQueue((prev) => prev.filter((q) => q.id !== item.id))}
+                        className="text-gray-400 hover:text-red-400 transition-colors flex-shrink-0"
+                      >
+                        <X size={14} />
+                      </button>
+                    )}
+                  </div>
+                ))}
               </div>
-              {uploadError && <p className="text-red-400 text-sm">{uploadError}</p>}
-              <div className="flex gap-3 pt-2">
+            )}
+
+            {/* Footer */}
+            <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-800 mt-4 space-y-3">
+              {/* Finalize message */}
+              {finalizeMsg && (
+                <p className={`text-sm ${finalizeMsg.ok ? "text-green-400" : "text-red-400"}`}>{finalizeMsg.text}</p>
+              )}
+
+              {/* Calculate Attack Paths — shown after all uploads complete */}
+              {queue.length > 0 && queue.every((q) => q.status === "completed" || q.status === "failed") && (
                 <button
-                  onClick={closeModal}
-                  className="flex-1 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm font-medium transition-colors"
+                  onClick={handleFinalize}
+                  disabled={finalizing}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-green-600 hover:bg-green-500 disabled:opacity-50 text-white text-sm font-medium transition-colors"
                 >
-                  Cancel
+                  {finalizing ? <Loader2 size={14} className="animate-spin" /> : <GitBranch size={14} />}
+                  {finalizing ? "Calculating…" : "Calculate Attack Paths"}
                 </button>
+              )}
+
+              <div className="flex gap-3">
                 <button
-                  onClick={handleUploadScan}
-                  disabled={uploading || !uploadName.trim() || !uploadFile}
-                  className="flex-1 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                  onClick={closeUploadModal}
+                  disabled={uploading}
+                  className="flex-1 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm font-medium transition-colors disabled:opacity-50"
                 >
-                  {uploading ? "Processing..." : "Start Scan"}
+                  {queue.every((q) => q.status === "completed" || q.status === "failed") && queue.length > 0 ? "Close" : "Cancel"}
                 </button>
+                {queue.some((q) => q.status === "queued") && (
+                  <button
+                    onClick={uploadAll}
+                    disabled={uploading || queue.filter((q) => q.status === "queued").length === 0}
+                    className="flex-1 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                  >
+                    {uploading
+                      ? `Uploading ${queue.filter((q) => q.status === "uploading").length} of ${queue.filter((q) => q.status === "uploading" || q.status === "queued").length}…`
+                      : `Upload ${queue.filter((q) => q.status === "queued").length} file${queue.filter((q) => q.status === "queued").length !== 1 ? "s" : ""}`
+                    }
+                  </button>
+                )}
               </div>
             </div>
           </div>

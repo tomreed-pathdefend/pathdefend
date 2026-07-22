@@ -8,7 +8,7 @@ AI agent reference for this codebase. Start here, follow links into `docs/` for 
 
 PathDefend is **the cybersecurity attack path platform built specifically for K-12 school districts.**
 
-Districts upload exports from the tools they already have — Microsoft Defender, Google Workspace, Active Directory, Tenable, FortiGate, and 38 others — and PathDefend stitches them into a single attack graph that shows exactly how an attacker moves from a student Chromebook to the FERPA student records database. Pre-built K-12 templates include the exact attack path from the December 2024 PowerSchool breach. Reporting is designed for superintendents and school boards, not just security teams. Grant funding (SLCGP, E-Rate) is built into the product.
+Districts upload exports from the tools they already have — Microsoft Defender, Google Workspace, Active Directory, Tenable, FortiGate, and 39 others — and PathDefend stitches them into a single attack graph that shows exactly how an attacker moves from a student Chromebook to the FERPA student records database. Pre-built K-12 templates include the exact attack path from the December 2024 PowerSchool breach. Reporting is designed for superintendents and school boards, not just security teams. Grant funding (SLCGP, E-Rate) is built into the product.
 
 **The three-phase strategy (Amazon model):**
 
@@ -35,7 +35,7 @@ Districts upload exports from the tools they already have — Microsoft Defender
 | [`docs/security.md`](docs/security.md) | Known issues, secrets inventory, hardening checklist |
 | [`docs/roadmap.md`](docs/roadmap.md) | Functional gaps, v2/v3/v4 plans, extension guides |
 | [`docs/agents.md`](docs/agents.md) | Agentic team structure, coordination model, build order |
-| [`docs/parsers.md`](docs/parsers.md) | All 41 security tool parsers — slugs, formats, field maps, how to add a new one |
+| [`docs/parsers.md`](docs/parsers.md) | All 44 security tool parsers — slugs, formats, field maps, how to add a new one |
 | [`docs/integrations.md`](docs/integrations.md) | Phase 2 API connectors — BaseConnector interface, credential vault, scheduler, 35-connector catalogue |
 | [`docs/chatbot.md`](docs/chatbot.md) | PathDefend AI chatbot — architecture, data model, API endpoints, SSE format, context builder, roadmap |
 | [`docs/sales/gtm-strategy.md`](docs/sales/gtm-strategy.md) | Go-to-market strategy — ICP, sales motion, pricing, distribution channels, competitive positioning, moat |

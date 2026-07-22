@@ -1,0 +1,7 @@
+Plugin ID,CVE,CVSS v3.0 Base Score,CVSS v2.0 Base Score,Risk,Host,Port,Name,Plugin Output,IPAddress
+184720,CVE-2023-46604,9.8,,Critical,sis01.cedarfalls.k12.ia.us,61616,Apache ActiveMQ Remote Code Execution,,10.1.1.20
+172741,CVE-2023-23397,9.8,,Critical,WIN-STAFF-042,445,Microsoft Outlook NTLM Hash Disclosure,,
+151327,CVE-2021-1675,8.8,,High,print01.cedarfalls.k12.ia.us,445,Windows Print Spooler Remote Code Execution (PrintNightmare),,10.1.1.60
+174713,CVE-2023-36884,7.5,,High,dc01.cedarfalls.k12.ia.us,443,Windows HTML Remote Code Execution,,10.1.1.10
+175089,CVE-2023-38831,7.8,,High,dc02.cedarfalls.k12.ia.us,443,WinRAR Code Execution,,10.1.1.11
+191652,CVE-2024-1709,10.0,,Critical,print01.cedarfalls.k12.ia.us,8080,ConnectWise ScreenConnect Auth Bypass,,10.1.1.60

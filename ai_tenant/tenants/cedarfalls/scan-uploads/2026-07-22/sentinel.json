@@ -1,0 +1,83 @@
+[
+  {
+    "id": "5d66f63e-0fd2-f91f-eb41-a99346cb6fe0",
+    "displayName": "Suspicious outbound C2 connection",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CommandAndControl"
+    ],
+    "techniques": [
+      "T1071"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-050"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.51"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-22T12:39:27Z"
+  },
+  {
+    "id": "69be209b-27db-21d4-cab2-7594aeeb7736",
+    "displayName": "Suspicious PowerShell execution on endpoint",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "Execution"
+    ],
+    "techniques": [
+      "T1059.001"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-079"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.80"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-22T11:48:08Z"
+  },
+  {
+    "id": "3b93febf-eeb7-b99e-59e4-f0373aed9629",
+    "displayName": "Suspicious PowerShell execution on endpoint",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "Execution"
+    ],
+    "techniques": [
+      "T1059.001"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-047"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.48"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-22T10:43:10Z"
+  }
+]

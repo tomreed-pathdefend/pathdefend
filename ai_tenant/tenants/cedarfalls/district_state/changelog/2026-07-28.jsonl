@@ -1,0 +1,2 @@
+{"type": "DEVICE_ENROLLED", "sim_date": "2026-07-28", "device_id": "dev-0902", "device_name": "WIN-STAFF-902", "fqdn": "win-staff-902.cedarfalls.k12.ia.us"}
+{"type": "CVE_PUBLISHED", "sim_date": "2026-07-28", "cve": "CVE-2024-21334", "cvss": 9.8, "asset_fqdn": "sis01.cedarfalls.k12.ia.us", "name": "Windows OLE Remote Code Execution"}

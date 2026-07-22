@@ -1,0 +1,56 @@
+[
+  {
+    "id": "2ebefc85-a007-db8d-9118-679f5808f3ea",
+    "displayName": "Suspicious outbound C2 connection",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CommandAndControl"
+    ],
+    "techniques": [
+      "T1071"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-050"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.51"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-23T12:02:25Z"
+  },
+  {
+    "id": "f7dba415-645c-8f13-c6e7-f0f764a61f49",
+    "displayName": "Multiple failed login attempts detected",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CredentialAccess"
+    ],
+    "techniques": [
+      "T1110"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-018"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.19"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-23T10:54:01Z"
+  }
+]

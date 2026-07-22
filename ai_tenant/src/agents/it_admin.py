@@ -47,6 +47,7 @@ class ITAdminAgent:
         results: list[dict] = []
         errors: list[str] = []
 
+        attack_paths_report: dict = {}
         with PathDefendClient(
             self._config.it_admin_email, self._config.it_admin_password
         ) as client:
@@ -56,6 +57,22 @@ class ITAdminAgent:
                     errors.append(f"{spec.parser_slug}: {result['error']}")
                 results.append(result)
 
+            # After all scans uploaded, fetch the full graph-time attack paths.
+            # This is the deduplicated set from GET /api/v1/attack-paths/ —
+            # richer than per-scan parse-time paths in result_summary.
+            try:
+                attack_paths_report = self._build_attack_paths_report(
+                    client.get_attack_paths()
+                )
+                logger.info(
+                    f"[ITAdmin:{self._config.slug}] Attack paths: "
+                    f"{attack_paths_report['total_instances']} instances across "
+                    f"{len(attack_paths_report['templates'])} templates"
+                )
+            except Exception as exc:
+                logger.warning(f"[ITAdmin:{self._config.slug}] get_attack_paths failed: {exc}")
+                attack_paths_report = {"error": str(exc)}
+
         summary = {
             "tenant_slug": self._config.slug,
             "sim_date": sim_date,
@@ -64,6 +81,7 @@ class ITAdminAgent:
             "total_uploaded": len([r for r in results if not r.get("error")]),
             "total_errors": len(errors),
             "errors": errors,
+            "attack_paths_report": attack_paths_report,
         }
 
         self._log(summary)
@@ -138,6 +156,105 @@ class ITAdminAgent:
             "scan_id": "",
             "status": "failed",
             "error": str(last_exc),
+        }
+
+    def _build_attack_paths_report(self, raw_paths: list[dict]) -> dict:
+        """
+        Analyse the full deduplicated attack path list from GET /api/v1/attack-paths/.
+
+        Returns a report with:
+          - total_instances: total surviving paths after dedup
+          - templates: one entry per pattern_id with:
+              - template_id, name, severity
+              - instance_count: how many dedup buckets fired for this template
+              - top_risk_path: the highest composite_score instance (what the UI
+                displays first — this is the one that matters most)
+              - all_instances: full list so we can explain why count > 1
+              - why_multiple: plain-English explanation when instance_count > 1
+
+        Why a template can have multiple instances:
+          Dedup key = (entry_type, internet_facing, entry_subnet, target_node_id).
+          Two paths collapse only when ALL FOUR match. Different entry subnets
+          (e.g. student VLAN at school A vs school B) or different target nodes
+          (DC vs SIS server) produce separate surviving instances even for the
+          same template. So AP-K12-004 can fire once per school's student subnet
+          × each reachable critical server.
+        """
+        # Group all instances by template
+        by_template: dict[str, list[dict]] = {}
+        for p in raw_paths:
+            tid = p.get("pattern_id") or p.get("slug") or p.get("id", "UNKNOWN")
+            by_template.setdefault(tid, []).append(p)
+
+        templates = []
+        for tid, instances in sorted(by_template.items()):
+            # Top risk = highest composite_score, falling back to risk_score
+            top = max(
+                instances,
+                key=lambda x: (x.get("composite_score") or x.get("risk_score") or 0),
+            )
+
+            # Build why_multiple explanation when more than one instance
+            why_multiple = None
+            if len(instances) > 1:
+                entry_subnets = {i.get("entry", "?") for i in instances}
+                targets = {i.get("target", "?") for i in instances}
+                if len(targets) > 1 and len(entry_subnets) > 1:
+                    why_multiple = (
+                        f"{len(instances)} instances: different entry subnets "
+                        f"({len(entry_subnets)} distinct) AND different targets "
+                        f"({len(targets)} distinct) — each combination is a separate dedup bucket."
+                    )
+                elif len(targets) > 1:
+                    why_multiple = (
+                        f"{len(instances)} instances: same entry type/subnet but "
+                        f"{len(targets)} different target nodes — one bucket per target."
+                    )
+                else:
+                    why_multiple = (
+                        f"{len(instances)} instances: same target but "
+                        f"{len(entry_subnets)} different entry subnets — "
+                        f"one bucket per subnet (e.g. one per school building VLAN)."
+                    )
+
+            templates.append({
+                "template_id": tid,
+                "name": top.get("name", ""),
+                "severity": top.get("severity", ""),
+                "instance_count": len(instances),
+                "top_risk_path": {
+                    "entry": top.get("entry", ""),
+                    "target": top.get("target", ""),
+                    "risk_score": top.get("risk_score"),
+                    "composite_score": top.get("composite_score"),
+                    "entry_count": top.get("entry_count"),
+                    "total_entry_count": top.get("total_entry_count"),
+                    "entry_assets": top.get("entry_assets", []),
+                    "techniques": top.get("techniques", []),
+                    "cves": top.get("cves", []),
+                },
+                "why_multiple": why_multiple,
+                "all_instances": [
+                    {
+                        "entry": i.get("entry", ""),
+                        "target": i.get("target", ""),
+                        "risk_score": i.get("risk_score"),
+                        "composite_score": i.get("composite_score"),
+                        "entry_count": i.get("entry_count"),
+                        "severity": i.get("severity", ""),
+                    }
+                    for i in sorted(
+                        instances,
+                        key=lambda x: (x.get("composite_score") or x.get("risk_score") or 0),
+                        reverse=True,
+                    )
+                ],
+            })
+
+        return {
+            "total_instances": len(raw_paths),
+            "template_count": len(by_template),
+            "templates": templates,
         }
 
     def _log(self, summary: dict) -> None:

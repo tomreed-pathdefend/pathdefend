@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized_at": "2026-07-20T05:55:23.740537Z",
-  "sim_date": "2026-07-20",
+  "sim_date": "2026-07-30",
   "devices": {
     "servers": [
       {
@@ -5885,6 +5885,42 @@
         "enabled": true,
         "is_server": false,
         "last_seen": "2026-07-18 17:00:00"
+      },
+      {
+        "id": "dev-0901",
+        "name": "WIN-STAFF-901",
+        "fqdn": "win-staff-901.cedarfalls.k12.ia.us",
+        "os": "Windows",
+        "os_platform": "Windows",
+        "os_version": "10.0.22621.2715",
+        "public_ip": "",
+        "internal_ip": "10.20.4.140",
+        "mac": "00:50:56:00:03:85",
+        "group": "Staff-Laptops",
+        "tags": "new-enrollment",
+        "risk": "Medium",
+        "exposure": "Medium",
+        "enabled": true,
+        "is_server": false,
+        "last_seen": "2026-07-23"
+      },
+      {
+        "id": "dev-0902",
+        "name": "WIN-STAFF-902",
+        "fqdn": "win-staff-902.cedarfalls.k12.ia.us",
+        "os": "Windows",
+        "os_platform": "Windows",
+        "os_version": "10.0.22621.2715",
+        "public_ip": "",
+        "internal_ip": "10.20.4.141",
+        "mac": "00:50:56:00:03:86",
+        "group": "Staff-Laptops",
+        "tags": "new-enrollment",
+        "risk": "Medium",
+        "exposure": "Medium",
+        "enabled": true,
+        "is_server": false,
+        "last_seen": "2026-07-28"
       }
     ],
     "chromebooks": [
@@ -27549,15 +27585,48 @@
         "discovered_date": "2026-07-19"
       },
       {
-        "cve": "CVE-2022-41082",
-        "cvss": 8.8,
-        "risk": "High",
-        "asset_fqdn": "fs01.cedarfalls.k12.ia.us",
-        "port": 443,
-        "name": "Microsoft Exchange Server RCE",
-        "plugin_id": 166301,
+        "cve": "CVE-2024-1709",
+        "cvss": 10.0,
+        "risk": "Critical",
+        "asset_fqdn": "print01.cedarfalls.k12.ia.us",
+        "port": 8080,
+        "name": "ConnectWise ScreenConnect Auth Bypass",
+        "plugin_id": 191652,
         "permanent": false,
-        "discovered_date": "2026-07-19"
+        "discovered_date": "2026-07-24"
+      },
+      {
+        "cve": "CVE-2024-21334",
+        "cvss": 9.8,
+        "risk": "Critical",
+        "asset_fqdn": "sis01.cedarfalls.k12.ia.us",
+        "port": 445,
+        "name": "Windows OLE Remote Code Execution",
+        "plugin_id": 190823,
+        "permanent": false,
+        "discovered_date": "2026-07-28"
+      },
+      {
+        "cve": "CVE-2024-30080",
+        "cvss": 9.8,
+        "risk": "Critical",
+        "asset_fqdn": "fs01.cedarfalls.k12.ia.us",
+        "port": 1801,
+        "name": "Windows MSMQ Remote Code Execution",
+        "plugin_id": 197456,
+        "permanent": false,
+        "discovered_date": "2026-07-29"
+      },
+      {
+        "cve": "CVE-2024-3400",
+        "cvss": 10.0,
+        "risk": "Critical",
+        "asset_fqdn": "dc02.cedarfalls.k12.ia.us",
+        "port": 443,
+        "name": "PAN-OS Command Injection",
+        "plugin_id": 193600,
+        "permanent": false,
+        "discovered_date": "2026-07-30"
       }
     ]
   },
@@ -29650,18 +29719,6 @@
         "permanent": false
       },
       {
-        "sam": "amartinez",
-        "display": "Anna Martinez",
-        "email": "amartinez@cedarfalls.k12.ia.us",
-        "enabled": true,
-        "groups": [
-          "Domain Users",
-          "Staff"
-        ],
-        "last_logon": "2026-07-14 04:00:00",
-        "permanent": false
-      },
-      {
         "sam": "ltaylor",
         "display": "Larry Taylor",
         "email": "ltaylor@cedarfalls.k12.ia.us",
@@ -30271,18 +30328,6 @@
           "Staff"
         ],
         "last_logon": "2026-07-18 22:00:00",
-        "permanent": false
-      },
-      {
-        "sam": "sroberts",
-        "display": "Sarah Roberts",
-        "email": "sroberts@cedarfalls.k12.ia.us",
-        "enabled": true,
-        "groups": [
-          "Domain Users",
-          "Staff"
-        ],
-        "last_logon": "2026-07-13 19:00:00",
         "permanent": false
       },
       {
@@ -31255,18 +31300,6 @@
           "Staff"
         ],
         "last_logon": "2026-07-14 11:00:00",
-        "permanent": false
-      },
-      {
-        "sam": "hstewart",
-        "display": "Heather Stewart",
-        "email": "hstewart@cedarfalls.k12.ia.us",
-        "enabled": true,
-        "groups": [
-          "Domain Users",
-          "Staff"
-        ],
-        "last_logon": "2026-07-18 16:00:00",
         "permanent": false
       },
       {
@@ -32326,7 +32359,44 @@
         "permanent": false
       }
     ],
-    "disabled": []
+    "disabled": [
+      {
+        "sam": "amartinez",
+        "display": "Anna Martinez",
+        "email": "amartinez@cedarfalls.k12.ia.us",
+        "enabled": false,
+        "groups": [
+          "Domain Users",
+          "Staff"
+        ],
+        "last_logon": "2026-07-14 04:00:00",
+        "permanent": false
+      },
+      {
+        "sam": "hstewart",
+        "display": "Heather Stewart",
+        "email": "hstewart@cedarfalls.k12.ia.us",
+        "enabled": false,
+        "groups": [
+          "Domain Users",
+          "Staff"
+        ],
+        "last_logon": "2026-07-18 16:00:00",
+        "permanent": false
+      },
+      {
+        "sam": "sroberts",
+        "display": "Sarah Roberts",
+        "email": "sroberts@cedarfalls.k12.ia.us",
+        "enabled": false,
+        "groups": [
+          "Domain Users",
+          "Staff"
+        ],
+        "last_logon": "2026-07-13 19:00:00",
+        "permanent": false
+      }
+    ]
   },
   "network": {
     "flat_network": true

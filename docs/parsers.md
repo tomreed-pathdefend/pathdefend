@@ -4,7 +4,7 @@ All parsers live in `backend/app/parsers/` and implement the `BaseParser` ABC de
 Parsers are registered by slug in `registry.py` and are available via the `/scans/upload` endpoint
 and the New Scan modal in the frontend.
 
-**41 parsers total** across 5 categories.
+**44 parsers total** across 5 categories.
 
 ---
 
@@ -63,12 +63,15 @@ backend/app/parsers/
 │   ├── okta.py
 │   ├── cisco_ise.py
 │   └── google_workspace.py
-└── network/                  Traffic logs & sessions (15 parsers)
+└── network/                  Traffic logs, sessions & policy configs (18 parsers)
     ├── panorama.py
     ├── fortigate.py
+    ├── fortigate_policy.py
     ├── cisco_meraki.py
+    ├── cisco_acl.py
     ├── sonicwall.py
     ├── ubiquiti_unifi.py
+    ├── palo_alto_policy.py
     ├── vpc_flow.py
     ├── azure_nsg_flow.py
     ├── gcp_vpc_flow.py
@@ -216,7 +219,10 @@ Produce `CanonicalConnection` objects (who talked to whom). All use port-based `
 |------|---------|--------|-----------|---------|
 | `panorama` | Palo Alto Panorama | CSV | `src` | Drops `deny`/`drop` actions |
 | `fortigate` | FortiGate | CSV | `srcip` | Drops `deny`/`block` actions |
+| `fortigate_policy` | FortiGate Firewall Policy | CSV | `srcaddr` | Policy config (not traffic logs); drops `deny`/disabled rules |
 | `cisco_meraki` | Cisco Meraki | CSV | `src_ip` | Drops `block`/`deny` disposition; skips empty/loopback dst_ip |
+| `cisco_acl` | Cisco IOS/ASA ACL | CSV, Text | CIDR source | `show access-lists` text or ASDM CSV; wildcard → CIDR conversion; drops deny rules |
+| `palo_alto_policy` | Palo Alto NGFW / Panorama Policy | CSV | CIDR source | Rule base export; PERMIT rules only; app-id → EdgeType mapping |
 | `sonicwall` | SonicWall | CSV | `src_ip` | Drops `fw_action` in dropped/blocked/deny; skips empty/loopback dst_ip |
 | `ubiquiti_unifi` | Ubiquiti UniFi | CSV | `src_ip` | Traffic logs → connections; IDS/IPS logs (has `signature` col) → alerts |
 | `vpc_flow` | AWS VPC Flow Logs | CSV | `srcaddr` | Drops REJECT, NODATA, link-local (169.254.x.x) |

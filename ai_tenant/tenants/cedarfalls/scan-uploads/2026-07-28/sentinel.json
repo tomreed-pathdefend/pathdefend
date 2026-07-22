@@ -1,0 +1,56 @@
+[
+  {
+    "id": "783d1f8d-6490-5295-1ab9-7f9dbb8a3a00",
+    "displayName": "Suspicious outbound C2 connection",
+    "severity": "Medium",
+    "status": "New",
+    "tactics": [
+      "CommandAndControl"
+    ],
+    "techniques": [
+      "T1071"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-050"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.51"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-28T13:11:21Z"
+  },
+  {
+    "id": "7255e859-6bda-db38-d0a0-ebd123e7c67d",
+    "displayName": "SMB lateral movement attempt",
+    "severity": "High",
+    "status": "New",
+    "tactics": [
+      "LateralMovement"
+    ],
+    "techniques": [
+      "T1021.002"
+    ],
+    "entities": [
+      {
+        "kind": "Host",
+        "properties": {
+          "hostName": "WIN-STAFF-097"
+        }
+      },
+      {
+        "kind": "IP",
+        "properties": {
+          "address": "10.20.1.98"
+        }
+      }
+    ],
+    "createdTimeUtc": "2026-07-28T09:50:35Z"
+  }
+]
