@@ -20,7 +20,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { computeLayout, type LayoutType } from "./layouts";
-import { getMitreTechnique } from "@/lib/mitre";
+import { getMitreTechnique, mitreUrl } from "@/lib/mitre";
 import { type EntryAsset } from "@/lib/api";
 
 export interface GraphNode {
