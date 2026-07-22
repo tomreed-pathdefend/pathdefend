@@ -53,6 +53,7 @@ interface Props {
   entryNodeId?: string;
   entryAssets?: EntryAsset[];
   entryCount?: number;
+  pathTechniques?: string[];
 }
 
 const NODE_COLORS: Record<string, string> = {
@@ -419,6 +420,7 @@ export default function AttackGraph({
   entryNodeId,
   entryAssets,
   entryCount,
+  pathTechniques,
 }: Props) {
   const [rfNodes, setRFNodes, onNodesChange] = useNodesState<RFNode>([]);
   const [rfEdges, setRFEdges, onEdgesChange] = useEdgesState<RFEdge>([]);
@@ -519,7 +521,10 @@ export default function AttackGraph({
           ? "#ef4444"
           : "#374151";
         const strokeWidth = isSelected ? 3 : isH ? 2.5 : 1;
-        const edgeLabel = showEdgeLabels && orig?.protocols?.length
+        // Path-highlighted edges show technique IDs; other edges show protocols
+        const edgeLabel = isEdgeH && pathTechniques && pathTechniques.length > 0
+          ? pathTechniques.slice(0, 3).join(" · ")
+          : showEdgeLabels && orig?.protocols?.length
           ? orig.protocols.join(" | ")
           : undefined;
 
@@ -544,7 +549,7 @@ export default function AttackGraph({
       })
     );
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [highlightNodeIds, highlightEdges, selectedEdgeKey, layoutVersion, colorMode, showEdgeLabels, entryNodeId, entryAssets, entryCount]);
+  }, [highlightNodeIds, highlightEdges, selectedEdgeKey, layoutVersion, colorMode, showEdgeLabels, entryNodeId, entryAssets, entryCount, pathTechniques]);
 
   // ── Effect 3: Zoom to path nodes only when highlight CHANGES (not on layout) ─
   // Separate from Effect 2 so layout recomputes don't re-trigger zoom-to-path.

@@ -208,11 +208,12 @@ function NodeDetailPanel({ node, graphData, onClose, severityConfig }: {
   );
 }
 
-function EdgeDetailPanel({ edge, graphData, onClose, severityConfig }: {
+function EdgeDetailPanel({ edge, graphData, onClose, severityConfig, techniques }: {
   edge: GraphEdge;
   graphData: GraphData | null;
   onClose: () => void;
   severityConfig: Record<string, { color: string; bg: string; border: string }>;
+  techniques?: string[];
 }) {
   const srcNode = graphData?.nodes.find(n => n.id === edge.source);
   const tgtNode = graphData?.nodes.find(n => n.id === edge.target);
@@ -225,8 +226,8 @@ function EdgeDetailPanel({ edge, graphData, onClose, severityConfig }: {
   }) ?? [];
 
   return (
-    <div className="p-5 overflow-y-auto h-full">
-      <div className="flex items-start justify-between mb-4">
+    <div className="p-5 overflow-y-auto h-full space-y-4">
+      <div className="flex items-start justify-between">
         <div className="flex items-center gap-2 text-sm min-w-0">
           <span className="text-gray-700 dark:text-gray-300 font-medium truncate">{srcNode?.name ?? edge.source}</span>
           <span className="text-gray-500 dark:text-gray-600 flex-shrink-0">→</span>
@@ -235,49 +236,72 @@ function EdgeDetailPanel({ edge, graphData, onClose, severityConfig }: {
         <button onClick={onClose} className="text-gray-500 dark:text-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors text-xl leading-none ml-3">×</button>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        {/* Protocols or Techniques */}
-        <div>
-          {(() => {
-            const isMitre = edge.protocols && edge.protocols.length > 0 && /^T\d{4}/.test(edge.protocols[0]);
-            const label = isMitre ? "Techniques" : "Protocols";
-            return (
-              <>
-                <div className="text-xs text-gray-500 uppercase mb-2">{label}</div>
-                {!edge.protocols || edge.protocols.length === 0 ? (
-                  <div className="text-xs text-gray-500 dark:text-gray-600">Unknown</div>
-                ) : (
-                  <div className="flex flex-wrap gap-1.5">
-                    {edge.protocols.map((p) => (
-                      <span key={p} className="text-xs font-mono bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-2 py-1 rounded">{p}</span>
-                    ))}
-                  </div>
-                )}
-              </>
-            );
-          })()}
-        </div>
-
-        {/* Paths through this edge */}
-        <div>
-          <div className="text-xs text-gray-500 uppercase mb-2">Attack paths through this edge ({throughPaths.length})</div>
-          {throughPaths.length === 0 ? (
-            <div className="text-xs text-gray-500 dark:text-gray-600">Not on a detected path</div>
-          ) : (
-            <div className="space-y-1">
-              {throughPaths.map((p, i) => {
-                const sc = severityConfig[p.severity] ?? severityConfig.low;
-                return (
-                  <div key={i} className="flex items-center gap-2 text-xs">
-                    <span className={`px-1.5 py-0.5 rounded border font-medium flex-shrink-0 ${sc.color} ${sc.bg} ${sc.border}`}>{p.severity}</span>
-                    <span className="text-gray-500 dark:text-gray-400 truncate">{p.entry} → {p.target}</span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+      {/* Protocols */}
+      <div>
+        <div className="text-xs text-gray-500 uppercase mb-2">Protocols</div>
+        {!edge.protocols || edge.protocols.length === 0 ? (
+          <div className="text-xs text-gray-500 dark:text-gray-600">Unknown</div>
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {edge.protocols.map((p) => (
+              <span key={p} className="text-xs font-mono bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-2 py-1 rounded">{p}</span>
+            ))}
+          </div>
+        )}
       </div>
+
+      {/* Paths through this edge */}
+      {throughPaths.length > 0 && (
+        <div>
+          <div className="text-xs text-gray-500 uppercase mb-2">Attack paths ({throughPaths.length})</div>
+          <div className="space-y-1">
+            {throughPaths.map((p, i) => {
+              const sc = severityConfig[p.severity] ?? severityConfig.low;
+              return (
+                <div key={i} className="flex items-center gap-2 text-xs">
+                  <span className={`px-1.5 py-0.5 rounded border font-medium flex-shrink-0 ${sc.color} ${sc.bg} ${sc.border}`}>{p.severity}</span>
+                  <span className="text-gray-500 dark:text-gray-400 truncate">{p.entry} → {p.target}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* MITRE ATT&CK techniques from the selected path */}
+      {techniques && techniques.length > 0 && (
+        <div>
+          <div className="text-xs text-gray-500 uppercase font-medium tracking-wide mb-2">
+            MITRE ATT&CK · {techniques.length} technique{techniques.length !== 1 ? "s" : ""}
+          </div>
+          <div className="space-y-2">
+            {techniques.map((t) => {
+              const info = getMitreTechnique(t);
+              return (
+                <a key={t}
+                  href={`https://attack.mitre.org/techniques/${t.replace(".", "/")}`}
+                  target="_blank" rel="noreferrer"
+                  className="block rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 p-2.5 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-colors group"
+                >
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400 flex-shrink-0 group-hover:underline">{t}</span>
+                    {info && <span className="text-xs px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 truncate">{info.tactic}</span>}
+                    <span className="ml-auto text-xs text-blue-500 opacity-0 group-hover:opacity-100 flex-shrink-0">↗</span>
+                  </div>
+                  {info ? (
+                    <>
+                      <div className="text-xs font-semibold text-gray-900 dark:text-gray-100 mb-0.5">{info.name}</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{info.description}</div>
+                    </>
+                  ) : (
+                    <span className="text-xs text-blue-600 dark:text-blue-400">View on MITRE ATT&CK ↗</span>
+                  )}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -828,6 +852,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                 entryNodeId={selectedPath?.entry}
                 entryAssets={selectedPath?.entry_assets}
                 entryCount={selectedPath?.total_entry_count}
+                pathTechniques={selectedPath?.techniques}
                 onNodeClick={(node) => {
                   setSnapSelectedNode(node as GraphNode);
                   setSnapSelectedEdge(null);
@@ -842,18 +867,20 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                 onEdgeClick={(edge) => {
                   setSnapSelectedNode(null);
                   setSnapSelectedEdge(edge as GraphEdge);
-                  setSelectedPath(null);
-                  if (snapshot) {
-                    const keys = new Set(snapshot.attack_paths
-                      .filter(p => {
-                        const chain = [p.entry, ...(p.intermediate_nodes ?? []), p.target];
-                        for (let i = 0; i < chain.length - 1; i++) {
-                          if (chain[i] === edge.source && chain[i + 1] === edge.target) return true;
-                        }
-                        return false;
-                      })
-                      .map(p => `${p.pattern_id}|${p.entry}|${p.target}`));
-                    setSnapHighlightedPathKeys(keys);
+                  // If a path is selected, keep it so techniques remain visible in edge detail
+                  if (!selectedPath) {
+                    if (snapshot) {
+                      const keys = new Set(snapshot.attack_paths
+                        .filter(p => {
+                          const chain = [p.entry, ...(p.intermediate_nodes ?? []), p.target];
+                          for (let i = 0; i < chain.length - 1; i++) {
+                            if (chain[i] === edge.source && chain[i + 1] === edge.target) return true;
+                          }
+                          return false;
+                        })
+                        .map(p => `${p.pattern_id}|${p.entry}|${p.target}`));
+                      setSnapHighlightedPathKeys(keys);
+                    }
                   }
                 }}
                 onPaneClick={() => {
@@ -906,6 +933,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                   graphData={null}
                   onClose={() => setSnapSelectedEdge(null)}
                   severityConfig={scConfig}
+                  techniques={selectedPath?.techniques}
                 />
               ) : selectedPath ? (
                 <div className="p-5 overflow-y-auto h-full">
@@ -988,26 +1016,15 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                                   </div>
                                 )}
 
-                                {/* CVEs */}
-                                {cves.length > 0 && (
-                                  <div className="mt-1.5 flex flex-wrap gap-1">
-                                    {cves.slice(0, 3).map((c) => (
-                                      <span key={c.cve} className={`text-xs px-1.5 py-0.5 rounded border font-mono ${
-                                        c.cvss >= 9.0 ? "bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border-red-200 dark:border-red-600/30"
-                                        : c.cvss >= 7.0 ? "bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400 border-orange-200 dark:border-orange-600/30"
-                                        : "bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-600/30"
-                                      }`}>
-                                        {c.cve} · {c.cvss.toFixed(1)}
-                                      </span>
-                                    ))}
-                                    {cves.length > 3 && <span className="text-xs text-gray-400">+{cves.length - 3} more</span>}
-                                  </div>
-                                )}
-
-                                {/* Alerts */}
-                                {alerts.length > 0 && (
-                                  <div className="mt-1 text-xs text-amber-600 dark:text-amber-400">
-                                    ⚠ {alerts.length} alert{alerts.length !== 1 ? "s" : ""}{alerts[0]?.technique ? ` · ${alerts[0].technique}` : ""}
+                                {/* Compact counts — full details available on canvas node hover */}
+                                {(cves.length > 0 || alerts.length > 0) && (
+                                  <div className="mt-1.5 flex items-center gap-3 text-xs">
+                                    {alerts.length > 0 && (
+                                      <span className="text-red-600 dark:text-red-400 font-medium">Alerts: {alerts.length}</span>
+                                    )}
+                                    {cves.length > 0 && (
+                                      <span className="text-orange-600 dark:text-orange-400 font-medium">Vulns: {cves.length}</span>
+                                    )}
                                   </div>
                                 )}
 
