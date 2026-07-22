@@ -113,6 +113,7 @@ export default function ScansPage() {
     file: File;
     parserSlug: string;
     name: string;
+    scanDate?: string;   // parsed from filename, e.g. "2026-08-01"
     status: UploadStatus;
     error?: string;
   }
@@ -225,6 +226,11 @@ export default function ScansPage() {
     return `${label} · ${today}`;
   }
 
+  function parseDateFromFilename(filename: string): string | undefined {
+    const m = filename.match(/(\d{4}-\d{2}-\d{2})/);
+    return m ? m[1] : undefined;
+  }
+
   function addFiles(files: FileList | File[]) {
     const arr = Array.from(files).filter((f) => /\.(csv|json|txt)$/i.test(f.name));
     if (!arr.length) return;
@@ -235,6 +241,7 @@ export default function ScansPage() {
         file: f,
         parserSlug: guessSlug(f.name),
         name: autoName(f),
+        scanDate: parseDateFromFilename(f.name),
         status: "queued" as const,
       })),
     ]);
@@ -259,9 +266,17 @@ export default function ScansPage() {
         fd.append("name", item.name);
         fd.append("file", item.file);
         if (item.parserSlug) fd.append("parser_slug", item.parserSlug);
+        if (item.scanDate) fd.append("scan_date", item.scanDate);
         const newScan = await api.uploadScan(fd);
         setScans((prev) => [newScan, ...prev]);
         setQueue((prev) => prev.map((q) => q.id === item.id ? { ...q, status: "completed" } : q));
+        // Update available dates if this is a new date
+        if (item.scanDate) {
+          setAvailableDates((prev) => {
+            if (prev.includes(item.scanDate!)) return prev;
+            return [...prev, item.scanDate!].sort();
+          });
+        }
       } catch {
         setQueue((prev) => prev.map((q) => q.id === item.id ? { ...q, status: "failed", error: "Upload failed — check file format" } : q));
       }
@@ -273,9 +288,17 @@ export default function ScansPage() {
     setFinalizing(true);
     setFinalizeMsg(null);
     try {
-      const today = new Date().toISOString().split("T")[0];
-      await api.recalculateSnapshot(today);
-      setFinalizeMsg({ ok: true, text: "Attack paths calculated — view results on the Attack Paths page." });
+      // Use the scan date from uploaded files; fall back to today
+      const uploadedDates = queue
+        .filter((q) => q.status === "completed" && q.scanDate)
+        .map((q) => q.scanDate!);
+      const targetDate = uploadedDates.length > 0
+        ? [...uploadedDates].sort().at(-1)!
+        : new Date().toISOString().split("T")[0];
+      await api.recalculateSnapshot(targetDate);
+      // Navigate the scans table to show the uploaded date
+      setCurrentDate(targetDate);
+      setFinalizeMsg({ ok: true, text: `Attack paths calculated for ${targetDate} — results shown below.` });
     } catch {
       setFinalizeMsg({ ok: false, text: "Calculation failed. Try again from the filter bar." });
     } finally {
