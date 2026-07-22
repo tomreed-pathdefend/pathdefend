@@ -8,15 +8,19 @@ import {
   useNodesState,
   useEdgesState,
   useReactFlow,
+  BaseEdge,
+  EdgeLabelRenderer,
+  getBezierPath,
   type Node as RFNode,
   type Edge as RFEdge,
   type NodeProps,
+  type EdgeProps,
   Handle,
   Position,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { computeLayout, type LayoutType } from "./layouts";
-import { mitreUrl } from "@/lib/mitre";
+import { getMitreTechnique } from "@/lib/mitre";
 import { type EntryAsset } from "@/lib/api";
 
 export interface GraphNode {
@@ -373,7 +377,64 @@ function AttackNode({ data, selected }: NodeProps) {
   );
 }
 
+// ── TechniqueEdge — path-highlighted edge with MITRE hover tooltip ────────
+function TechniqueEdge({
+  id, sourceX, sourceY, targetX, targetY,
+  sourcePosition, targetPosition, data, style, markerEnd,
+}: EdgeProps) {
+  const [edgePath, labelX, labelY] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
+  const techniques = ((data as Record<string, unknown>)?.techniques as string[]) ?? [];
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <>
+      <BaseEdge id={id} path={edgePath} style={style} markerEnd={markerEnd} />
+      {techniques.length > 0 && (
+        <EdgeLabelRenderer>
+          <div
+            className="nodrag nopan"
+            style={{ position: "absolute", transform: `translate(-50%,-50%) translate(${labelX}px,${labelY}px)`, pointerEvents: "all", zIndex: 10 }}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+          >
+            {/* Technique badge */}
+            <div style={{ background: "#1e3a5f", border: "1px solid #3b82f6", borderRadius: 4, padding: "2px 7px", fontSize: 10, color: "#93c5fd", fontFamily: "monospace", cursor: "default", userSelect: "none" as const, whiteSpace: "nowrap" as const }}>
+              {techniques.slice(0, 2).join(" · ")}{techniques.length > 2 ? ` +${techniques.length - 2}` : ""}
+            </div>
+            {/* Hover tooltip — full MITRE details */}
+            {hovered && (
+              <div style={{ position: "absolute", bottom: "calc(100% + 6px)", left: "50%", transform: "translateX(-50%)", zIndex: 9999, minWidth: 280, maxWidth: 360, background: "#1a2233", border: "1px solid #374151", borderRadius: 8, padding: "10px 12px", boxShadow: "0 8px 24px rgba(0,0,0,0.8)", pointerEvents: "none" as const }}>
+                <div style={{ fontSize: 10, fontWeight: 700, color: "#60a5fa", marginBottom: 8, textTransform: "uppercase" as const, letterSpacing: "0.05em" }}>
+                  MITRE ATT&CK
+                </div>
+                {techniques.map((t, i) => {
+                  const info = getMitreTechnique(t);
+                  return (
+                    <div key={t} style={{ marginBottom: i < techniques.length - 1 ? 10 : 0 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
+                        <span style={{ fontSize: 10, fontFamily: "monospace", fontWeight: 700, color: "#fbbf24" }}>{t}</span>
+                        {info && <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: "#1e3a5f", color: "#93c5fd" }}>{info.tactic}</span>}
+                      </div>
+                      {info && (
+                        <>
+                          <div style={{ fontSize: 10, fontWeight: 600, color: "#e5e7eb", marginBottom: 2 }}>{info.name}</div>
+                          <div style={{ fontSize: 9, color: "#9ca3af", lineHeight: 1.5 }}>{info.description}</div>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </EdgeLabelRenderer>
+      )}
+    </>
+  );
+}
+
 const nodeTypes = { attack: AttackNode };
+const edgeTypes = { technique: TechniqueEdge };
 
 /** Handles canvas zoom: zoom to specific path nodes, or fit all after layout recompute. */
 function GraphZoomController({
@@ -521,17 +582,16 @@ export default function AttackGraph({
           ? "#ef4444"
           : "#374151";
         const strokeWidth = isSelected ? 3 : isH ? 2.5 : 1;
-        // Path-highlighted edges show technique IDs; other edges show protocols
-        const edgeLabel = isEdgeH && pathTechniques && pathTechniques.length > 0
-          ? pathTechniques.slice(0, 3).join(" · ")
-          : showEdgeLabels && orig?.protocols?.length
+        const edgeLabel = showEdgeLabels && orig?.protocols?.length
           ? orig.protocols.join(" | ")
           : undefined;
 
         return {
           ...e,
+          type: isEdgeH && pathTechniques?.length ? "technique" : undefined,
           label: edgeLabel,
           animated: isH || isSelected,
+          data: { ...e.data, techniques: isEdgeH ? (pathTechniques ?? []) : [] },
           style: {
             stroke,
             strokeWidth,
@@ -601,6 +661,7 @@ export default function AttackGraph({
         nodes={rfNodes}
         edges={rfEdges}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onNodeClick={handleNodeClick}

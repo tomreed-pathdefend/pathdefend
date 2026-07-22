@@ -208,12 +208,11 @@ function NodeDetailPanel({ node, graphData, onClose, severityConfig }: {
   );
 }
 
-function EdgeDetailPanel({ edge, graphData, onClose, severityConfig, techniques }: {
+function EdgeDetailPanel({ edge, graphData, onClose, severityConfig }: {
   edge: GraphEdge;
   graphData: GraphData | null;
   onClose: () => void;
   severityConfig: Record<string, { color: string; bg: string; border: string }>;
-  techniques?: string[];
 }) {
   const srcNode = graphData?.nodes.find(n => n.id === edge.source);
   const tgtNode = graphData?.nodes.find(n => n.id === edge.target);
@@ -268,40 +267,6 @@ function EdgeDetailPanel({ edge, graphData, onClose, severityConfig, techniques 
         </div>
       )}
 
-      {/* MITRE ATT&CK techniques from the selected path */}
-      {techniques && techniques.length > 0 && (
-        <div>
-          <div className="text-xs text-gray-500 uppercase font-medium tracking-wide mb-2">
-            MITRE ATT&CK · {techniques.length} technique{techniques.length !== 1 ? "s" : ""}
-          </div>
-          <div className="space-y-2">
-            {techniques.map((t) => {
-              const info = getMitreTechnique(t);
-              return (
-                <a key={t}
-                  href={`https://attack.mitre.org/techniques/${t.replace(".", "/")}`}
-                  target="_blank" rel="noreferrer"
-                  className="block rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 p-2.5 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-colors group"
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400 flex-shrink-0 group-hover:underline">{t}</span>
-                    {info && <span className="text-xs px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 truncate">{info.tactic}</span>}
-                    <span className="ml-auto text-xs text-blue-500 opacity-0 group-hover:opacity-100 flex-shrink-0">↗</span>
-                  </div>
-                  {info ? (
-                    <>
-                      <div className="text-xs font-semibold text-gray-900 dark:text-gray-100 mb-0.5">{info.name}</div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{info.description}</div>
-                    </>
-                  ) : (
-                    <span className="text-xs text-blue-600 dark:text-blue-400">View on MITRE ATT&CK ↗</span>
-                  )}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -933,7 +898,6 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                   graphData={null}
                   onClose={() => setSnapSelectedEdge(null)}
                   severityConfig={scConfig}
-                  techniques={selectedPath?.techniques}
                 />
               ) : selectedPath ? (
                 <div className="p-5 overflow-y-auto h-full">
@@ -1047,37 +1011,6 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                     );
                   })()}
 
-                  {/* MITRE ATT&CK techniques */}
-                  {selectedPath.techniques && selectedPath.techniques.length > 0 && (
-                    <div>
-                      <div className="text-xs text-gray-500 uppercase font-medium tracking-wide mb-3">
-                        MITRE ATT&CK · {selectedPath.techniques.length} technique{selectedPath.techniques.length !== 1 ? "s" : ""}
-                      </div>
-                      <div className="space-y-2">
-                        {selectedPath.techniques.map((t) => {
-                          const info = getMitreTechnique(t);
-                          return (
-                            <a key={t} href={`https://attack.mitre.org/techniques/${t.replace(".", "/")}`} target="_blank" rel="noreferrer"
-                              className="block rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 p-2.5 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-colors group">
-                              <div className="flex items-center gap-2 mb-1">
-                                <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400 flex-shrink-0 group-hover:underline">{t}</span>
-                                {info && <span className="text-xs px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 truncate">{info.tactic}</span>}
-                                <span className="ml-auto text-xs text-blue-500 opacity-0 group-hover:opacity-100 flex-shrink-0">↗</span>
-                              </div>
-                              {info ? (
-                                <>
-                                  <div className="text-xs font-semibold text-gray-900 dark:text-gray-100 mb-0.5">{info.name}</div>
-                                  <div className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{info.description}</div>
-                                </>
-                              ) : (
-                                <span className="text-xs text-blue-600 dark:text-blue-400">View on MITRE ATT&CK ↗</span>
-                              )}
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
                   <RecommendationsPanel recommendations={selectedPath.recommendations} />
                 </div>
               ) : snapHighlightedPathKeys.size > 0 ? (
