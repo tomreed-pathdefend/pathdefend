@@ -367,13 +367,13 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
 
   const riskBadge = (score: number) => {
     const color =
-      score >= 8 ? "bg-red-500/20 text-red-400 border-red-500/30" :
-      score >= 6 ? "bg-orange-500/20 text-orange-400 border-orange-500/30" :
-      score >= 4 ? "bg-yellow-500/20 text-yellow-400 border-yellow-500/30" :
-                   "bg-gray-600/20 text-gray-400 border-gray-600/30";
+      score >= 80 ? "bg-red-500/20 text-red-400 border-red-500/30" :
+      score >= 60 ? "bg-orange-500/20 text-orange-400 border-orange-500/30" :
+      score >= 40 ? "bg-yellow-500/20 text-yellow-400 border-yellow-500/30" :
+                    "bg-gray-600/20 text-gray-400 border-gray-600/30";
     return (
       <span className={`text-xs px-1.5 py-0.5 rounded border font-mono ${color}`}>
-        {score.toFixed(1)}
+        {Math.round(score)}
       </span>
     );
   };

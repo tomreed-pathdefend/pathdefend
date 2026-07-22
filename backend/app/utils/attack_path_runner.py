@@ -260,20 +260,20 @@ def assign_k12_pattern_id(path: dict, nodes_map: dict) -> str:
 # ── Path risk scoring ─────────────────────────────────────────────────────────
 
 _PORT_RISK: dict[int, float] = {
-    445: 9.0, 3389: 8.5, 389: 8.0, 636: 8.0,
-    5985: 7.5, 5986: 7.5, 1433: 7.5,
-    22: 7.0, 3306: 7.0, 5432: 7.0,
-    8443: 5.0, 8080: 5.0, 443: 4.5, 80: 4.0,
+    445: 90, 3389: 85, 389: 80, 636: 80,
+    5985: 75, 5986: 75, 1433: 75,
+    22: 70, 3306: 70, 5432: 70,
+    8443: 50, 8080: 50, 443: 45, 80: 40,
 }
-_DEFAULT_PORT_RISK = 4.0
+_DEFAULT_PORT_RISK = 40
 
 
 def _edge_score(port: int, dst_node: dict) -> float:
     proto_risk = _PORT_RISK.get(port, _DEFAULT_PORT_RISK)
     dst_cvss = float(dst_node.get("cvss_score") or 0.0)
-    critical_bonus = 2.0 if dst_node.get("critical") else 0.0
-    hvt_bonus = 1.0 if dst_node.get("high_value_target") else 0.0
-    return min(proto_risk * 0.35 + dst_cvss * 0.45 + critical_bonus + hvt_bonus, 10.0)
+    critical_bonus = 20.0 if dst_node.get("critical") else 0.0
+    hvt_bonus = 10.0 if dst_node.get("high_value_target") else 0.0
+    return min(proto_risk * 0.35 + dst_cvss * 4.5 + critical_bonus + hvt_bonus, 100.0)
 
 
 def _path_risk_score(node_ids: list, path_edges: list, nodes_map: dict) -> float:
@@ -484,6 +484,20 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
             key=lambda s: sev_order.get(s, 0),
             default="low",
         )
+        # Bump severity based on target criticality — a path reaching a critical
+        # server should never be lower than high; internet-facing entry or CVSS ≥ 9
+        # on any hop makes it critical.
+        target_node = nodes_map.get(last_nid, {})
+        entry_node = nodes_map.get(first_nid, {})
+        if target_node.get("critical"):
+            max_cvss = max(
+                (float(nodes_map[nid].get("cvss_score") or 0.0) for nid in path_node_ids if nid in nodes_map),
+                default=0.0,
+            )
+            if entry_node.get("internet_facing") or max_cvss >= 9.0:
+                path_severity = "critical"
+            elif sev_order.get(path_severity, 0) < sev_order["high"]:
+                path_severity = "high"
         # Store without dedup — dedup happens after sorting by severity
         raw_candidates.append({
             "node_ids": path_node_ids,
@@ -822,7 +836,7 @@ def run_attack_paths(tenant_id: str, neo4j, db=None, coverage: set | None = None
         r["target_blast_radius"] = br
         # W-006: composite sort score — risk_score weighted 60%, blast radius 40%
         r["composite_score"] = round(
-            r["risk_score"] * 0.6 + (br / max_br) * 0.4 * 10.0, 2
+            r["risk_score"] * 0.6 + (br / max_br) * 0.4 * 100.0, 1
         )
 
     # W-006: Sort by composite_score (blast-radius-aware) instead of risk_score alone
