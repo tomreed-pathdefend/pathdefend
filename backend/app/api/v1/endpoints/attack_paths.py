@@ -1,21 +1,180 @@
+import json
+import logging
+import re
+
+import anthropic
 from fastapi import APIRouter, Depends
+from fastapi.responses import StreamingResponse
 from neo4j import Session as Neo4jSession
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
+
+from app.core.auth import require_analyst
+from app.core.config import settings
 from app.core.database import get_db
 from app.core.neo4j import get_neo4j
-from app.core.auth import require_analyst
+from app.models.tenant import Tenant
 from app.utils.attack_path_runner import (
-    run_attack_paths,
-    serialize_node,
-    ip_subnet,
-    is_ip_address,
-    assign_k12_pattern_id,
     _K12_NAMES,
     _K12_TECHNIQUES,
+    assign_k12_pattern_id,
+    ip_subnet,
+    is_ip_address,
+    run_attack_paths,
+    serialize_node,
 )
+from app.utils.narrative_prompt import NarrativeRequest, build_narrative_prompt
 from app.utils.template_coverage import get_tenant_coverage
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter()
+
+
+# ── Narrative streaming parser ──────────────────────────────────────────────
+
+_RE_STEP_OPEN = re.compile(r'\[STEP:(\d+):(\w+)\]')
+_RE_HEADLINE  = re.compile(r'HEADLINE:\s*(.+)\n')
+_RE_BODY_START = re.compile(r'BODY:\s*')
+
+
+class _NarrativeParser:
+    """Stream-parses Claude's sentinel-formatted narrative into typed events."""
+
+    def __init__(self):
+        self.buf = ""
+        self.state = "search"  # search|step_header|step_body|board_brief|grant_search|grant_note|done
+        self.step = -1
+        self.role = ""
+        self.headline = ""
+        self._emitted = 0  # chars already emitted from buf in streaming states
+
+    def feed(self, chunk: str) -> list[dict]:
+        self.buf += chunk
+        return self._process()
+
+    def _process(self) -> list[dict]:
+        events: list[dict] = []
+        changed = True
+        while changed:
+            changed = False
+
+            if self.state == "search":
+                m = _RE_STEP_OPEN.search(self.buf)
+                bb = self.buf.find('[BOARD_BRIEF]')
+                gn = self.buf.find('[GRANT_NOTE]')
+
+                step_pos = m.start() if m else len(self.buf) + 1
+                bb_pos   = bb if bb != -1 else len(self.buf) + 1
+                gn_pos   = gn if gn != -1 else len(self.buf) + 1
+
+                if m and step_pos <= bb_pos and step_pos <= gn_pos:
+                    self.step = int(m.group(1))
+                    self.role = m.group(2)
+                    self.buf = self.buf[m.end():]
+                    self.state = "step_header"
+                    self._emitted = 0
+                    changed = True
+                elif bb != -1 and bb_pos <= gn_pos:
+                    self.buf = self.buf[bb + len('[BOARD_BRIEF]'):]
+                    self.state = "board_brief"
+                    self._emitted = 0
+                    changed = True
+                elif gn != -1:
+                    self.buf = self.buf[gn + len('[GRANT_NOTE]'):]
+                    self.state = "grant_note"
+                    self._emitted = 0
+                    changed = True
+
+            elif self.state == "step_header":
+                hm = _RE_HEADLINE.search(self.buf)
+                if hm:
+                    self.headline = hm.group(1).strip()
+                    bm = _RE_BODY_START.search(self.buf, hm.end())
+                    if bm:
+                        events.append({
+                            "type": "step_header",
+                            "step_index": self.step,
+                            "role": self.role,
+                            "headline": self.headline,
+                        })
+                        self.buf = self.buf[bm.end():]
+                        self.state = "step_body"
+                        self._emitted = 0
+                        changed = True
+
+            elif self.state == "step_body":
+                end = self.buf.find('[/STEP]')
+                if end != -1:
+                    body = self.buf[:end].strip()
+                    if body:
+                        events.append({"type": "step_chunk", "step_index": self.step, "chunk": body})
+                    events.append({"type": "step_done", "step_index": self.step})
+                    self.buf = self.buf[end + len('[/STEP]'):]
+                    self.state = "search"
+                    self._emitted = 0
+                    changed = True
+                else:
+                    safe = max(0, len(self.buf) - len('[/STEP]'))
+                    if safe > self._emitted:
+                        events.append({"type": "step_chunk", "step_index": self.step, "chunk": self.buf[self._emitted:safe]})
+                        self._emitted = safe
+
+            elif self.state == "board_brief":
+                end = self.buf.find('[/BOARD_BRIEF]')
+                if end != -1:
+                    text = self.buf[:end].strip()
+                    if text:
+                        events.append({"type": "board_brief_chunk", "chunk": text})
+                    self.buf = self.buf[end + len('[/BOARD_BRIEF]'):]
+                    self.state = "grant_search"
+                    self._emitted = 0
+                    changed = True
+                else:
+                    safe = max(0, len(self.buf) - len('[/BOARD_BRIEF]'))
+                    if safe > self._emitted:
+                        events.append({"type": "board_brief_chunk", "chunk": self.buf[self._emitted:safe]})
+                        self._emitted = safe
+
+            elif self.state == "grant_search":
+                idx = self.buf.find('[GRANT_NOTE]')
+                if idx != -1:
+                    self.buf = self.buf[idx + len('[GRANT_NOTE]'):]
+                    self.state = "grant_note"
+                    self._emitted = 0
+                    changed = True
+
+            elif self.state == "grant_note":
+                end = self.buf.find('[/GRANT_NOTE]')
+                if end != -1:
+                    text = self.buf[:end].strip()
+                    if text:
+                        events.append({"type": "grant_note_chunk", "chunk": text})
+                    self.state = "done"
+                else:
+                    safe = max(0, len(self.buf) - len('[/GRANT_NOTE]'))
+                    if safe > self._emitted:
+                        events.append({"type": "grant_note_chunk", "chunk": self.buf[self._emitted:safe]})
+                        self._emitted = safe
+
+        return events
+
+
+def _sse(event_type: str, data: dict) -> str:
+    return f"data: {json.dumps({'type': event_type, **data})}\n\n"
+
+
+# ── Narrative request model ──────────────────────────────────────────────────
+
+class NarrativeBody(BaseModel):
+    pattern_id: str
+    entry: str
+    target: str
+    entry_count: int = 1
+    intermediate_nodes: list[str] = []
+    techniques: list[str] = []
+    entry_assets: list[dict] = []
+    internet_facing: bool = False
 
 
 @router.get("/")
@@ -229,3 +388,110 @@ def get_blast_radius(
     )
     nodes = [serialize_node(r["reachable"]) for r in result]
     return {"node_id": node_id, "reachable_count": len(nodes), "nodes": nodes}
+
+
+@router.post("/narrative")
+def stream_narrative(
+    body: NarrativeBody,
+    member=Depends(require_analyst()),
+    neo4j: Neo4jSession = Depends(get_neo4j),
+    db: Session = Depends(get_db),
+):
+    """
+    Stream a Claude-generated step-by-step narrative for an attack path.
+
+    Response: text/event-stream (SSE).
+    Each event: data: {"type": "<event_type>", ...}
+
+    Event types:
+      step_header     — {"step_index", "role", "headline"}
+      step_chunk      — {"step_index", "chunk"}
+      step_done       — {"step_index"}
+      board_brief_chunk — {"chunk"}
+      grant_note_chunk  — {"chunk"}
+      done            — {}
+      error           — {"message"}
+    """
+    if not settings.anthropic_api_key:
+        def _no_key():
+            yield _sse("error", {"message": "AI narrative not configured — missing Anthropic API key."})
+        return StreamingResponse(_no_key(), media_type="text/event-stream")
+
+    # ── Collect all node IDs in this path ─────────────────────────────────
+    all_node_keys = [body.entry] + body.intermediate_nodes + [body.target]
+
+    # ── Enrich with CVE + alert data from Neo4j ───────────────────────────
+    node_cves: dict[str, list[dict]] = {}
+    node_alerts: dict[str, list[dict]] = {}
+    try:
+        for rec in neo4j.run(
+            """
+            MATCH (a:Asset {tenant_id: $tid})
+            WHERE a.name IN $names OR a.id IN $names OR a.fqdn IN $names
+            OPTIONAL MATCH (a)-[:HAS_VULNERABILITY]->(v:Vulnerability)
+            RETURN a.name AS aname,
+                   collect(DISTINCT {cve: v.cve, cvss: v.cvss_score, name: v.name}) AS cves
+            """,
+            tid=member.tenant_id, names=all_node_keys,
+        ):
+            name = rec["aname"]
+            if name:
+                node_cves[name] = [c for c in rec["cves"] if c.get("cve")]
+
+        for rec in neo4j.run(
+            """
+            MATCH (a:Asset {tenant_id: $tid})
+            WHERE a.name IN $names OR a.id IN $names OR a.fqdn IN $names
+            OPTIONAL MATCH (a)-[:TRIGGERED_ALERT]->(al:Alert)
+            RETURN a.name AS aname,
+                   collect(DISTINCT {technique: al.technique, category: al.category}) AS alerts
+            """,
+            tid=member.tenant_id, names=all_node_keys,
+        ):
+            name = rec["aname"]
+            if name:
+                node_alerts[name] = [a for a in rec["alerts"] if a.get("technique")]
+    except Exception:
+        logger.warning("Narrative: Neo4j enrichment failed — continuing without CVE/alert data")
+
+    # ── Pull tenant name from DB ───────────────────────────────────────────
+    tenant = db.query(Tenant).filter(Tenant.id == member.tenant_id).first()
+    district_name = tenant.name if tenant else "the district"
+
+    # ── Build prompt ──────────────────────────────────────────────────────
+    req = NarrativeRequest(
+        pattern_id=body.pattern_id,
+        entry=body.entry,
+        target=body.target,
+        entry_count=body.entry_count,
+        intermediate_nodes=body.intermediate_nodes,
+        techniques=body.techniques,
+        entry_assets=body.entry_assets,
+        node_cves=node_cves,
+        node_alerts=node_alerts,
+        district_name=district_name,
+        internet_facing=body.internet_facing,
+    )
+    prompt = build_narrative_prompt(req)
+
+    # ── SSE generator ─────────────────────────────────────────────────────
+    def generate():
+        try:
+            client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
+            parser = _NarrativeParser()
+
+            with client.messages.stream(
+                model="claude-sonnet-4-6",
+                max_tokens=1500,
+                messages=[{"role": "user", "content": prompt}],
+            ) as stream:
+                for text in stream.text_stream:
+                    for event in parser.feed(text):
+                        yield _sse(event.pop("type"), event)
+
+            yield _sse("done", {})
+        except Exception as exc:
+            logger.exception("Narrative streaming failed")
+            yield _sse("error", {"message": str(exc)})
+
+    return StreamingResponse(generate(), media_type="text/event-stream")

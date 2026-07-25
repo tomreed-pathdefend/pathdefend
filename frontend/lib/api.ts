@@ -258,6 +258,31 @@ export interface AttackPathSummary {
   total_entry_count?: number
 }
 
+// ── Narrative types ────────────────────────────────────────────────────────
+
+export interface NarrativeStreamRequest {
+  pattern_id: string
+  entry: string
+  target: string
+  entry_count: number
+  intermediate_nodes: string[]
+  techniques: string[]
+  entry_assets: EntryAsset[]
+  internet_facing: boolean
+}
+
+export interface NarrativeStreamCallbacks {
+  onStepHeader: (stepIndex: number, role: string, headline: string) => void
+  onStepChunk: (stepIndex: number, chunk: string) => void
+  onStepDone: (stepIndex: number) => void
+  onBoardBriefChunk: (chunk: string) => void
+  onGrantNoteChunk: (chunk: string) => void
+  onDone: () => void
+  onError: (message: string) => void
+}
+
+// ── Daily snapshot types ────────────────────────────────────────────────────
+
 export interface DailySnapshotSummary {
   snapshot_date: string
   risk_score: number
@@ -445,4 +470,67 @@ export const api = {
     request<{ total: number; page: number; limit: number; items: unknown[] }>(
       `/admin/public-chat-sessions?page=${page}&limit=${limit}`
     ),
+
+  // Narrative streaming
+  streamNarrative: async (req: NarrativeStreamRequest, cb: NarrativeStreamCallbacks): Promise<void> => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('access_token') : null
+    const res = await fetch(`${API_BASE}/attack-paths/narrative`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(req),
+    })
+
+    if (!res.ok) {
+      cb.onError(`Request failed: ${res.status}`)
+      return
+    }
+
+    const reader = res.body?.getReader()
+    if (!reader) { cb.onError('No response body'); return }
+
+    const decoder = new TextDecoder()
+    let buf = ''
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        buf += decoder.decode(value, { stream: true })
+
+        // Process complete SSE lines
+        const lines = buf.split('\n')
+        buf = lines.pop() ?? ''  // last incomplete line stays in buf
+
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue
+          try {
+            const evt = JSON.parse(line.slice(6)) as Record<string, unknown>
+            const type = evt.type as string
+            if (type === 'step_header') {
+              cb.onStepHeader(evt.step_index as number, evt.role as string, evt.headline as string)
+            } else if (type === 'step_chunk') {
+              cb.onStepChunk(evt.step_index as number, evt.chunk as string)
+            } else if (type === 'step_done') {
+              cb.onStepDone(evt.step_index as number)
+            } else if (type === 'board_brief_chunk') {
+              cb.onBoardBriefChunk(evt.chunk as string)
+            } else if (type === 'grant_note_chunk') {
+              cb.onGrantNoteChunk(evt.chunk as string)
+            } else if (type === 'done') {
+              cb.onDone()
+            } else if (type === 'error') {
+              cb.onError(evt.message as string)
+            }
+          } catch {
+            // malformed JSON line — skip
+          }
+        }
+      }
+    } finally {
+      reader.releaseLock()
+    }
+  },
 }

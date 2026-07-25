@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, Suspense } from "rea
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { GitBranch, AlertTriangle, Filter, ChevronRight, PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronsLeft, ChevronsRight, Calendar, ExternalLink, RefreshCw, Loader2 } from "lucide-react";
-import { api, type Scan, type DailySnapshotDetail, type AttackPathSummary, type TenantAsset, type PathRecommendation } from "@/lib/api";
+import { api, type Scan, type DailySnapshotDetail, type AttackPathSummary, type TenantAsset, type PathRecommendation, type NarrativeStreamRequest } from "@/lib/api";
 import { getMitreTechnique, mitreUrl } from "@/lib/mitre";
 import DatePageNav from "@/components/DatePageNav";
 import dynamic from "next/dynamic";
@@ -344,6 +344,18 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
   const [snapSelectedNode, setSnapSelectedNode] = useState<GraphNode | null>(null);
   const [snapSelectedEdge, setSnapSelectedEdge] = useState<GraphEdge | null>(null);
   const [showAllSnapPaths, setShowAllSnapPaths] = useState(false);
+
+  // ── Narrative state ──────────────────────────────────────────────────────
+  type NarrativeStep = { role: string; headline: string; body: string };
+  type NarrativeStatus = "idle" | "loading" | "streaming" | "done" | "error";
+  const [narrativeStatus, setNarrativeStatus] = useState<NarrativeStatus>("idle");
+  const [narrativeSteps, setNarrativeSteps] = useState<NarrativeStep[]>([]);
+  const [narrativeBoardBrief, setNarrativeBoardBrief] = useState("");
+  const [narrativeGrantNote, setNarrativeGrantNote] = useState("");
+  const [narrativeError, setNarrativeError] = useState("");
+  const [rightPaneMode, setRightPaneMode] = useState<"detail" | "narrative">("detail");
+  // Track which path the narrative was generated for (so we reset on path change)
+  const narrativePathKeyRef = useRef<string>("");
   const snapIsDraggingLeft = useRef(false);
   const snapIsDraggingRight = useRef(false);
   const snapDragStartX = useRef(0);
@@ -496,6 +508,72 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
   useEffect(() => {
     if (snapSelectedNode || snapSelectedEdge || selectedPath || snapHighlightedPathKeys.size > 0) setSnapRightCollapsed(false);
   }, [snapSelectedNode, snapSelectedEdge, selectedPath, snapHighlightedPathKeys]);
+
+  // Reset narrative when path selection changes
+  useEffect(() => {
+    const key = selectedPath ? `${selectedPath.pattern_id}|${selectedPath.entry}|${selectedPath.target}` : "";
+    if (key !== narrativePathKeyRef.current) {
+      narrativePathKeyRef.current = key;
+      setRightPaneMode("detail");
+      setNarrativeStatus("idle");
+      setNarrativeSteps([]);
+      setNarrativeBoardBrief("");
+      setNarrativeGrantNote("");
+      setNarrativeError("");
+    }
+  }, [selectedPath]);
+
+  function startNarrative() {
+    if (!selectedPath) return;
+    setRightPaneMode("narrative");
+    setNarrativeStatus("loading");
+    setNarrativeSteps([]);
+    setNarrativeBoardBrief("");
+    setNarrativeGrantNote("");
+    setNarrativeError("");
+
+    const req: NarrativeStreamRequest = {
+      pattern_id: selectedPath.pattern_id,
+      entry: selectedPath.entry,
+      target: selectedPath.target,
+      entry_count: selectedPath.total_entry_count ?? selectedPath.entry_count ?? 1,
+      intermediate_nodes: selectedPath.intermediate_nodes ?? [],
+      techniques: selectedPath.techniques ?? [],
+      entry_assets: selectedPath.entry_assets ?? [],
+      internet_facing: false,
+    };
+
+    api.streamNarrative(req, {
+      onStepHeader: (stepIndex, role, headline) => {
+        setNarrativeStatus("streaming");
+        setNarrativeSteps((prev) => {
+          const next = [...prev];
+          next[stepIndex] = { role, headline, body: "" };
+          return next;
+        });
+      },
+      onStepChunk: (stepIndex, chunk) => {
+        setNarrativeSteps((prev) => {
+          const next = [...prev];
+          if (next[stepIndex]) {
+            next[stepIndex] = { ...next[stepIndex], body: next[stepIndex].body + chunk };
+          }
+          return next;
+        });
+      },
+      onStepDone: (_stepIndex) => { /* body already accumulated */ },
+      onBoardBriefChunk: (chunk) => setNarrativeBoardBrief((b) => b + chunk),
+      onGrantNoteChunk: (chunk) => setNarrativeGrantNote((g) => g + chunk),
+      onDone: () => setNarrativeStatus("done"),
+      onError: (message) => {
+        setNarrativeStatus("error");
+        setNarrativeError(message);
+      },
+    }).catch((err) => {
+      setNarrativeStatus("error");
+      setNarrativeError(String(err));
+    });
+  }
 
   function shiftDate(delta: number) {
     const idx = availableDates.indexOf(dateStr);
@@ -899,7 +977,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                   onClose={() => setSnapSelectedEdge(null)}
                   severityConfig={scConfig}
                 />
-              ) : selectedPath ? (
+              ) : selectedPath && rightPaneMode === "detail" ? (
                 <div className="p-5 overflow-y-auto h-full">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-4">
@@ -1012,6 +1090,139 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                   })()}
 
                   <RecommendationsPanel recommendations={selectedPath.recommendations} />
+
+                  {/* ✦ Explain This Path button */}
+                  <div className="mt-5 pt-5 border-t border-gray-200 dark:border-gray-700">
+                    <button
+                      onClick={startNarrative}
+                      title="Generate a step-by-step plain-English breakdown of how this attack works and who is at risk."
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-violet-300 dark:border-violet-700/60 bg-violet-50 dark:bg-violet-900/10 text-violet-700 dark:text-violet-400 hover:bg-violet-100 dark:hover:bg-violet-900/20 hover:border-violet-400 dark:hover:border-violet-600 transition-colors text-sm font-medium"
+                    >
+                      <span>✦</span>
+                      <span>Explain This Path</span>
+                    </button>
+                  </div>
+                </div>
+              ) : selectedPath && rightPaneMode === "narrative" ? (
+                /* ── Narrative streaming view ── */
+                <div className="p-5 overflow-y-auto h-full">
+                  {/* Header */}
+                  <div className="flex items-center justify-between mb-5">
+                    <button
+                      onClick={() => setRightPaneMode("detail")}
+                      className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
+                    >
+                      <ChevronLeft size={13} />
+                      Back to Details
+                    </button>
+                    <span className="text-xs text-violet-600 dark:text-violet-400 font-medium flex items-center gap-1">
+                      <span>✦</span> AI Explanation
+                    </span>
+                  </div>
+
+                  {/* Loading skeleton */}
+                  {narrativeStatus === "loading" && (
+                    <div className="space-y-3">
+                      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-3/4" />
+                      <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded animate-pulse w-full" />
+                      <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded animate-pulse w-5/6" />
+                    </div>
+                  )}
+
+                  {/* Error */}
+                  {narrativeStatus === "error" && (
+                    <div className="rounded-lg border border-red-200 dark:border-red-800/50 bg-red-50 dark:bg-red-900/10 p-4">
+                      <div className="text-sm font-medium text-red-700 dark:text-red-400 mb-1">Generation failed</div>
+                      <div className="text-xs text-red-600 dark:text-red-300">{narrativeError || "Unknown error"}</div>
+                      <button
+                        onClick={startNarrative}
+                        className="mt-3 text-xs text-red-600 dark:text-red-400 hover:underline"
+                      >
+                        Try again
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Steps */}
+                  {narrativeSteps.map((step, i) => {
+                    const roleColor =
+                      step.role === "entry"  ? "text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-700/40" :
+                      step.role === "target" ? "text-red-700 dark:text-red-400 border-red-200 dark:border-red-600/40" :
+                                               "text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-600/40";
+                    const circleColor =
+                      step.role === "entry"  ? "bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-600/50 text-blue-700 dark:text-blue-400" :
+                      step.role === "target" ? "bg-red-100 dark:bg-red-900/30 border-red-300 dark:border-red-600/50 text-red-700 dark:text-red-400" :
+                                               "bg-amber-100 dark:bg-amber-900/30 border-amber-300 dark:border-amber-600/50 text-amber-700 dark:text-amber-400";
+                    const isLast = i === narrativeSteps.length - 1;
+                    const isStreaming = narrativeStatus === "streaming" && isLast && !step.body.length;
+                    return (
+                      <div key={i} className="flex gap-2.5 mb-1">
+                        <div className="flex flex-col items-center flex-shrink-0 w-6">
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold border flex-shrink-0 ${circleColor}`}>
+                            {i + 1}
+                          </div>
+                          {!isLast && <div className="w-px flex-1 min-h-[1.5rem] bg-gray-200 dark:bg-gray-700 mt-1" />}
+                        </div>
+                        <div className="flex-1 min-w-0 pb-4">
+                          <div className={`text-xs font-semibold mb-1 border-b pb-1 ${roleColor}`}>
+                            {step.headline || <span className="opacity-50">…</span>}
+                          </div>
+                          {isStreaming ? (
+                            <div className="space-y-1.5">
+                              <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded animate-pulse w-full" />
+                              <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded animate-pulse w-4/5" />
+                            </div>
+                          ) : (
+                            <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                              {step.body}
+                              {narrativeStatus === "streaming" && isLast && step.body && (
+                                <span className="animate-pulse ml-0.5">▌</span>
+                              )}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {/* Board Brief */}
+                  {narrativeBoardBrief && (
+                    <div className="mt-4 rounded-lg border border-violet-200 dark:border-violet-700/40 bg-violet-50 dark:bg-violet-900/10 p-4">
+                      <div className="text-xs font-semibold text-violet-700 dark:text-violet-400 uppercase tracking-wide mb-2">
+                        What to Tell the Board
+                      </div>
+                      <p className="text-xs text-gray-700 dark:text-gray-200 leading-relaxed">
+                        {narrativeBoardBrief}
+                        {narrativeStatus === "streaming" && !narrativeGrantNote && (
+                          <span className="animate-pulse ml-0.5">▌</span>
+                        )}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Grant Note */}
+                  {narrativeGrantNote && (
+                    <div className="mt-3 flex items-start gap-2 rounded-lg border border-blue-200 dark:border-blue-700/40 bg-blue-50 dark:bg-blue-900/10 p-3">
+                      <span className="text-blue-600 dark:text-blue-400 text-sm flex-shrink-0">💰</span>
+                      <p className="text-xs text-blue-700 dark:text-blue-300 leading-relaxed">
+                        {narrativeGrantNote}
+                        {narrativeStatus === "streaming" && (
+                          <span className="animate-pulse ml-0.5">▌</span>
+                        )}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Regenerate button once done */}
+                  {narrativeStatus === "done" && (
+                    <button
+                      onClick={startNarrative}
+                      className="mt-4 text-xs text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors flex items-center gap-1"
+                    >
+                      <RefreshCw size={11} />
+                      Regenerate
+                    </button>
+                  )}
                 </div>
               ) : snapHighlightedPathKeys.size > 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center p-8">
