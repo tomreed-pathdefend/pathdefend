@@ -295,6 +295,7 @@ function AttackNode({ data, selected }: NodeProps) {
           <span style={{
             fontSize: 10, color: "#a78bfa", fontWeight: 600,
             cursor: "default", userSelect: "none", textDecoration: "underline dotted",
+            display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
           }}>
             🔑 {d.identities[0].display_name ?? d.label}
           </span>
@@ -343,6 +344,7 @@ function AttackNode({ data, selected }: NodeProps) {
           <span style={{
             fontSize: 10, color: "#60a5fa", fontWeight: 600,
             cursor: "default", userSelect: "none", textDecoration: "underline dotted",
+            display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
           }}>
             📱 {d.entry_count || d.entry_assets.length} device{(d.entry_count || d.entry_assets.length) !== 1 ? "s" : ""}
           </span>
