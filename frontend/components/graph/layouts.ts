@@ -4,7 +4,27 @@ import type { Node as RFNode, Edge as RFEdge } from "@xyflow/react";
 export type LayoutType = "horizontal" | "vertical" | "force" | "radial" | "circle";
 
 const NODE_W = 160;
-const NODE_H = 60;
+
+// Matches the AttackNode card in AttackGraph.tsx: padding + type/icon row +
+// label row + the always-present Alerts/Vulns row.
+const BASE_NODE_H = 74;
+// Extra rows AttackNode conditionally renders, each `marginTop: 5` + one text line.
+const CVSS_ROW_H = 16;
+const IDENTITY_ROW_H = 19;
+const ENTRY_ASSETS_ROW_H = 19;
+
+function estimateNodeHeight(data: unknown): number {
+  const d = (data ?? {}) as {
+    cvss_score?: number;
+    identities?: unknown[];
+    entry_assets?: unknown[];
+  };
+  let h = BASE_NODE_H;
+  if ((d.cvss_score ?? 0) > 0) h += CVSS_ROW_H;
+  if (Array.isArray(d.identities) && d.identities.length > 0) h += IDENTITY_ROW_H;
+  if (Array.isArray(d.entry_assets) && d.entry_assets.length > 0) h += ENTRY_ASSETS_ROW_H;
+  return h;
+}
 
 function dagreLayout(
   nodes: RFNode[],
@@ -15,8 +35,11 @@ function dagreLayout(
   g.setDefaultEdgeLabel(() => ({}));
   g.setGraph({ rankdir, ranksep: 80, nodesep: 60 });
 
+  const heights = new Map<string, number>();
   for (const n of nodes) {
-    g.setNode(n.id, { width: NODE_W, height: NODE_H });
+    const height = estimateNodeHeight(n.data);
+    heights.set(n.id, height);
+    g.setNode(n.id, { width: NODE_W, height });
   }
   for (const e of edges) {
     g.setEdge(e.source, e.target);
@@ -26,7 +49,8 @@ function dagreLayout(
 
   const laidOutNodes = nodes.map((n) => {
     const pos = g.node(n.id);
-    return { ...n, position: { x: pos.x - NODE_W / 2, y: pos.y - NODE_H / 2 } };
+    const height = heights.get(n.id) ?? BASE_NODE_H;
+    return { ...n, position: { x: pos.x - NODE_W / 2, y: pos.y - height / 2 } };
   });
 
   return { nodes: laidOutNodes, edges };
@@ -50,7 +74,7 @@ async function elkLayout(
     children: nodes.map((n) => ({
       id: n.id,
       width: NODE_W,
-      height: NODE_H,
+      height: estimateNodeHeight(n.data),
     })),
     edges: edges.map((e) => ({
       id: e.id,
