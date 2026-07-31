@@ -637,10 +637,16 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
     low:      { color: "text-green-700 dark:text-green-400", bg: "bg-green-100 dark:bg-green-600/10", border: "border-green-400 dark:border-green-600/30" },
   };
 
+  // Highest risk first, so the most urgent paths are easiest to find.
+  const sortedAttackPaths = useMemo(
+    () => [...(snapshot?.attack_paths ?? [])].sort((a, b) => (b.risk_score ?? -1) - (a.risk_score ?? -1)),
+    [snapshot]
+  );
+
   // Paths currently shown in the left pane (mirrors the slice used to render the list)
   const visiblePaths = useMemo(
-    () => snapshot?.attack_paths.slice(0, showAllSnapPaths ? undefined : 10) ?? [],
-    [snapshot, showAllSnapPaths]
+    () => sortedAttackPaths.slice(0, showAllSnapPaths ? undefined : 10),
+    [sortedAttackPaths, showAllSnapPaths]
   );
 
   // Synthesize graph nodes/edges from VISIBLE paths only — canvas always matches the left pane
@@ -821,8 +827,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
           {/* Left panel: path list */}
           {!snapLeftCollapsed && (
             <div className="overflow-y-auto flex-shrink-0 space-y-2" style={{ width: snapLeftWidth }}>
-              {snapshot.attack_paths
-                .slice(0, showAllSnapPaths ? undefined : 10)
+              {visiblePaths
                 .map((path, i) => {
                   const sc = scConfig[path.severity] ?? scConfig.low;
                   const pKey = `${path.pattern_id}|${path.entry}|${path.target}`;
@@ -836,7 +841,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                       onClick={() => { setSelectedPath(isSelected ? null : path); setSnapSelectedNode(null); setSnapSelectedEdge(null); setSnapHighlightedPathKeys(new Set()); }}
                       className={`w-full text-left border rounded-xl p-4 transition-all ${
                         isSelected
-                          ? "border-blue-600/50 bg-blue-600/5"
+                          ? "border-blue-500 bg-blue-50 dark:bg-blue-500/15 ring-2 ring-inset ring-blue-500/40 shadow-sm"
                           : isHighlighted
                           ? "border-amber-500/70 bg-amber-500/5 ring-1 ring-amber-500/40"
                           : hasFilter
@@ -1265,8 +1270,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
         <div className="flex gap-4 min-h-0">
           {/* Path list */}
           <div className="w-80 flex-shrink-0 space-y-2 overflow-y-auto" style={{ maxHeight: "calc(100vh - 280px)" }}>
-            {snapshot.attack_paths
-              .slice(0, showAllSnapPaths ? undefined : 10)
+            {visiblePaths
               .map((path, i) => {
                 const sc = scConfig[path.severity] ?? scConfig.low;
                 const isNew = snapshot.new_paths.some((p) => p.id === path.id);
@@ -1276,7 +1280,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                     onClick={() => setSelectedPath(selectedPath?.id === path.id ? null : path)}
                     className={`w-full text-left border rounded-xl p-4 transition-colors ${
                       selectedPath?.id === path.id
-                        ? "border-blue-600/50 bg-blue-600/5"
+                        ? "border-blue-500 bg-blue-50 dark:bg-blue-500/15 ring-2 ring-inset ring-blue-500/40 shadow-sm"
                         : "border-gray-200 dark:border-gray-800 hover:border-gray-700"
                     }`}
                     style={selectedPath?.id === path.id ? {} : { background: "var(--surface)" }}
@@ -1648,7 +1652,7 @@ function AttackPathsInner() {
                     onClick={() => { setSelectedPath(isSelected ? null : path); setSelectedNode(null); setScanHighlightedPaths([]); setSelectedEdge(null); }}
                     className={`w-full text-left border rounded-xl p-4 transition-all ${
                       isSelected
-                        ? "border-blue-600/50 bg-blue-600/5"
+                        ? "border-blue-500 bg-blue-50 dark:bg-blue-500/15 ring-2 ring-inset ring-blue-500/40 shadow-sm"
                         : isHighlighted
                         ? "border-amber-500/70 bg-amber-500/5 ring-1 ring-amber-500/40"
                         : hasFilter
