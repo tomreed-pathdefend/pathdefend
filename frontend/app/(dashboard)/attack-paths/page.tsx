@@ -283,6 +283,22 @@ function blastBadge(br: number) {
   );
 }
 
+// Hop count = edges from entry to target = 1 + intermediate nodes in between.
+function pathHopCount(path: { intermediate_nodes?: string[] }): number {
+  return 1 + (path.intermediate_nodes?.length ?? 0);
+}
+
+function hopBadge(hops: number) {
+  return (
+    <span
+      className="text-xs px-1.5 py-0.5 rounded border font-mono text-gray-500 dark:text-gray-400 border-gray-300 dark:border-gray-700 flex-shrink-0"
+      title={`${hops} hop${hops !== 1 ? "s" : ""} from entry to target`}
+    >
+      {hops}-hop
+    </span>
+  );
+}
+
 function RecommendationsPanel({ recommendations }: { recommendations?: PathRecommendation[] }) {
   if (!recommendations || recommendations.length === 0) return null;
 
@@ -835,6 +851,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                           <span className="text-sm font-medium text-gray-900 dark:text-white leading-snug">{path.name || path.id}</span>
                         </div>
                         <div className="flex items-center gap-1.5 flex-shrink-0">
+                          {hopBadge(pathHopCount(path))}
                           {isNew && <span className="text-xs px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-600/20 text-red-700 dark:text-red-400 border border-red-400 dark:border-red-600/30">new</span>}
                           {path.risk_score !== undefined && riskBadge(path.risk_score)}
                           <span className={`text-xs px-2 py-0.5 rounded border font-medium ${sc.color} ${sc.bg} ${sc.border}`}>{path.severity}</span>
@@ -1270,6 +1287,7 @@ function SnapshotView({ dateStr, onDateChange }: { dateStr: string; onDateChange
                         <span className="text-sm font-medium text-gray-900 dark:text-white leading-snug">{path.name || path.id}</span>
                       </div>
                       <div className="flex items-center gap-1.5 flex-shrink-0">
+                        {hopBadge(pathHopCount(path))}
                         {isNew && <span className="text-xs px-1.5 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-600/30">new</span>}
                         {path.risk_score !== undefined && riskBadge(path.risk_score)}
                         <span className={`text-xs px-2 py-0.5 rounded border font-medium ${sc.color} ${sc.bg} ${sc.border}`}>{path.severity}</span>
