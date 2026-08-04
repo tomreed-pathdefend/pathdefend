@@ -438,24 +438,13 @@ function TechniqueEdge({
 const nodeTypes = { attack: AttackNode };
 const edgeTypes = { technique: TechniqueEdge };
 
-/** Handles canvas zoom: zoom to specific path nodes, or fit all after layout recompute. */
+/** Handles canvas zoom: fit all nodes after layout recompute. */
 function GraphZoomController({
-  zoomTarget,
   fitAllVersion,
 }: {
-  zoomTarget: string[] | null;
   fitAllVersion: number;
 }) {
   const { fitView } = useReactFlow();
-
-  // Zoom to specific highlighted nodes when path selection changes
-  useEffect(() => {
-    if (!zoomTarget || zoomTarget.length === 0) return;
-    const timer = setTimeout(() => {
-      fitView({ nodes: zoomTarget.map((id) => ({ id })), padding: 0.3, duration: 400 });
-    }, 50);
-    return () => clearTimeout(timer);
-  }, [zoomTarget, fitView]);
 
   // Fit all nodes after layout (re)computes — does NOT fire on highlight-only changes
   useEffect(() => {
@@ -488,7 +477,6 @@ export default function AttackGraph({
   const [rfNodes, setRFNodes, onNodesChange] = useNodesState<RFNode>([]);
   const [rfEdges, setRFEdges, onEdgesChange] = useEdgesState<RFEdge>([]);
   const [computing, setComputing] = useState(false);
-  const [zoomTarget, setZoomTarget] = useState<string[] | null>(null);
   const [layoutVersion, setLayoutVersion] = useState(0);
   const [fitAllVersion, setFitAllVersion] = useState(0);
   const [selectedEdgeKey, setSelectedEdgeKey] = useState<string | null>(null);
@@ -613,14 +601,6 @@ export default function AttackGraph({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [highlightNodeIds, highlightEdges, selectedEdgeKey, layoutVersion, colorMode, showEdgeLabels, entryNodeId, entryAssets, entryCount, pathTechniques]);
 
-  // ── Effect 3: Zoom to path nodes only when highlight CHANGES (not on layout) ─
-  // Separate from Effect 2 so layout recomputes don't re-trigger zoom-to-path.
-  const highlightKey = highlightNodeIds.join(",");
-  useEffect(() => {
-    setZoomTarget(highlightNodeIds.length > 0 ? [...highlightNodeIds] : null);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [highlightKey]);
-
   const handleNodeClick = useCallback(
     (_: React.MouseEvent, node: RFNode) => {
       setSelectedEdgeKey(null); // clear edge selection when node is clicked
@@ -678,7 +658,7 @@ export default function AttackGraph({
         <Background color="var(--surface-2)" gap={20} />
         <Controls />
         <MiniMap nodeColor={miniMapNodeColor} maskColor="color-mix(in srgb, var(--background) 85%, transparent)" />
-        <GraphZoomController zoomTarget={zoomTarget} fitAllVersion={fitAllVersion} />
+        <GraphZoomController fitAllVersion={fitAllVersion} />
       </ReactFlow>
     </div>
   );
