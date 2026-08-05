@@ -19,14 +19,19 @@ const nav = [
   { href: "/network", icon: Network, label: "Network" },
   { href: "/integrations", icon: Plug, label: "Integrations" },
   { href: "/members", icon: Users, label: "Team" },
-  { href: "/chatbot", icon: MessageSquare, label: "Chatbot" },
   { href: "/attack-paths", icon: GitBranch, label: "Attack Paths" },
   { href: "/templates", icon: BookOpen, label: "Templates" },
   { href: "/report", icon: FileText, label: "Board Report" },
   { href: "/settings", icon: Settings, label: "Settings" },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({
+  chatOpen,
+  onOpenChat,
+}: {
+  chatOpen: boolean;
+  onOpenChat: () => void;
+}) {
   const pathname = usePathname();
   const [tenantName, setTenantName] = useState<string>("");
   const [isOwner, setIsOwner] = useState(false);
@@ -58,7 +63,39 @@ export default function Sidebar() {
       </div>
 
       <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-        {nav.map(({ href, icon: Icon, label }) => {
+        {nav.slice(0, 10).map(({ href, icon: Icon, label }) => {
+          const active = pathname === href || pathname.startsWith(href + "/");
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
+                active
+                  ? "bg-blue-600/20 text-blue-400 border border-blue-600/30"
+                  : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
+            >
+              <Icon size={16} />
+              {label}
+            </Link>
+          );
+        })}
+
+        {/* Opens the docked chat panel (see ChatPanel) instead of navigating
+            away — chat should stay alongside whatever page you're on. */}
+        <button
+          onClick={onOpenChat}
+          className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
+            chatOpen
+              ? "bg-blue-600/20 text-blue-400 border border-blue-600/30"
+              : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
+          }`}
+        >
+          <MessageSquare size={16} />
+          Chatbot
+        </button>
+
+        {nav.slice(10).map(({ href, icon: Icon, label }) => {
           const active = pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
