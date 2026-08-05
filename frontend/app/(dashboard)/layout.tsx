@@ -58,6 +58,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         onToggle={() => setChatOpen((v) => !v)}
         width={chatWidth}
         onWidthChange={handleChatWidthChange}
+        defaultWidth={DEFAULT_CHAT_WIDTH}
       />
     </div>
   );

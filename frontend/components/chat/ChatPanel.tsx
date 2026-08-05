@@ -1,30 +1,35 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import {
   MessageSquare, Send, Plus, X, History, Trash2,
-  ChevronDown, ChevronRight, Copy, Check, Download, Maximize2,
+  ChevronDown, ChevronRight, Copy, Check, Download, Maximize2, Minimize2,
 } from "lucide-react";
 import { useChatSession } from "@/lib/useChatSession";
 import EvidencePanel from "@/components/chat/EvidencePanel";
 
 const MIN_WIDTH = 340;
-const MAX_WIDTH = 720;
+// Drag is capped relative to viewport width, not a fixed pixel value, so it
+// scales sensibly on both a laptop and a wide external monitor.
+const MAX_WIDTH_RATIO = 0.8;
+const EXPANDED_WIDTH_RATIO = 0.5;
 
 export default function ChatPanel({
   isOpen,
   onToggle,
   width,
   onWidthChange,
+  defaultWidth,
 }: {
   isOpen: boolean;
   onToggle: () => void;
   width: number;
   onWidthChange: (width: number) => void;
+  defaultWidth: number;
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const session = useChatSession(textareaRef);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
 
@@ -38,8 +43,10 @@ export default function ChatPanel({
   useEffect(() => {
     function onMouseMove(e: MouseEvent) {
       if (!draggingRef.current) return;
-      const next = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, window.innerWidth - e.clientX));
+      const maxWidth = window.innerWidth * MAX_WIDTH_RATIO;
+      const next = Math.min(maxWidth, Math.max(MIN_WIDTH, window.innerWidth - e.clientX));
       onWidthChange(next);
+      setIsExpanded(false);
     }
     function onMouseUp() {
       draggingRef.current = false;
@@ -58,6 +65,18 @@ export default function ChatPanel({
     draggingRef.current = true;
     document.body.style.cursor = "col-resize";
     document.body.style.userSelect = "none";
+  }
+
+  // Expand grows the panel to half the screen; collapse snaps it back to
+  // the original docked width. A manual drag (above) counts as neither.
+  function toggleExpanded() {
+    if (isExpanded) {
+      onWidthChange(defaultWidth);
+      setIsExpanded(false);
+    } else {
+      onWidthChange(Math.round(window.innerWidth * EXPANDED_WIDTH_RATIO));
+      setIsExpanded(true);
+    }
   }
 
   if (!isOpen) {
@@ -141,17 +160,17 @@ export default function ChatPanel({
           >
             <Plus size={15} />
           </button>
-          <Link
-            href="/chatbot"
+          <button
+            onClick={toggleExpanded}
             className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            title="Open full page"
+            title={isExpanded ? "Collapse" : "Expand"}
           >
-            <Maximize2 size={15} />
-          </Link>
+            {isExpanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+          </button>
           <button
             onClick={onToggle}
             className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            title="Collapse"
+            title="Close"
           >
             <X size={15} />
           </button>
